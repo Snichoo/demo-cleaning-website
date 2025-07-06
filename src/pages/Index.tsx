@@ -140,15 +140,15 @@ const Index = () => {
         </div>
         
         <div className="container mx-auto px-4 py-20 lg:py-32 relative">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6 relative">
+          <div className="grid lg:grid-cols-2 gap-8 items-center">
+            <div className="space-y-8 relative max-w-2xl">
               {/* Floating badge */}
-              <div className="inline-flex items-center space-x-2 bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/20 rounded-full px-4 py-2 text-base font-medium text-primary-foreground">
+              <div className="inline-flex items-center space-x-2 bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/20 rounded-full px-6 py-3 text-lg font-medium text-primary-foreground">
                 <span className="w-2 h-2 bg-primary-foreground rounded-full animate-pulse"></span>
                 <span>Sydney&apos;s #1 Rated Cleaning Service</span>
               </div>
               
-              <h1 className="text-4xl lg:text-6xl font-bold text-primary-foreground leading-tight drop-shadow-lg max-w-lg">
+              <h1 className="text-5xl lg:text-7xl font-bold text-primary-foreground leading-tight drop-shadow-lg">
                 The Best
                 <br />
                 <span className="text-primary-foreground whitespace-nowrap">Cleaning Service</span>
@@ -156,7 +156,7 @@ const Index = () => {
                 in <span className="text-orange-400 drop-shadow-lg">Sydney</span>
               </h1>
               
-              <p className="text-lg text-primary-foreground/90 leading-relaxed max-w-md drop-shadow-sm">
+              <p className="text-xl text-primary-foreground/90 leading-relaxed max-w-xl drop-shadow-sm">
                 Use our booking form to create a customised quote for a cleaning service in Sydney. 
                 Then book your Simply Spotless home cleaning service or end of lease cleaning online in 2 minutes.
               </p>
@@ -197,7 +197,7 @@ const Index = () => {
                     </div>
                     <div>
                       <div className="font-bold text-lg text-gray-900">4.5 Rating</div>
-                      <div className="text-sm text-gray-600">289 Reviews</div>
+                      <div className="text-sm text-gray-600">Based on 289 reviews</div>
                     </div>
                   </div>
                 </div>
