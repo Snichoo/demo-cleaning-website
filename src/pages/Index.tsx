@@ -108,7 +108,7 @@ const Index = () => {
                   Cleaning Service
                 </span>
                 <br />
-                in <span className="text-primary-foreground drop-shadow-lg">Sydney</span>
+                in <span className="text-accent-foreground drop-shadow-lg">Sydney</span>
               </h1>
               
               <p className="text-xl text-primary-foreground/90 leading-relaxed max-w-lg drop-shadow-sm">
@@ -167,7 +167,7 @@ const Index = () => {
         {/* Bottom wave decoration */}
         <div className="absolute bottom-0 left-0 right-0">
           <svg className="w-full h-12 text-background" fill="currentColor" viewBox="0 0 1200 120" preserveAspectRatio="none">
-            <path d="M1200,0V46.29c-47.79,22.2-103.59,32.17-158,28-70.36-5.37-136.33-33.31-206.8-37.5C761.36,32.43,687.66,53.67,617,72.05c-69.27,18-138.3,24.88-209.4,13.08-36.15-6-69.85-17.84-104.45-29.34C210.51,25,87-14.29,0,52.47V0Z"></path>
+            <path d="M0,120V73.71c47.79-22.2,103.59-32.17,158-28,70.36,5.37,136.33,33.31,206.8,37.5C438.64,87.57,512.34,66.33,583,47.95c69.27-18,138.3-24.88,209.4-13.08,36.15,6,69.85,17.84,104.45,29.34C989.49,95,1113,134.29,1200,67.53V120Z"></path>
           </svg>
         </div>
       </section>
