@@ -141,14 +141,14 @@ const Index = () => {
         
         <div className="container mx-auto px-4 py-20 lg:py-32 relative">
           <div className="grid lg:grid-cols-2 gap-8 items-center">
-            <div className="space-y-8 relative max-w-2xl">
+            <div className="space-y-10 relative max-w-3xl">
               {/* Floating badge */}
-              <div className="inline-flex items-center space-x-2 bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/20 rounded-full px-6 py-3 text-lg font-medium text-primary-foreground">
-                <span className="w-2 h-2 bg-primary-foreground rounded-full animate-pulse"></span>
+              <div className="inline-flex items-center space-x-3 bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/20 rounded-full px-8 py-4 text-xl font-medium text-primary-foreground">
+                <span className="w-3 h-3 bg-primary-foreground rounded-full animate-pulse"></span>
                 <span>Sydney&apos;s #1 Rated Cleaning Service</span>
               </div>
               
-              <h1 className="text-5xl lg:text-7xl font-bold text-primary-foreground leading-tight drop-shadow-lg">
+              <h1 className="text-6xl lg:text-8xl font-bold text-primary-foreground leading-tight drop-shadow-lg">
                 The Best
                 <br />
                 <span className="text-primary-foreground whitespace-nowrap">Cleaning Service</span>
@@ -156,13 +156,13 @@ const Index = () => {
                 in <span className="text-orange-400 drop-shadow-lg">Sydney</span>
               </h1>
               
-              <p className="text-xl text-primary-foreground/90 leading-relaxed max-w-xl drop-shadow-sm">
+              <p className="text-2xl text-primary-foreground/90 leading-relaxed max-w-2xl drop-shadow-sm">
                 Use our booking form to create a customised quote for a cleaning service in Sydney. 
                 Then book your Simply Spotless home cleaning service or end of lease cleaning online in 2 minutes.
               </p>
               
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Button size="lg" className="text-4xl px-16 py-10 bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-all duration-300 shadow-2xl font-bold rounded-2xl border-4 border-orange-400">
+              <div className="flex flex-col sm:flex-row gap-6">
+                <Button size="lg" className="text-5xl px-20 py-12 bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-all duration-300 shadow-2xl font-bold rounded-2xl border-4 border-orange-400">
                   Get Your Quote
                 </Button>
               </div>
@@ -360,7 +360,6 @@ const Index = () => {
                 <p className="text-lg text-muted-foreground mb-4">{service.description}</p>
                 <div className="flex justify-between items-center">
                   <span className="text-xl font-bold text-primary">{service.price}</span>
-                  <Button variant="outline" className="text-lg">Learn More</Button>
                 </div>
               </CardContent>
             </Card>
