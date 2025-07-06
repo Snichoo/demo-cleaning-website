@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Star, Check, X } from "lucide-react";
+import { Star, Check, X, Plus } from "lucide-react";
 import { useState } from "react";
 
 // Import images
@@ -862,9 +862,199 @@ const Index = () => {
           )}
 
           {activeTab === "move" && (
-            <div className="col-span-full text-center py-16">
-              <p className="text-lg text-muted-foreground">Move in/Out cleaning details coming soon...</p>
-            </div>
+            <>
+              {/* Bedroom, Living Room and All Common Areas */}
+              <div className="space-y-4">
+                <div className="relative">
+                  <img 
+                    src={generalCleaningImage} 
+                    alt="Bedroom and Living Areas" 
+                    className="w-full h-48 object-cover rounded-lg"
+                  />
+                  <div className="absolute inset-0 bg-black/40 rounded-lg flex items-center justify-center">
+                    <h3 className="text-white text-xl font-bold text-center">Bedroom, Living Room<br />& All Common Areas</h3>
+                  </div>
+                </div>
+                <div className="space-y-3">
+                  <div className="flex items-start space-x-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <span className="text-sm">Vacuum and mop all floors</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <span className="text-sm">Dust and wipe down all surfaces</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <span className="text-sm">Clean cobwebs</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <span className="text-sm">Clean light switches and doorknobs</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <span className="text-sm">Dust furniture</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <span className="text-sm">Clean window ledges</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <span className="text-sm">Clean hallways, staircases</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <span className="text-sm">Ceiling fans and aircon vents/filters detailed</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <span className="text-sm">Detailed cleaning of skirting boards</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <span className="text-sm">Detail all doors and door frames</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <span className="text-sm">Clean inside cabinets, drawers and shelves</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <span className="text-sm">Inside windows</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Bathroom */}
+              <div className="space-y-4">
+                <div className="relative">
+                  <img 
+                    src={endOfLeaseImage} 
+                    alt="Bathroom Cleaning" 
+                    className="w-full h-48 object-cover rounded-lg"
+                  />
+                  <div className="absolute inset-0 bg-black/40 rounded-lg flex items-center justify-center">
+                    <h3 className="text-white text-xl font-bold">Bathroom</h3>
+                  </div>
+                </div>
+                <div className="space-y-3">
+                  <div className="flex items-start space-x-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <span className="text-sm">Clean all surfaces</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <span className="text-sm">Scrub toilets</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <span className="text-sm">Clean outside of cabinets and drawers</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <span className="text-sm">Clean sinks</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <span className="text-sm">Rinse and wipe bathtubs</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <span className="text-sm">Clean mirrors</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <span className="text-sm">Clean inside cabinets, drawers and shelves</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Kitchen */}
+              <div className="space-y-4">
+                <div className="relative">
+                  <img 
+                    src={deepCleaningImage} 
+                    alt="Kitchen Cleaning" 
+                    className="w-full h-48 object-cover rounded-lg"
+                  />
+                  <div className="absolute inset-0 bg-black/40 rounded-lg flex items-center justify-center">
+                    <h3 className="text-white text-xl font-bold">Kitchen</h3>
+                  </div>
+                </div>
+                <div className="space-y-3">
+                  <div className="flex items-start space-x-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <span className="text-sm">Wet wipe outside of fridge</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <span className="text-sm">Clean all surfaces</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <span className="text-sm">Wipe down outside of appliances</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <span className="text-sm">Clean sink</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <span className="text-sm">Clean stove</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <span className="text-sm">Wipe down outside of oven</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <span className="text-sm">Clean outside of cabinets and drawers</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <span className="text-sm">Clean range hood and filters</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <span className="text-sm">Clean inside oven</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <span className="text-sm">Clean inside cabinets, drawers and shelves</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Optional Extras */}
+              <div className="space-y-4">
+                <div className="relative">
+                  <img 
+                    src={endOfLeaseImage} 
+                    alt="Optional Extras" 
+                    className="w-full h-48 object-cover rounded-lg"
+                  />
+                  <div className="absolute inset-0 bg-black/40 rounded-lg flex items-center justify-center">
+                    <h3 className="text-white text-xl font-bold">Optional Extras</h3>
+                  </div>
+                </div>
+                <div className="space-y-3">
+                  <div className="flex items-start space-x-3">
+                    <div className="w-5 h-5 border-2 border-gray-400 rounded mt-1 flex-shrink-0 flex items-center justify-center">
+                      <Plus className="w-3 h-3 text-gray-400" />
+                    </div>
+                    <span className="text-sm">Complete wall washing</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <div className="w-5 h-5 border-2 border-gray-400 rounded mt-1 flex-shrink-0 flex items-center justify-center">
+                      <Plus className="w-3 h-3 text-gray-400" />
+                    </div>
+                    <span className="text-sm">Carpet steam cleaning</span>
+                  </div>
+                </div>
+              </div>
+            </>
           )}
         </div>
 
