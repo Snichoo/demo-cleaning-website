@@ -383,6 +383,252 @@ const Index = () => {
         </div>
       </section>
 
+      {/* Cleaning Checklist Section */}
+      <section className="container mx-auto px-4 py-16">
+        <h2 className="text-4xl lg:text-5xl font-bold text-center mb-12">Our Complete Cleaning Checklist</h2>
+        
+        {/* Tabs */}
+        <div className="flex justify-center mb-8">
+          <div className="flex bg-gray-100 rounded-lg p-1">
+            <button 
+              className="px-6 py-3 rounded-md font-semibold transition-colors bg-red-500 text-white"
+              id="standard-tab"
+            >
+              Standard
+            </button>
+            <button 
+              className="px-6 py-3 rounded-md font-semibold transition-colors text-blue-600 hover:bg-blue-50"
+              id="deep-tab"
+            >
+              Deep
+            </button>
+            <button 
+              className="px-6 py-3 rounded-md font-semibold transition-colors text-blue-600 hover:bg-blue-50"
+              id="move-tab"
+            >
+              Move in/Out
+            </button>
+          </div>
+        </div>
+
+        {/* Description */}
+        <div className="text-center mb-12">
+          <p className="text-lg text-muted-foreground max-w-4xl mx-auto">
+            Our standard cleaning service is ideal for recurring cleans, helping customers maintain a well-kept home over longer periods.
+          </p>
+        </div>
+
+        {/* Checklist Grid */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+          {/* Bedroom, Living Room and All Common Areas */}
+          <div className="space-y-4">
+            <div className="relative h-48 rounded-lg overflow-hidden">
+              <img 
+                src="/lovable-uploads/379cf469-f7bc-42da-9f5d-b84d9c949344.png" 
+                alt="Living room cleaning"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded text-sm font-semibold">
+                MAIDFORYU
+              </div>
+            </div>
+            <h3 className="text-xl font-bold text-gray-800">Bedroom, Living Room and All Common Areas</h3>
+            <div className="space-y-2">
+              <div className="flex items-center space-x-2">
+                <Check className="w-4 h-4 text-green-500" />
+                <span className="text-sm">Empty bins</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <Check className="w-4 h-4 text-green-500" />
+                <span className="text-sm">Vacuum and mop all floors</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <Check className="w-4 h-4 text-green-500" />
+                <span className="text-sm">Dust and wipe down all surfaces</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <Check className="w-4 h-4 text-green-500" />
+                <span className="text-sm">Dust furniture</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <Check className="w-4 h-4 text-green-500" />
+                <span className="text-sm">Clean window ledges</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <Check className="w-4 h-4 text-green-500" />
+                <span className="text-sm">Make beds (upon request)</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <Check className="w-4 h-4 text-green-500" />
+                <span className="text-sm">Clean hallways, staircases</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <Check className="w-4 h-4 text-green-500" />
+                <span className="text-sm">Quick de-clutter of floors</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <Check className="w-4 h-4 text-green-500" />
+                <span className="text-sm">Wipe down electronics</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Bathroom */}
+          <div className="space-y-4">
+            <div className="relative h-48 rounded-lg overflow-hidden">
+              <img 
+                src="/lovable-uploads/8b75347e-d91b-46a1-bbfd-ded446d4b356.png" 
+                alt="Bathroom cleaning"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded text-sm font-semibold">
+                MAIDFORYU
+              </div>
+            </div>
+            <h3 className="text-xl font-bold text-gray-800">Bathroom</h3>
+            <div className="space-y-2">
+              <div className="flex items-center space-x-2">
+                <Check className="w-4 h-4 text-green-500" />
+                <span className="text-sm">Clean all surfaces</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <Check className="w-4 h-4 text-green-500" />
+                <span className="text-sm">Scrub toilets</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <Check className="w-4 h-4 text-green-500" />
+                <span className="text-sm">Clean outside of cabinets and drawers</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <Check className="w-4 h-4 text-green-500" />
+                <span className="text-sm">Clean sinks</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <Check className="w-4 h-4 text-green-500" />
+                <span className="text-sm">Rinse and wipe bathtubs</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <Check className="w-4 h-4 text-green-500" />
+                <span className="text-sm">Clean mirrors</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Kitchen */}
+          <div className="space-y-4">
+            <div className="relative h-48 rounded-lg overflow-hidden">
+              <img 
+                src="/lovable-uploads/d22ae5c7-0034-41a0-b474-cea438e99126.png" 
+                alt="Kitchen cleaning"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded text-sm font-semibold">
+                MAIDFORYU
+              </div>
+            </div>
+            <h3 className="text-xl font-bold text-gray-800">Kitchen</h3>
+            <div className="space-y-2">
+              <div className="flex items-center space-x-2">
+                <Check className="w-4 h-4 text-green-500" />
+                <span className="text-sm">Wet wipe outside of fridge</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <Check className="w-4 h-4 text-green-500" />
+                <span className="text-sm">Clean all surfaces</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <Check className="w-4 h-4 text-green-500" />
+                <span className="text-sm">Wipe down outside of appliances</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <Check className="w-4 h-4 text-green-500" />
+                <span className="text-sm">Clean sink</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <Check className="w-4 h-4 text-green-500" />
+                <span className="text-sm">Clean stove</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <Check className="w-4 h-4 text-green-500" />
+                <span className="text-sm">Wipe down outside of oven</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <Check className="w-4 h-4 text-green-500" />
+                <span className="text-sm">Clean outside of cabinets and drawers</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Optional Extras */}
+          <div className="space-y-4">
+            <div className="relative h-48 rounded-lg overflow-hidden">
+              <img 
+                src="/lovable-uploads/721857a0-8cbc-420b-8eb8-a177304fd16c.png" 
+                alt="Optional extras"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded text-sm font-semibold">
+                MAIDFORYU
+              </div>
+            </div>
+            <h3 className="text-xl font-bold text-gray-800">Optional Extras</h3>
+            <div className="space-y-2">
+              <div className="flex items-center space-x-2">
+                <span className="w-4 h-4 text-orange-500 font-bold">+</span>
+                <span className="text-sm">End of Lease Cleaning</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <span className="w-4 h-4 text-orange-500 font-bold">+</span>
+                <span className="text-sm">Deep Cleaning</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <span className="w-4 h-4 text-orange-500 font-bold">+</span>
+                <span className="text-sm">Inside Cabinets</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <span className="w-4 h-4 text-orange-500 font-bold">+</span>
+                <span className="text-sm">Inside Fridge</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <span className="w-4 h-4 text-orange-500 font-bold">+</span>
+                <span className="text-sm">Inside Oven</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <span className="w-4 h-4 text-orange-500 font-bold">+</span>
+                <span className="text-sm">Interior Windows</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <span className="w-4 h-4 text-orange-500 font-bold">+</span>
+                <span className="text-sm">Washing Dishes</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <span className="w-4 h-4 text-orange-500 font-bold">+</span>
+                <span className="text-sm">Skirting Boards</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <span className="w-4 h-4 text-orange-500 font-bold">+</span>
+                <span className="text-sm">Blinds</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <span className="w-4 h-4 text-orange-500 font-bold">+</span>
+                <span className="text-sm">Walls</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <span className="w-4 h-4 text-orange-500 font-bold">+</span>
+                <span className="text-sm">Carpet steam cleaning</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Book Now Button */}
+        <div className="text-center">
+          <Button size="lg" className="text-2xl px-12 py-6 bg-orange-500 text-white hover:bg-orange-600 transition-all duration-300 shadow-lg font-bold rounded-xl">
+            BOOK NOW
+          </Button>
+        </div>
+      </section>
+
       {/* Satisfaction Guarantee */}
       <section className="container mx-auto px-4 py-16">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
