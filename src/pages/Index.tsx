@@ -85,18 +85,18 @@ const Index = () => {
       isRecommended: false,
     },
     {
-      title: "End of Lease Cleaning",
-      description: "End of lease cleaning services in Sydney with a 100% bond back guarantee",
-      price: "Starts from $390",
-      image: endOfLeaseImage,
-      isRecommended: false,
-    },
-    {
       title: "Deep Cleaning",
       description: "Our deep cleaning services reach every corner of your home, removing dirt and grime from areas that are often overlooked.",
       price: "Starting from $183",
       image: deepCleaningImage,
       isRecommended: true,
+    },
+    {
+      title: "End of Lease Cleaning",
+      description: "End of lease cleaning services in Sydney with a 100% bond back guarantee",
+      price: "Starts from $390",
+      image: endOfLeaseImage,
+      isRecommended: false,
     },
   ];
 
@@ -344,8 +344,8 @@ const Index = () => {
           {services.map((service, index) => (
             <Card key={index} className="relative overflow-hidden hover:shadow-card-hover transition-all duration-300 transform hover:-translate-y-2">
               {service.isRecommended && (
-                <Badge className="absolute top-4 right-4 z-10 bg-accent text-accent-foreground">
-                  Recommended
+                <Badge className="absolute top-4 right-4 z-10 bg-gradient-to-r from-orange-500 to-red-500 text-white text-lg px-4 py-2 font-bold shadow-lg animate-pulse">
+                  🔥 RECOMMENDED
                 </Badge>
               )}
               <div className="relative h-48 overflow-hidden">
@@ -1236,7 +1236,7 @@ const Index = () => {
       {/* Footer */}
       <footer className="bg-primary text-primary-foreground py-12">
         <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-4 gap-8">
+          <div className="grid md:grid-cols-3 gap-8">
             <div>
               <h3 className="text-2xl font-bold mb-4">⭐ TidyStar Cleaning</h3>
               <p className="text-lg text-primary-foreground/80">
@@ -1244,36 +1244,23 @@ const Index = () => {
               </p>
             </div>
             <div>
-              <h4 className="text-lg font-semibold mb-4">Services</h4>
+              <h4 className="text-lg font-semibold mb-4">📧 Email Us</h4>
               <ul className="space-y-2 text-lg text-primary-foreground/80">
-                <li>General Home Cleaning</li>
-                <li>End of Lease Cleaning</li>
-                <li>Deep Cleaning</li>
+                <li>info@tidystarcleaning.com.au</li>
+                <li>Available 24/7 for inquiries</li>
               </ul>
             </div>
             <div>
-              <h4 className="text-lg font-semibold mb-4">Contact</h4>
+              <h4 className="text-lg font-semibold mb-4">📞 Call Us</h4>
               <ul className="space-y-2 text-lg text-primary-foreground/80">
-                <li>Phone: (02) 1234 5678</li>
-                <li>Email: info@tidystarcleaning.com.au</li>
+                <li>(02) 1234 5678</li>
                 <li>Available 7 days a week</li>
               </ul>
-            </div>
-            <div>
-              <h4 className="text-lg font-semibold mb-4">Follow Us</h4>
-              <div className="flex space-x-4">
-                <Button variant="outline" size="sm" className="text-lg text-primary-foreground border-primary-foreground/20">
-                  Facebook
-                </Button>
-                <Button variant="outline" size="sm" className="text-lg text-primary-foreground border-primary-foreground/20">
-                  Instagram
-                </Button>
-              </div>
             </div>
           </div>
           <div className="border-t border-primary-foreground/20 mt-8 pt-8 text-center">
             <p className="text-lg text-primary-foreground/80">
-              © 2024 TidyStar Cleaning. All rights reserved.
+              © 2025 TidyStar Cleaning. All rights reserved.
             </p>
           </div>
         </div>
