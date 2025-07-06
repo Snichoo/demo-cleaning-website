@@ -5,8 +5,9 @@ import { Star, Check, X } from "lucide-react";
 
 // Import images
 import heroImage from "@/assets/hero-clean-room.jpg";
-const kitchenCleaningImage = "/lovable-uploads/7890a6b0-f444-4d7d-a26b-6eb565a7792a.png";
-const ovenCleaningImage = "/lovable-uploads/3a134386-1f2a-47f2-a36f-1b7e62634acc.png";
+import endOfLeaseImage from "@/assets/end-of-lease-clean-room.jpg";
+const generalCleaningImage = "/lovable-uploads/2744211e-310c-4f39-b08c-d5772d73d40e.png";
+const deepCleaningImage = "/lovable-uploads/63dce4d1-64c5-4dd5-b0ef-6bd9d7a3c6ea.png";
 const satisfactionBadgeImage = "/lovable-uploads/721857a0-8cbc-420b-8eb8-a177304fd16c.png";
 const sydneyServiceMapImage = "/lovable-uploads/d22ae5c7-0034-41a0-b474-cea438e99126.png";
 
@@ -59,21 +60,21 @@ const Index = () => {
       title: "General Home Cleaning",
       description: "For a flat or hourly rate, enjoy a spotless home with our general house cleaning services.",
       price: "Starts from $152",
-      image: kitchenCleaningImage,
+      image: generalCleaningImage,
       isRecommended: false,
     },
     {
       title: "End of Lease Cleaning",
       description: "End of lease cleaning services in Sydney with a 100% bond back guarantee",
       price: "Starts from $390",
-      image: kitchenCleaningImage,
+      image: endOfLeaseImage,
       isRecommended: false,
     },
     {
       title: "Deep Cleaning",
       description: "Our deep cleaning services reach every corner of your home, removing dirt and grime from areas that are often overlooked.",
       price: "Starting from $183",
-      image: ovenCleaningImage,
+      image: deepCleaningImage,
       isRecommended: true,
     },
   ];
@@ -429,11 +430,11 @@ const Index = () => {
             ))}
           </div>
 
-          <div className="flex justify-center">
+          <div className="flex justify-center overflow-hidden">
             <img 
               src={sydneyServiceMapImage} 
               alt="Sydney service areas map" 
-              className="w-full max-w-[900px] h-auto object-contain"
+              className="w-full max-w-[2000px] h-auto object-contain scale-[2] transform"
             />
           </div>
         </div>
