@@ -810,25 +810,12 @@ const Index = () => {
         </div>
       </section>
 
-      {/* CTA Section 1 */}
-      <section className="bg-gradient-to-r from-teal-500 to-blue-600 py-20">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl lg:text-4xl font-bold text-white mb-6">
-            Create a customised quote for your cleaning service,<br />
-            then book it online instantly!
-          </h2>
-          <Button size="lg" className="text-xl px-8 py-4 bg-yellow-500 text-black hover:bg-yellow-400 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-lg">
-            QUOTE ME
-          </Button>
-        </div>
-      </section>
-
       {/* CTA Section 2 */}
-      <section className="bg-background py-16">
+      <section className="bg-gradient-to-r from-primary via-primary/95 to-accent py-20">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl lg:text-4xl font-bold mb-6">
+          <h2 className="text-3xl lg:text-4xl font-bold mb-6 text-primary-foreground">
             Try us out today for a cleaning service in Sydney that guarantees a{' '}
-            <span className="text-primary">TidyStar</span> experience
+            <span className="text-orange-300">TidyStar</span> experience
           </h2>
           <Button size="lg" className="text-xl px-8 py-4 bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-lg">
             Get Started Now
