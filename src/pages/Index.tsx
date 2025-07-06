@@ -577,6 +577,13 @@ const Index = () => {
                 </p>
               </div>
             </div>
+            
+            {/* Quote Button */}
+            <div className="text-center mt-12">
+              <Button size="lg" className="text-2xl px-12 py-6 bg-primary text-primary-foreground hover:bg-primary/90 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-xl">
+                Quote Me for General Cleaning
+              </Button>
+            </div>
           </div>
         </div>
       </section>
@@ -731,6 +738,13 @@ const Index = () => {
                   </p>
                 </div>
               </div>
+            </div>
+            
+            {/* Quote Button */}
+            <div className="text-center mt-12">
+              <Button size="lg" className="text-2xl px-12 py-6 bg-accent text-white hover:bg-accent/90 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-xl">
+                Quote Me for End of Lease Cleaning
+              </Button>
             </div>
           </div>
         </div>
