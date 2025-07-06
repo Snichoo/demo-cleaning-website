@@ -581,6 +581,160 @@ const Index = () => {
         </div>
       </section>
 
+      {/* End of Lease Cleaning Section */}
+      <section className="bg-secondary/20 py-16">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto text-center">
+            <h2 className="text-4xl lg:text-5xl font-bold mb-4">End of Lease (Bond) Cleaning</h2>
+            <p className="text-lg text-muted-foreground mb-12">
+              Our bond cleaning AKA end of lease cleaning service will include the following:
+            </p>
+            
+            {/* Main Services Grid */}
+            <div className="grid md:grid-cols-2 gap-8 mb-16 text-left">
+              <div className="space-y-8">
+                <div>
+                  <h3 className="text-2xl font-bold mb-4 text-primary">Kitchen</h3>
+                  <p className="text-muted-foreground">
+                    Thorough cleaning of kitchens, including sinks, taps, benches, splashback, stove, range hood, and cupboards.
+                  </p>
+                </div>
+                
+                <div>
+                  <h3 className="text-2xl font-bold mb-4 text-primary">Oven Cleaning</h3>
+                  <p className="text-muted-foreground">
+                    The inside of the oven will be cleaned, including the oven trays and oven racks.
+                  </p>
+                </div>
+                
+                <div>
+                  <h3 className="text-2xl font-bold mb-4 text-primary">Windows Interiors and Glass Doors</h3>
+                  <p className="text-muted-foreground">
+                    Includes some time for window cleaning: interior glass, tracks, and window sills, plus inside and outside of 1 set of glass doors.
+                  </p>
+                </div>
+                
+                <div>
+                  <h3 className="text-2xl font-bold mb-4 text-primary">Plus More</h3>
+                  <p className="text-muted-foreground">
+                    We'll take care of the details your agent expects, like cleaning your rangehood, skirting boards, cornices, switches, power points, extractor fans, light fittings, door handles, and more.
+                  </p>
+                </div>
+              </div>
+              
+              <div className="space-y-8">
+                <div>
+                  <h3 className="text-2xl font-bold mb-4 text-primary">Thorough Cleaning of All Rooms</h3>
+                  <p className="text-muted-foreground">
+                    Thorough cleaning of bedrooms, living rooms, dining rooms, and all floors.
+                  </p>
+                </div>
+                
+                <div>
+                  <h3 className="text-2xl font-bold mb-4 text-primary">Bathrooms and Laundry</h3>
+                  <p className="text-muted-foreground">
+                    Thorough cleaning of bathrooms and laundry, including sinks, taps, benches, bathtub, shower screen, mirrors and floors.
+                  </p>
+                </div>
+                
+                <div>
+                  <h3 className="text-2xl font-bold mb-4 text-primary">Interiors of Cupboards and Drawers</h3>
+                  <p className="text-muted-foreground">
+                    Interiors of cupboards and drawers in the kitchen, bathrooms, and bedrooms will be wiped clean.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Optional Extras */}
+            <div className="border-t pt-16">
+              <h3 className="text-3xl font-bold mb-8 text-primary">Optional Extras</h3>
+              <p className="text-lg text-muted-foreground mb-8">
+                Add extras and customise your end of lease cleaning service to meet your needs:
+              </p>
+              
+              <div className="grid md:grid-cols-2 gap-6 text-left max-w-5xl mx-auto">
+                <div className="border-l-4 border-primary pl-4 py-3">
+                  <h4 className="font-bold text-lg text-primary mb-2">Carpet Steam Cleaning</h4>
+                  <p className="text-muted-foreground">
+                    Select the number of areas that need carpet steam cleaning cleaning and our end of lease cleaners will add it to their list.
+                  </p>
+                </div>
+                
+                <div className="border-l-4 border-primary pl-4 py-3">
+                  <h4 className="font-bold text-lg text-primary mb-2">Wall Washing</h4>
+                  <p className="text-muted-foreground">
+                    If your walls need washing, we'll gladly invest up to a 1 hour extra on this task. We'lll let you know if more time is needed. Doesn't include skirting boards.
+                  </p>
+                </div>
+                
+                <div className="border-l-4 border-primary pl-4 py-3">
+                  <h4 className="font-bold text-lg text-primary mb-2">Blind Cleaning</h4>
+                  <p className="text-muted-foreground">
+                    Do you need the blinds to be cleaned? Add this extra to your order for thorough blind cleaning.
+                  </p>
+                </div>
+                
+                <div className="border-l-4 border-primary pl-4 py-3">
+                  <h4 className="font-bold text-lg text-primary mb-2">Tumble Dryer Cleaning</h4>
+                  <p className="text-muted-foreground">
+                    Is there a tumbler dryer in need of a thorough scrub? We will clean tumbler dryers for you in a matter of minutes. Add this extra to your bundle and we'll get right on it.
+                  </p>
+                </div>
+                
+                <div className="border-l-4 border-primary pl-4 py-3">
+                  <h4 className="font-bold text-lg text-primary mb-2">Deep Cleaning</h4>
+                  <p className="text-muted-foreground">
+                    If your property requires additional attention, simply include this extra service to ensure our bond cleaners have ample time to address all your needs.
+                  </p>
+                </div>
+                
+                <div className="border-l-4 border-primary pl-4 py-3">
+                  <h4 className="font-bold text-lg text-primary mb-2">End of Lease Flea Treatment (pest control)</h4>
+                  <p className="text-muted-foreground">
+                    If pets resided in your rental property, a pest control certificate confirming completion of flea treatment is required. Add it to your order and we'll provide the treatment.
+                  </p>
+                </div>
+                
+                <div className="border-l-4 border-primary pl-4 py-3">
+                  <h4 className="font-bold text-lg text-primary mb-2">Garage Sweep & Tidy</h4>
+                  <p className="text-muted-foreground">
+                    Does your garage need a little bit of sprucing up? Our professionals will sweep and tidy up your garage too. Just make sure you select the number of car spots in your garage.
+                  </p>
+                </div>
+                
+                <div className="border-l-4 border-primary pl-4 py-3">
+                  <h4 className="font-bold text-lg text-primary mb-2">Fridge Interior</h4>
+                  <p className="text-muted-foreground">
+                    Add fridge interior cleaning to your cleaning order and we'll make sure your fridge is squeaky clean for the next tenant to use it carefree.
+                  </p>
+                </div>
+                
+                <div className="border-l-4 border-primary pl-4 py-3">
+                  <h4 className="font-bold text-lg text-primary mb-2">Dishwasher Interior</h4>
+                  <p className="text-muted-foreground">
+                    Simply Spotless is here to offer additional dishwasher cleaning service. We'll make sure the doors and linings are cared for, after you add this extra to your order.
+                  </p>
+                </div>
+                
+                <div className="border-l-4 border-primary pl-4 py-3">
+                  <h4 className="font-bold text-lg text-primary mb-2">Sliding Glass Doors</h4>
+                  <p className="text-muted-foreground">
+                    Should you possess multiple sets of glass doors, kindly inform us of the quantity needing cleaning. We'll diligently clean both the interior and exterior surfaces of the glass doors, along with their tracks, guaranteeing an exhaustive and meticulous cleaning service.
+                  </p>
+                </div>
+                
+                <div className="border-l-4 border-primary pl-4 py-3">
+                  <h4 className="font-bold text-lg text-primary mb-2">Balcony/Deck/Patio Cleaning</h4>
+                  <p className="text-muted-foreground">
+                    Don't worry about your balcony, deck, or patio because we will pay attention to those areas too if you add them to your initial order. Don't forget to tell us the number of areas you'd like to be cleaned.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Satisfaction Guarantee */}
       <section className="container mx-auto px-4 py-16">
