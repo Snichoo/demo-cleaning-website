@@ -181,13 +181,19 @@ const Index = () => {
                 <div className="absolute -bottom-8 -left-8 bg-white rounded-xl p-6 shadow-xl border border-gray-100">
                   <div className="flex items-center space-x-4">
                     <div className="flex text-yellow-400">
-                      {[...Array(5)].map((_, i) => (
+                      {[...Array(4)].map((_, i) => (
                         <Star key={i} className="w-6 h-6 fill-current" />
                       ))}
+                      <div className="relative w-6 h-6">
+                        <Star className="w-6 h-6 text-gray-300 fill-current absolute" />
+                        <div className="absolute inset-0 overflow-hidden w-1/2">
+                          <Star className="w-6 h-6 text-yellow-400 fill-current" />
+                        </div>
+                      </div>
                     </div>
                     <div>
-                      <div className="font-bold text-xl text-gray-900">5.0 Rating</div>
-                      <div className="text-base text-gray-600">159+ Reviews</div>
+                      <div className="font-bold text-xl text-gray-900">4.5 Rating</div>
+                      <div className="text-base text-gray-600">289 Reviews</div>
                     </div>
                   </div>
                 </div>
@@ -216,24 +222,22 @@ const Index = () => {
       <section className="bg-secondary/30 py-12">
         <div className="container mx-auto px-4">
           <div className="text-center mb-8">
-            <div className="flex items-center justify-center space-x-4 mb-4">
-              <div className="flex items-center space-x-2">
-                <div className="flex text-yellow-400">
-                  {[...Array(4)].map((_, i) => (
-                    <Star key={i} className="w-6 h-6 fill-current" />
-                  ))}
-                  <div className="relative w-6 h-6">
-                    <Star className="w-6 h-6 text-yellow-400 fill-current absolute" />
-                    <div className="absolute inset-0 overflow-hidden w-1/2">
-                      <Star className="w-6 h-6 text-yellow-400 fill-current" />
-                    </div>
+            <p className="font-bold text-3xl mb-4">EXCELLENT</p>
+            <p className="text-lg text-muted-foreground mb-4">Based on 289 reviews</p>
+            <div className="flex items-center justify-center space-x-2 mb-4">
+              <div className="flex text-yellow-400">
+                {[...Array(4)].map((_, i) => (
+                  <Star key={i} className="w-6 h-6 fill-current" />
+                ))}
+                <div className="relative w-6 h-6">
+                  <Star className="w-6 h-6 text-gray-300 fill-current absolute" />
+                  <div className="absolute inset-0 overflow-hidden w-1/2">
+                    <Star className="w-6 h-6 text-yellow-400 fill-current" />
                   </div>
                 </div>
-                <img src={googleTextLogo} alt="Google" className="h-12" />
               </div>
             </div>
-            <p className="font-bold text-3xl mb-2">EXCELLENT</p>
-            <p className="text-lg text-muted-foreground">Based on 289 reviews</p>
+            <img src={googleTextLogo} alt="Google" className="h-16" />
           </div>
           
           <div className="relative overflow-hidden">
@@ -244,8 +248,12 @@ const Index = () => {
                   <Card className="p-6 h-full shadow-lg hover:shadow-xl transition-shadow">
                     <CardContent className="p-0">
                       <div className="flex items-start space-x-4 mb-4">
-                        <div className="w-12 h-12 rounded-full overflow-hidden">
-                          <img src={review.profileImage} alt={review.name} className="w-full h-full object-cover" />
+                        <div className="w-12 h-12 rounded-full overflow-hidden flex items-center justify-center bg-primary text-primary-foreground font-semibold text-lg">
+                          {index === 0 ? (
+                            <img src={review.profileImage} alt={review.name} className="w-full h-full object-cover" />
+                          ) : (
+                            review.avatar
+                          )}
                         </div>
                          <div className="flex-1">
                            <div className="flex items-center space-x-2 mb-1">
@@ -280,8 +288,12 @@ const Index = () => {
                   <Card className="p-6 h-full shadow-lg hover:shadow-xl transition-shadow">
                     <CardContent className="p-0">
                       <div className="flex items-start space-x-4 mb-4">
-                        <div className="w-12 h-12 rounded-full overflow-hidden">
-                          <img src={review.profileImage} alt={review.name} className="w-full h-full object-cover" />
+                        <div className="w-12 h-12 rounded-full overflow-hidden flex items-center justify-center bg-primary text-primary-foreground font-semibold text-lg">
+                          {index === 0 ? (
+                            <img src={review.profileImage} alt={review.name} className="w-full h-full object-cover" />
+                          ) : (
+                            review.avatar
+                          )}
                         </div>
                          <div className="flex-1">
                            <div className="flex items-center space-x-2 mb-1">
