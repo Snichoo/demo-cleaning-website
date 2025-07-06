@@ -117,7 +117,7 @@ const Index = () => {
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4">
-                <Button size="lg" className="text-lg px-8 py-6 bg-primary-foreground text-primary hover:bg-primary-foreground/90 hover:scale-105 transition-all duration-300 shadow-lg">
+                <Button size="lg" className="text-2xl px-12 py-8 bg-white text-primary hover:bg-white/95 hover:scale-105 transition-all duration-300 shadow-2xl font-bold rounded-xl">
                   Get Your Quote
                 </Button>
               </div>
