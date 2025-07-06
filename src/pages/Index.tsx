@@ -418,11 +418,9 @@ const Index = () => {
       <section className="bg-gradient-to-r from-primary via-primary/95 to-accent py-20">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl lg:text-4xl font-bold text-primary-foreground mb-6">
-            Ready to Experience the TidyStar Difference?
+            Create a customised quote for your cleaning service,<br />
+            then book it online instantly!
           </h2>
-          <p className="text-xl text-primary-foreground/90 mb-8 max-w-2xl mx-auto">
-            Join thousands of satisfied customers who trust us with their homes
-          </p>
           <Button size="lg" className="text-xl px-8 py-4 bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-lg">
             Get Your Free Quote Now
           </Button>
