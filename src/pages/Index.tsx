@@ -480,38 +480,58 @@ const Index = () => {
 
       {/* General Home Cleaning Section */}
       <section className="container mx-auto px-4 py-16">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-4xl lg:text-5xl font-bold mb-4">General Home Cleaning</h2>
-          <p className="text-lg text-muted-foreground mb-12">
-            All general residential cleaning services in Sydney include the following:
-          </p>
+          <div className="max-w-4xl mx-auto text-center">
+            <h2 className="text-4xl lg:text-5xl font-bold mb-6">General Home Cleaning</h2>
+            <p className="text-2xl text-muted-foreground mb-16 font-medium">
+              All general residential cleaning services in Sydney include the following:
+            </p>
           
-          {/* Simple Grid Layout */}
-          <div className="grid md:grid-cols-2 gap-8 mb-16 text-left">
-            <div>
-              <h3 className="text-2xl font-bold mb-4 text-primary">Kitchen</h3>
-              <p className="text-muted-foreground mb-6">
-                Clean stove and oven exteriors, sanitise splash-back and bench-top, stack dishwasher, clean sinks and taps, wipe down cabinet and appliance exteriors, clean microwave, and mop floor.
-              </p>
+            {/* Simple Grid Layout */}
+            <div className="grid md:grid-cols-2 gap-12 mb-16 text-left">
+              <div className="space-y-8">
+                <div className="bg-card p-8 rounded-xl shadow-sm border">
+                  <h3 className="text-2xl font-bold mb-4 text-primary flex items-center">
+                    <div className="w-2 h-8 bg-primary rounded-full mr-4"></div>
+                    Kitchen
+                  </h3>
+                  <p className="text-lg text-muted-foreground leading-relaxed">
+                    Clean stove and oven exteriors, sanitise splash-back and bench-top, stack dishwasher, clean sinks and taps, wipe down cabinet and appliance exteriors, clean microwave, and mop floor.
+                  </p>
+                </div>
+                
+                <div className="bg-card p-8 rounded-xl shadow-sm border">
+                  <h3 className="text-2xl font-bold mb-4 text-primary flex items-center">
+                    <div className="w-2 h-8 bg-primary rounded-full mr-4"></div>
+                    Bedrooms & Living Areas
+                  </h3>
+                  <p className="text-lg text-muted-foreground leading-relaxed">
+                    Tidy beds, dust and wipe down furniture, dust and dry wipe electronics, tidy up shoes, toys and clothing, clean floors.
+                  </p>
+                </div>
+              </div>
               
-              <h3 className="text-2xl font-bold mb-4 text-primary">Bedrooms & Living Areas</h3>
-              <p className="text-muted-foreground">
-                Tidy beds, dust and wipe down furniture, dust and dry wipe electronics, tidy up shoes, toys and clothing, clean floors.
-              </p>
+              <div className="space-y-8">
+                <div className="bg-card p-8 rounded-xl shadow-sm border">
+                  <h3 className="text-2xl font-bold mb-4 text-primary flex items-center">
+                    <div className="w-2 h-8 bg-primary rounded-full mr-4"></div>
+                    Bathrooms & Laundry
+                  </h3>
+                  <p className="text-lg text-muted-foreground leading-relaxed">
+                    Clean and sanitise bathtub, shower, shower screen, and recess, scrub and sanitise toilets, polish sinks and taps, clean mirrors and cabinet exteriors, mop and sanitise floor.
+                  </p>
+                </div>
+                
+                <div className="bg-card p-8 rounded-xl shadow-sm border">
+                  <h3 className="text-2xl font-bold mb-4 text-primary flex items-center">
+                    <div className="w-2 h-8 bg-primary rounded-full mr-4"></div>
+                    All Rooms
+                  </h3>
+                  <p className="text-lg text-muted-foreground leading-relaxed">
+                    Dusting, vacuuming carpets, sweeping and mopping floorboards and tiles, clean mirrors, and empty rubbish bins.
+                  </p>
+                </div>
+              </div>
             </div>
-            
-            <div>
-              <h3 className="text-2xl font-bold mb-4 text-primary">Bathrooms & Laundry</h3>
-              <p className="text-muted-foreground mb-6">
-                Clean and sanitise bathtub, shower, shower screen, and recess, scrub and sanitise toilets, polish sinks and taps, clean mirrors and cabinet exteriors, mop and sanitise floor.
-              </p>
-              
-              <h3 className="text-2xl font-bold mb-4 text-primary">All Rooms</h3>
-              <p className="text-muted-foreground">
-                Dusting, vacuuming carpets, sweeping and mopping floorboards and tiles, clean mirrors, and empty rubbish bins.
-              </p>
-            </div>
-          </div>
 
           {/* Optional Extras - Simple List */}
           <div className="border-t pt-16">
@@ -580,8 +600,8 @@ const Index = () => {
             
             {/* Quote Button */}
             <div className="text-center mt-12">
-              <Button size="lg" className="text-2xl px-12 py-6 bg-primary text-primary-foreground hover:bg-primary/90 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-xl">
-                Quote Me for General Cleaning
+              <Button size="lg" className="text-2xl px-12 py-6 bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-xl">
+                Quote Me
               </Button>
             </div>
           </div>
@@ -592,61 +612,82 @@ const Index = () => {
       <section className="bg-secondary/20 py-16">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-4xl lg:text-5xl font-bold mb-4">End of Lease (Bond) Cleaning</h2>
-            <p className="text-lg text-muted-foreground mb-12">
+            <h2 className="text-4xl lg:text-5xl font-bold mb-6">End of Lease (Bond) Cleaning</h2>
+            <p className="text-2xl text-muted-foreground mb-16 font-medium">
               Our bond cleaning AKA end of lease cleaning service will include the following:
             </p>
             
             {/* Main Services Grid */}
-            <div className="grid md:grid-cols-2 gap-8 mb-16 text-left">
+            <div className="grid md:grid-cols-2 gap-12 mb-16 text-left">
               <div className="space-y-8">
-                <div>
-                  <h3 className="text-2xl font-bold mb-4 text-primary">Kitchen</h3>
-                  <p className="text-muted-foreground">
+                <div className="bg-card p-8 rounded-xl shadow-sm border">
+                  <h3 className="text-2xl font-bold mb-4 text-primary flex items-center">
+                    <div className="w-2 h-8 bg-primary rounded-full mr-4"></div>
+                    Kitchen
+                  </h3>
+                  <p className="text-lg text-muted-foreground leading-relaxed">
                     Thorough cleaning of kitchens, including sinks, taps, benches, splashback, stove, range hood, and cupboards.
                   </p>
                 </div>
                 
-                <div>
-                  <h3 className="text-2xl font-bold mb-4 text-primary">Oven Cleaning</h3>
-                  <p className="text-muted-foreground">
+                <div className="bg-card p-8 rounded-xl shadow-sm border">
+                  <h3 className="text-2xl font-bold mb-4 text-primary flex items-center">
+                    <div className="w-2 h-8 bg-primary rounded-full mr-4"></div>
+                    Oven Cleaning
+                  </h3>
+                  <p className="text-lg text-muted-foreground leading-relaxed">
                     The inside of the oven will be cleaned, including the oven trays and oven racks.
                   </p>
                 </div>
                 
-                <div>
-                  <h3 className="text-2xl font-bold mb-4 text-primary">Windows Interiors and Glass Doors</h3>
-                  <p className="text-muted-foreground">
+                <div className="bg-card p-8 rounded-xl shadow-sm border">
+                  <h3 className="text-2xl font-bold mb-4 text-primary flex items-center">
+                    <div className="w-2 h-8 bg-primary rounded-full mr-4"></div>
+                    Windows Interiors and Glass Doors
+                  </h3>
+                  <p className="text-lg text-muted-foreground leading-relaxed">
                     Includes some time for window cleaning: interior glass, tracks, and window sills, plus inside and outside of 1 set of glass doors.
                   </p>
                 </div>
                 
-                <div>
-                  <h3 className="text-2xl font-bold mb-4 text-primary">Plus More</h3>
-                  <p className="text-muted-foreground">
+                <div className="bg-card p-8 rounded-xl shadow-sm border">
+                  <h3 className="text-2xl font-bold mb-4 text-primary flex items-center">
+                    <div className="w-2 h-8 bg-primary rounded-full mr-4"></div>
+                    Plus More
+                  </h3>
+                  <p className="text-lg text-muted-foreground leading-relaxed">
                     We'll take care of the details your agent expects, like cleaning your rangehood, skirting boards, cornices, switches, power points, extractor fans, light fittings, door handles, and more.
                   </p>
                 </div>
               </div>
               
               <div className="space-y-8">
-                <div>
-                  <h3 className="text-2xl font-bold mb-4 text-primary">Thorough Cleaning of All Rooms</h3>
-                  <p className="text-muted-foreground">
+                <div className="bg-card p-8 rounded-xl shadow-sm border">
+                  <h3 className="text-2xl font-bold mb-4 text-primary flex items-center">
+                    <div className="w-2 h-8 bg-primary rounded-full mr-4"></div>
+                    Thorough Cleaning of All Rooms
+                  </h3>
+                  <p className="text-lg text-muted-foreground leading-relaxed">
                     Thorough cleaning of bedrooms, living rooms, dining rooms, and all floors.
                   </p>
                 </div>
                 
-                <div>
-                  <h3 className="text-2xl font-bold mb-4 text-primary">Bathrooms and Laundry</h3>
-                  <p className="text-muted-foreground">
+                <div className="bg-card p-8 rounded-xl shadow-sm border">
+                  <h3 className="text-2xl font-bold mb-4 text-primary flex items-center">
+                    <div className="w-2 h-8 bg-primary rounded-full mr-4"></div>
+                    Bathrooms and Laundry
+                  </h3>
+                  <p className="text-lg text-muted-foreground leading-relaxed">
                     Thorough cleaning of bathrooms and laundry, including sinks, taps, benches, bathtub, shower screen, mirrors and floors.
                   </p>
                 </div>
                 
-                <div>
-                  <h3 className="text-2xl font-bold mb-4 text-primary">Interiors of Cupboards and Drawers</h3>
-                  <p className="text-muted-foreground">
+                <div className="bg-card p-8 rounded-xl shadow-sm border">
+                  <h3 className="text-2xl font-bold mb-4 text-primary flex items-center">
+                    <div className="w-2 h-8 bg-primary rounded-full mr-4"></div>
+                    Interiors of Cupboards and Drawers
+                  </h3>
+                  <p className="text-lg text-muted-foreground leading-relaxed">
                     Interiors of cupboards and drawers in the kitchen, bathrooms, and bedrooms will be wiped clean.
                   </p>
                 </div>
@@ -742,8 +783,8 @@ const Index = () => {
             
             {/* Quote Button */}
             <div className="text-center mt-12">
-              <Button size="lg" className="text-2xl px-12 py-6 bg-accent text-white hover:bg-accent/90 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-xl">
-                Quote Me for End of Lease Cleaning
+              <Button size="lg" className="text-2xl px-12 py-6 bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-xl">
+                Quote Me
               </Button>
             </div>
           </div>
