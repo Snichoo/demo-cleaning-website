@@ -85,28 +85,93 @@ const Index = () => {
       </header>
 
       {/* Hero Section */}
-      <section className="container mx-auto px-4 py-12 lg:py-20">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <div className="space-y-6">
-            <h1 className="text-4xl lg:text-6xl font-bold text-foreground leading-tight">
-              The Best Cleaning Service in <span className="text-primary">Sydney</span>
-            </h1>
-            <p className="text-lg text-muted-foreground">
-              Use our booking form to create a customised quote for a cleaning service in Sydney. 
-              Then book your Simply Spotless home cleaning service or end of lease cleaning online in 2 minutes.
-            </p>
-            <Button size="lg" className="text-lg px-8 py-6">
-              Get Your Quote
-            </Button>
+      <section className="relative overflow-hidden bg-hero-gradient">
+        <div className="absolute inset-0 opacity-30">
+          <div className="absolute inset-0 bg-white/5" style={{
+            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
+          }}></div>
+        </div>
+        
+        <div className="container mx-auto px-4 py-20 lg:py-32 relative">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <div className="space-y-8 relative">
+              {/* Floating badge */}
+              <div className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 text-sm font-medium text-white">
+                <span className="w-2 h-2 bg-accent rounded-full animate-pulse"></span>
+                <span>Sydney's #1 Rated Cleaning Service</span>
+              </div>
+              
+              <h1 className="text-5xl lg:text-7xl font-bold text-white leading-tight">
+                The Best
+                <br />
+                <span className="bg-gradient-to-r from-white to-white/80 bg-clip-text text-transparent">
+                  Cleaning Service
+                </span>
+                <br />
+                in <span className="text-accent drop-shadow-lg">Sydney</span>
+              </h1>
+              
+              <p className="text-xl text-white/90 leading-relaxed max-w-lg">
+                Use our booking form to create a customised quote for a cleaning service in Sydney. 
+                Then book your Simply Spotless home cleaning service or end of lease cleaning online in 2 minutes.
+              </p>
+              
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Button size="lg" className="text-lg px-8 py-6 bg-white text-primary hover:bg-white/90 hover:scale-105 transition-all duration-300 shadow-lg">
+                  Get Your Quote
+                </Button>
+                <Button variant="outline" size="lg" className="text-lg px-8 py-6 border-white/30 text-white hover:bg-white/10 backdrop-blur-sm">
+                  View Services
+                </Button>
+              </div>
+            </div>
+            
+            <div className="relative lg:justify-self-end">
+              {/* Decorative elements */}
+              <div className="absolute -top-8 -right-8 w-32 h-32 bg-white/10 rounded-full blur-3xl"></div>
+              <div className="absolute -bottom-8 -left-8 w-24 h-24 bg-accent/20 rounded-full blur-2xl"></div>
+              
+              {/* Main image container */}
+              <div className="relative">
+                <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-accent/20 rounded-3xl transform rotate-3"></div>
+                <img 
+                  src={heroImage} 
+                  alt="Spotless clean room" 
+                  className="relative rounded-3xl shadow-2xl w-full h-[500px] lg:h-[600px] object-cover transform -rotate-2 hover:rotate-0 transition-transform duration-700 border-4 border-white/20"
+                />
+                
+                {/* Floating stats card */}
+                <div className="absolute -bottom-6 -left-6 bg-white rounded-xl p-4 shadow-xl border border-gray-100">
+                  <div className="flex items-center space-x-3">
+                    <div className="flex text-yellow-400">
+                      {[...Array(5)].map((_, i) => (
+                        <Star key={i} className="w-4 h-4 fill-current" />
+                      ))}
+                    </div>
+                    <div>
+                      <div className="font-bold text-sm text-gray-900">5.0 Rating</div>
+                      <div className="text-xs text-gray-600">159+ Reviews</div>
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Floating guarantee badge */}
+                <div className="absolute -top-6 -right-6 bg-accent text-white rounded-full p-3 shadow-lg transform rotate-12">
+                  <div className="text-center">
+                    <div className="font-bold text-sm">100%</div>
+                    <div className="text-xs">Guarantee</div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-          <div className="relative">
-            <img 
-              src={heroImage} 
-              alt="Spotless clean room" 
-              className="rounded-2xl shadow-2xl w-full h-[400px] object-cover"
-            />
-            <div className="absolute inset-0 bg-hero-gradient rounded-2xl"></div>
-          </div>
+        </div>
+        
+        {/* Bottom wave decoration */}
+        <div className="absolute bottom-0 left-0 right-0">
+          <svg className="w-full h-12 text-background" fill="currentColor" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z"></path>
+          </svg>
         </div>
       </section>
 
