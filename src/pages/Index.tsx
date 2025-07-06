@@ -135,15 +135,15 @@ const Index = () => {
         </div>
         
         <div className="container mx-auto px-4 py-20 lg:py-32 relative">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div className="space-y-8 relative">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="space-y-6 relative">
               {/* Floating badge */}
-              <div className="inline-flex items-center space-x-2 bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/20 rounded-full px-4 py-2 text-lg font-medium text-primary-foreground">
+              <div className="inline-flex items-center space-x-2 bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/20 rounded-full px-4 py-2 text-base font-medium text-primary-foreground">
                 <span className="w-2 h-2 bg-primary-foreground rounded-full animate-pulse"></span>
                 <span>Sydney&apos;s #1 Rated Cleaning Service</span>
               </div>
               
-              <h1 className="text-6xl lg:text-8xl font-bold text-primary-foreground leading-tight drop-shadow-lg">
+              <h1 className="text-4xl lg:text-6xl font-bold text-primary-foreground leading-tight drop-shadow-lg max-w-lg">
                 The Best
                 <br />
                 <span className="text-primary-foreground whitespace-nowrap">Cleaning Service</span>
@@ -151,7 +151,7 @@ const Index = () => {
                 in <span className="text-orange-400 drop-shadow-lg">Sydney</span>
               </h1>
               
-              <p className="text-2xl text-primary-foreground/90 leading-relaxed max-w-lg drop-shadow-sm">
+              <p className="text-lg text-primary-foreground/90 leading-relaxed max-w-md drop-shadow-sm">
                 Use our booking form to create a customised quote for a cleaning service in Sydney. 
                 Then book your Simply Spotless home cleaning service or end of lease cleaning online in 2 minutes.
               </p>
@@ -174,7 +174,7 @@ const Index = () => {
                 <img 
                   src={heroImage} 
                   alt="Spotless clean room" 
-                  className="relative rounded-3xl shadow-2xl w-full h-[500px] lg:h-[600px] object-cover transform -rotate-2 hover:rotate-0 transition-transform duration-700 border-4 border-white/20"
+                  className="relative rounded-3xl shadow-2xl w-full h-[400px] lg:h-[450px] object-cover transform -rotate-2 hover:rotate-0 transition-transform duration-700 border-4 border-white/20"
                 />
                 
                 {/* Floating stats card */}
