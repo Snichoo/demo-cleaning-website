@@ -850,6 +850,72 @@ const Index = () => {
         </div>
       </section>
 
+      {/* FAQ Section */}
+      <section className="bg-background py-16">
+        <div className="container mx-auto px-4">
+          <h2 className="text-4xl lg:text-5xl font-bold text-center mb-12">Frequently Asked Questions</h2>
+          <div className="max-w-4xl mx-auto space-y-8">
+            
+            <Card className="p-6 hover:shadow-lg transition-shadow">
+              <h3 className="text-xl font-semibold mb-3 text-primary">How can I get a quote for a cleaning service in Sydney?</h3>
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                Getting a quote is simple - just click "Quote Me" and complete our booking form. Our system automatically calculates your quote based on your home's size and specific cleaning needs. We determine your home's size using the number of bedrooms and bathrooms, and you can add optional extras to customize the service beyond a standard clean.
+              </p>
+            </Card>
+
+            <Card className="p-6 hover:shadow-lg transition-shadow">
+              <h3 className="text-xl font-semibold mb-3 text-primary">Will you provide equipment?</h3>
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                Yes, our Sydney cleaning professionals bring all necessary equipment and cleaning products at no extra cost. If you prefer us to use your own equipment or specific products (including eco-friendly or organic options), just let the cleaners know when they arrive - they'll be happy to accommodate your preferences.
+              </p>
+            </Card>
+
+            <Card className="p-6 hover:shadow-lg transition-shadow">
+              <h3 className="text-xl font-semibold mb-3 text-primary">How long will it take to clean my home?</h3>
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                Cleaning time varies based on your home's size and selected services. Our system calculates the time needed using your bedroom and bathroom count, plus any additional services you've chosen. While time estimates don't appear during online booking, they're used for administrative planning and we can provide them upon request.
+              </p>
+            </Card>
+
+            <Card className="p-6 hover:shadow-lg transition-shadow">
+              <h3 className="text-xl font-semibold mb-3 text-primary">Do I have to be home when the cleaners come?</h3>
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                No, you don't need to be present. Many Sydney clients provide a key to our cleaners, allowing them to enjoy their free time elsewhere. All our cleaning professionals undergo thorough background checks for your peace of mind.
+              </p>
+            </Card>
+
+            <Card className="p-6 hover:shadow-lg transition-shadow">
+              <h3 className="text-xl font-semibold mb-3 text-primary">How can I book a cleaning service in Sydney?</h3>
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                Booking is straightforward: complete our online form with your cleaning requirements, enter your payment details, and click "book." We'll match you with experienced Sydney cleaning professionals and send an email confirmation of your booking.
+              </p>
+            </Card>
+
+            <Card className="p-6 hover:shadow-lg transition-shadow">
+              <h3 className="text-xl font-semibold mb-3 text-primary">When are the cleaners available to come?</h3>
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                Our extensive network of Sydney cleaners means we have availability most days and times. If you can select a time slot online, it's almost certainly available. For the fastest match with available cleaners, please indicate if your preferred day or time is flexible when booking.
+              </p>
+            </Card>
+
+            <Card className="p-6 hover:shadow-lg transition-shadow">
+              <h3 className="text-xl font-semibold mb-3 text-primary">How many cleaners will come to my home?</h3>
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                The team size depends on your location, requested time, and job duration. Most services include at least two cleaners. Smaller jobs (2-3 hours) may have one cleaner, while larger jobs (over 3 hours) typically have a minimum of two team members.
+              </p>
+            </Card>
+
+            <Card className="p-6 hover:shadow-lg transition-shadow">
+              <h3 className="text-xl font-semibold mb-3 text-primary">How do I pay for my cleaning services?</h3>
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                Your card details are securely encrypted and stored when you book - even our staff cannot access them. We only charge your card after your cleaning service is successfully completed.
+              </p>
+            </Card>
+
+          </div>
+        </div>
+      </section>
+
       {/* Footer */}
       <footer className="bg-primary text-primary-foreground py-12">
         <div className="container mx-auto px-4">
