@@ -1,6 +1,12 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { 
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { Star, Check, X, Plus } from "lucide-react";
 import { useState } from "react";
 
@@ -791,6 +797,32 @@ const Index = () => {
         </div>
       </section>
 
+      {/* CTA Section 1 */}
+      <section className="bg-gradient-to-r from-teal-500 to-blue-600 py-20">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="text-3xl lg:text-4xl font-bold text-white mb-6">
+            Create a customised quote for your cleaning service,<br />
+            then book it online instantly!
+          </h2>
+          <Button size="lg" className="text-xl px-8 py-4 bg-yellow-500 text-black hover:bg-yellow-400 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-lg">
+            QUOTE ME
+          </Button>
+        </div>
+      </section>
+
+      {/* CTA Section 2 */}
+      <section className="bg-background py-16">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="text-3xl lg:text-4xl font-bold mb-6">
+            Try us out today for a cleaning service in Sydney that guarantees a{' '}
+            <span className="text-primary">TidyStar</span> experience
+          </h2>
+          <Button size="lg" className="text-xl px-8 py-4 bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-lg">
+            Get Started Now
+          </Button>
+        </div>
+      </section>
+
       {/* Satisfaction Guarantee */}
       <section className="container mx-auto px-4 py-16">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
@@ -854,64 +886,82 @@ const Index = () => {
       <section className="bg-background py-16">
         <div className="container mx-auto px-4">
           <h2 className="text-4xl lg:text-5xl font-bold text-center mb-12">Frequently Asked Questions</h2>
-          <div className="max-w-4xl mx-auto space-y-8">
-            
-            <Card className="p-6 hover:shadow-lg transition-shadow">
-              <h3 className="text-xl font-semibold mb-3 text-primary">How can I get a quote for a cleaning service in Sydney?</h3>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                Getting a quote is simple - just click "Quote Me" and complete our booking form. Our system automatically calculates your quote based on your home's size and specific cleaning needs. We determine your home's size using the number of bedrooms and bathrooms, and you can add optional extras to customize the service beyond a standard clean.
-              </p>
-            </Card>
+          <div className="max-w-4xl mx-auto">
+            <Accordion type="single" collapsible className="w-full space-y-4">
+              
+              <AccordionItem value="item-1" className="bg-card rounded-lg border px-6">
+                <AccordionTrigger className="text-xl font-semibold text-primary hover:no-underline">
+                  How can I get a quote for a cleaning service in Sydney?
+                </AccordionTrigger>
+                <AccordionContent className="text-lg text-muted-foreground leading-relaxed pt-4">
+                  Getting a quote is simple - just click "Quote Me" and complete our booking form. Our system automatically calculates your quote based on your home's size and specific cleaning needs. We determine your home's size using the number of bedrooms and bathrooms, and you can add optional extras to customize the service beyond a standard clean.
+                </AccordionContent>
+              </AccordionItem>
 
-            <Card className="p-6 hover:shadow-lg transition-shadow">
-              <h3 className="text-xl font-semibold mb-3 text-primary">Will you provide equipment?</h3>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                Yes, our Sydney cleaning professionals bring all necessary equipment and cleaning products at no extra cost. If you prefer us to use your own equipment or specific products (including eco-friendly or organic options), just let the cleaners know when they arrive - they'll be happy to accommodate your preferences.
-              </p>
-            </Card>
+              <AccordionItem value="item-2" className="bg-card rounded-lg border px-6">
+                <AccordionTrigger className="text-xl font-semibold text-primary hover:no-underline">
+                  Will you provide equipment?
+                </AccordionTrigger>
+                <AccordionContent className="text-lg text-muted-foreground leading-relaxed pt-4">
+                  Yes, our Sydney cleaning professionals bring all necessary equipment and cleaning products at no extra cost. If you prefer us to use your own equipment or specific products (including eco-friendly or organic options), just let the cleaners know when they arrive - they'll be happy to accommodate your preferences.
+                </AccordionContent>
+              </AccordionItem>
 
-            <Card className="p-6 hover:shadow-lg transition-shadow">
-              <h3 className="text-xl font-semibold mb-3 text-primary">How long will it take to clean my home?</h3>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                Cleaning time varies based on your home's size and selected services. Our system calculates the time needed using your bedroom and bathroom count, plus any additional services you've chosen. While time estimates don't appear during online booking, they're used for administrative planning and we can provide them upon request.
-              </p>
-            </Card>
+              <AccordionItem value="item-3" className="bg-card rounded-lg border px-6">
+                <AccordionTrigger className="text-xl font-semibold text-primary hover:no-underline">
+                  How long will it take to clean my home?
+                </AccordionTrigger>
+                <AccordionContent className="text-lg text-muted-foreground leading-relaxed pt-4">
+                  Cleaning time varies based on your home's size and selected services. Our system calculates the time needed using your bedroom and bathroom count, plus any additional services you've chosen. While time estimates don't appear during online booking, they're used for administrative planning and we can provide them upon request.
+                </AccordionContent>
+              </AccordionItem>
 
-            <Card className="p-6 hover:shadow-lg transition-shadow">
-              <h3 className="text-xl font-semibold mb-3 text-primary">Do I have to be home when the cleaners come?</h3>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                No, you don't need to be present. Many Sydney clients provide a key to our cleaners, allowing them to enjoy their free time elsewhere. All our cleaning professionals undergo thorough background checks for your peace of mind.
-              </p>
-            </Card>
+              <AccordionItem value="item-4" className="bg-card rounded-lg border px-6">
+                <AccordionTrigger className="text-xl font-semibold text-primary hover:no-underline">
+                  Do I have to be home when the cleaners come?
+                </AccordionTrigger>
+                <AccordionContent className="text-lg text-muted-foreground leading-relaxed pt-4">
+                  No, you don't need to be present. Many Sydney clients provide a key to our cleaners, allowing them to enjoy their free time elsewhere. All our cleaning professionals undergo thorough background checks for your peace of mind.
+                </AccordionContent>
+              </AccordionItem>
 
-            <Card className="p-6 hover:shadow-lg transition-shadow">
-              <h3 className="text-xl font-semibold mb-3 text-primary">How can I book a cleaning service in Sydney?</h3>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                Booking is straightforward: complete our online form with your cleaning requirements, enter your payment details, and click "book." We'll match you with experienced Sydney cleaning professionals and send an email confirmation of your booking.
-              </p>
-            </Card>
+              <AccordionItem value="item-5" className="bg-card rounded-lg border px-6">
+                <AccordionTrigger className="text-xl font-semibold text-primary hover:no-underline">
+                  How can I book a cleaning service in Sydney?
+                </AccordionTrigger>
+                <AccordionContent className="text-lg text-muted-foreground leading-relaxed pt-4">
+                  Booking is straightforward: complete our online form with your cleaning requirements, enter your payment details, and click "book." We'll match you with experienced Sydney cleaning professionals and send an email confirmation of your booking.
+                </AccordionContent>
+              </AccordionItem>
 
-            <Card className="p-6 hover:shadow-lg transition-shadow">
-              <h3 className="text-xl font-semibold mb-3 text-primary">When are the cleaners available to come?</h3>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                Our extensive network of Sydney cleaners means we have availability most days and times. If you can select a time slot online, it's almost certainly available. For the fastest match with available cleaners, please indicate if your preferred day or time is flexible when booking.
-              </p>
-            </Card>
+              <AccordionItem value="item-6" className="bg-card rounded-lg border px-6">
+                <AccordionTrigger className="text-xl font-semibold text-primary hover:no-underline">
+                  When are the cleaners available to come?
+                </AccordionTrigger>
+                <AccordionContent className="text-lg text-muted-foreground leading-relaxed pt-4">
+                  Our extensive network of Sydney cleaners means we have availability most days and times. If you can select a time slot online, it's almost certainly available. For the fastest match with available cleaners, please indicate if your preferred day or time is flexible when booking.
+                </AccordionContent>
+              </AccordionItem>
 
-            <Card className="p-6 hover:shadow-lg transition-shadow">
-              <h3 className="text-xl font-semibold mb-3 text-primary">How many cleaners will come to my home?</h3>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                The team size depends on your location, requested time, and job duration. Most services include at least two cleaners. Smaller jobs (2-3 hours) may have one cleaner, while larger jobs (over 3 hours) typically have a minimum of two team members.
-              </p>
-            </Card>
+              <AccordionItem value="item-7" className="bg-card rounded-lg border px-6">
+                <AccordionTrigger className="text-xl font-semibold text-primary hover:no-underline">
+                  How many cleaners will come to my home?
+                </AccordionTrigger>
+                <AccordionContent className="text-lg text-muted-foreground leading-relaxed pt-4">
+                  The team size depends on your location, requested time, and job duration. Most services include at least two cleaners. Smaller jobs (2-3 hours) may have one cleaner, while larger jobs (over 3 hours) typically have a minimum of two team members.
+                </AccordionContent>
+              </AccordionItem>
 
-            <Card className="p-6 hover:shadow-lg transition-shadow">
-              <h3 className="text-xl font-semibold mb-3 text-primary">How do I pay for my cleaning services?</h3>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                Your card details are securely encrypted and stored when you book - even our staff cannot access them. We only charge your card after your cleaning service is successfully completed.
-              </p>
-            </Card>
+              <AccordionItem value="item-8" className="bg-card rounded-lg border px-6">
+                <AccordionTrigger className="text-xl font-semibold text-primary hover:no-underline">
+                  How do I pay for my cleaning services?
+                </AccordionTrigger>
+                <AccordionContent className="text-lg text-muted-foreground leading-relaxed pt-4">
+                  Your card details are securely encrypted and stored when you book - even our staff cannot access them. We only charge your card after your cleaning service is successfully completed.
+                </AccordionContent>
+              </AccordionItem>
 
+            </Accordion>
           </div>
         </div>
       </section>
