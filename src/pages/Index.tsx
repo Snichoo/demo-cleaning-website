@@ -453,40 +453,52 @@ const Index = () => {
                 </div>
                 <div className="space-y-3">
                   <div className="flex items-start space-x-3">
-                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <Check className="w-4 h-4 text-black mt-1 flex-shrink-0" />
                     <span className="text-sm">Empty bins</span>
                   </div>
                   <div className="flex items-start space-x-3">
-                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <Check className="w-4 h-4 text-black mt-1 flex-shrink-0" />
                     <span className="text-sm">Vacuum and mop all floors</span>
                   </div>
                   <div className="flex items-start space-x-3">
-                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <Check className="w-4 h-4 text-black mt-1 flex-shrink-0" />
                     <span className="text-sm">Dust and wipe down all surfaces</span>
                   </div>
                   <div className="flex items-start space-x-3">
-                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <Check className="w-4 h-4 text-black mt-1 flex-shrink-0" />
                     <span className="text-sm">Dust furniture</span>
                   </div>
                   <div className="flex items-start space-x-3">
-                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <Check className="w-4 h-4 text-black mt-1 flex-shrink-0" />
                     <span className="text-sm">Clean window ledges</span>
                   </div>
                   <div className="flex items-start space-x-3">
-                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <Check className="w-4 h-4 text-black mt-1 flex-shrink-0" />
                     <span className="text-sm">Make beds (upon request)</span>
                   </div>
                   <div className="flex items-start space-x-3">
-                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <Check className="w-4 h-4 text-black mt-1 flex-shrink-0" />
                     <span className="text-sm">Clean hallways, staircases</span>
                   </div>
                   <div className="flex items-start space-x-3">
-                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <Check className="w-4 h-4 text-black mt-1 flex-shrink-0" />
                     <span className="text-sm">Quick de-clutter of floors</span>
                   </div>
                   <div className="flex items-start space-x-3">
-                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <Check className="w-4 h-4 text-black mt-1 flex-shrink-0" />
                     <span className="text-sm">Wipe down electronics</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <X className="w-4 h-4 text-black/30 mt-1 flex-shrink-0" />
+                    <span className="text-sm opacity-30">Inside windows</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <X className="w-4 h-4 text-black/30 mt-1 flex-shrink-0" />
+                    <span className="text-sm opacity-30">Clean cobwebs</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <X className="w-4 h-4 text-black/30 mt-1 flex-shrink-0" />
+                    <span className="text-sm opacity-30">Clean light switches and doorknobs</span>
                   </div>
                 </div>
               </div>
@@ -505,28 +517,32 @@ const Index = () => {
                 </div>
                 <div className="space-y-3">
                   <div className="flex items-start space-x-3">
-                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <Check className="w-4 h-4 text-black mt-1 flex-shrink-0" />
                     <span className="text-sm">Clean all surfaces</span>
                   </div>
                   <div className="flex items-start space-x-3">
-                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <Check className="w-4 h-4 text-black mt-1 flex-shrink-0" />
                     <span className="text-sm">Scrub toilets</span>
                   </div>
                   <div className="flex items-start space-x-3">
-                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <Check className="w-4 h-4 text-black mt-1 flex-shrink-0" />
                     <span className="text-sm">Clean outside of cabinets and drawers</span>
                   </div>
                   <div className="flex items-start space-x-3">
-                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <Check className="w-4 h-4 text-black mt-1 flex-shrink-0" />
                     <span className="text-sm">Clean sinks</span>
                   </div>
                   <div className="flex items-start space-x-3">
-                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <Check className="w-4 h-4 text-black mt-1 flex-shrink-0" />
                     <span className="text-sm">Rinse and wipe bathtubs</span>
                   </div>
                   <div className="flex items-start space-x-3">
-                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <Check className="w-4 h-4 text-black mt-1 flex-shrink-0" />
                     <span className="text-sm">Clean mirrors</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <X className="w-4 h-4 text-black/30 mt-1 flex-shrink-0" />
+                    <span className="text-sm opacity-30">Clean inside cabinets, drawers and shelves</span>
                   </div>
                 </div>
               </div>
@@ -545,32 +561,44 @@ const Index = () => {
                 </div>
                 <div className="space-y-3">
                   <div className="flex items-start space-x-3">
-                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <Check className="w-4 h-4 text-black mt-1 flex-shrink-0" />
                     <span className="text-sm">Wet wipe outside of fridge</span>
                   </div>
                   <div className="flex items-start space-x-3">
-                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <Check className="w-4 h-4 text-black mt-1 flex-shrink-0" />
                     <span className="text-sm">Clean all surfaces</span>
                   </div>
                   <div className="flex items-start space-x-3">
-                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <Check className="w-4 h-4 text-black mt-1 flex-shrink-0" />
                     <span className="text-sm">Wipe down outside of appliances</span>
                   </div>
                   <div className="flex items-start space-x-3">
-                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <Check className="w-4 h-4 text-black mt-1 flex-shrink-0" />
                     <span className="text-sm">Clean sink</span>
                   </div>
                   <div className="flex items-start space-x-3">
-                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <Check className="w-4 h-4 text-black mt-1 flex-shrink-0" />
                     <span className="text-sm">Clean stove</span>
                   </div>
                   <div className="flex items-start space-x-3">
-                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <Check className="w-4 h-4 text-black mt-1 flex-shrink-0" />
                     <span className="text-sm">Wipe down outside of oven</span>
                   </div>
                   <div className="flex items-start space-x-3">
-                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <Check className="w-4 h-4 text-black mt-1 flex-shrink-0" />
                     <span className="text-sm">Clean outside of cabinets and drawers</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <X className="w-4 h-4 text-black/30 mt-1 flex-shrink-0" />
+                    <span className="text-sm opacity-30">Clean range hood and filters</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <X className="w-4 h-4 text-black/30 mt-1 flex-shrink-0" />
+                    <span className="text-sm opacity-30">Clean inside oven</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <X className="w-4 h-4 text-black/30 mt-1 flex-shrink-0" />
+                    <span className="text-sm opacity-30">Clean inside cabinets, drawers and shelves</span>
                   </div>
                 </div>
               </div>
@@ -777,6 +805,10 @@ const Index = () => {
                   <div className="flex items-start space-x-3">
                     <Check className="w-4 h-4 text-black mt-1 flex-shrink-0" />
                     <span className="text-sm">Clean mirrors</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <X className="w-4 h-4 text-black/30 mt-1 flex-shrink-0" />
+                    <span className="text-sm opacity-30">Clean inside cabinets, drawers and shelves</span>
                   </div>
                 </div>
               </div>
