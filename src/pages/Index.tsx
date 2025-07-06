@@ -489,24 +489,24 @@ const Index = () => {
           {/* Simple Grid Layout */}
           <div className="grid md:grid-cols-2 gap-8 mb-16 text-left">
             <div>
-              <h3 className="text-2xl font-bold mb-4 text-primary">🏠 Kitchen</h3>
+              <h3 className="text-2xl font-bold mb-4 text-primary">Kitchen</h3>
               <p className="text-muted-foreground mb-6">
                 Clean stove and oven exteriors, sanitise splash-back and bench-top, stack dishwasher, clean sinks and taps, wipe down cabinet and appliance exteriors, clean microwave, and mop floor.
               </p>
               
-              <h3 className="text-2xl font-bold mb-4 text-primary">🛏️ Bedrooms & Living Areas</h3>
+              <h3 className="text-2xl font-bold mb-4 text-primary">Bedrooms & Living Areas</h3>
               <p className="text-muted-foreground">
                 Tidy beds, dust and wipe down furniture, dust and dry wipe electronics, tidy up shoes, toys and clothing, clean floors.
               </p>
             </div>
             
             <div>
-              <h3 className="text-2xl font-bold mb-4 text-primary">🚿 Bathrooms & Laundry</h3>
+              <h3 className="text-2xl font-bold mb-4 text-primary">Bathrooms & Laundry</h3>
               <p className="text-muted-foreground mb-6">
                 Clean and sanitise bathtub, shower, shower screen, and recess, scrub and sanitise toilets, polish sinks and taps, clean mirrors and cabinet exteriors, mop and sanitise floor.
               </p>
               
-              <h3 className="text-2xl font-bold mb-4 text-primary">🏡 All Rooms</h3>
+              <h3 className="text-2xl font-bold mb-4 text-primary">All Rooms</h3>
               <p className="text-muted-foreground">
                 Dusting, vacuuming carpets, sweeping and mopping floorboards and tiles, clean mirrors, and empty rubbish bins.
               </p>
@@ -520,38 +520,61 @@ const Index = () => {
               Add extras and customise your cleaning service to meet your needs:
             </p>
             
-            <div className="grid md:grid-cols-2 gap-4 text-left max-w-3xl mx-auto">
-              <div className="flex items-center space-x-3 py-2">
-                <span className="text-primary">+</span>
-                <span>Deep Cleaning</span>
+            <div className="grid md:grid-cols-2 gap-6 text-left max-w-5xl mx-auto">
+              <div className="border-l-4 border-primary pl-4 py-3">
+                <h4 className="font-bold text-lg text-primary mb-2">Deep Cleaning</h4>
+                <p className="text-muted-foreground">
+                  For properties that need a bit of extra attention, our home cleaners will remove built-up dust, and scrub mineral deposits or mould.
+                </p>
               </div>
-              <div className="flex items-center space-x-3 py-2">
-                <span className="text-primary">+</span>
-                <span>Window Interiors</span>
+              
+              <div className="border-l-4 border-primary pl-4 py-3">
+                <h4 className="font-bold text-lg text-primary mb-2">Oven Cleaning</h4>
+                <p className="text-muted-foreground">
+                  Need the oven cleaned? We can clean the inside of the oven, including the oven trays and oven racks.
+                </p>
               </div>
-              <div className="flex items-center space-x-3 py-2">
-                <span className="text-primary">+</span>
-                <span>Oven Cleaning</span>
+              
+              <div className="border-l-4 border-primary pl-4 py-3">
+                <h4 className="font-bold text-lg text-primary mb-2">Changing Bedsheets</h4>
+                <p className="text-muted-foreground">
+                  Want your cleaners to change your bedsheets too? No worries, there's an extra for that too.
+                </p>
               </div>
-              <div className="flex items-center space-x-3 py-2">
-                <span className="text-primary">+</span>
-                <span>Blind Cleaning</span>
+              
+              <div className="border-l-4 border-primary pl-4 py-3">
+                <h4 className="font-bold text-lg text-primary mb-2">Sliding Glass Doors</h4>
+                <p className="text-muted-foreground">
+                  If you need window cleaning, then you may also need cleaning of glass doors.
+                </p>
               </div>
-              <div className="flex items-center space-x-3 py-2">
-                <span className="text-primary">+</span>
-                <span>Changing Bedsheets</span>
+              
+              <div className="border-l-4 border-primary pl-4 py-3">
+                <h4 className="font-bold text-lg text-primary mb-2">Window Interiors</h4>
+                <p className="text-muted-foreground">
+                  Streak-free cleaning of window interiors, tracks, and windows sills. Add interiors and exteriors of glass doors as well if required.
+                </p>
               </div>
-              <div className="flex items-center space-x-3 py-2">
-                <span className="text-primary">+</span>
-                <span>Balcony/Deck/Patio Cleaning</span>
+              
+              <div className="border-l-4 border-primary pl-4 py-3">
+                <h4 className="font-bold text-lg text-primary mb-2">Blind Cleaning</h4>
+                <p className="text-muted-foreground">
+                  Got blinds on your windows that need to be cleaned? Simply add the blind cleaning extra to your domestic cleaning service and tell us how many blinds you have.
+                </p>
               </div>
-              <div className="flex items-center space-x-3 py-2">
-                <span className="text-primary">+</span>
-                <span>Sliding Glass Doors</span>
+              
+              <div className="border-l-4 border-primary pl-4 py-3">
+                <h4 className="font-bold text-lg text-primary mb-2">Balcony/Deck/Patio Cleaning</h4>
+                <p className="text-muted-foreground">
+                  Got a balcony, deck, patio, or veranda? Customise your service and we can clean that for you too.
+                </p>
               </div>
-              <div className="flex items-center space-x-3 py-2">
-                <span className="text-primary">+</span>
-                <span>Garage Sweep & Tidy</span>
+              
+              <div className="border-l-4 border-primary pl-4 py-3">
+                <h4 className="font-bold text-lg text-primary mb-2">Garage Sweep & Tidy</h4>
+                <p className="text-muted-foreground">
+                  Feel like spring cleaning your home? Our domestic cleaners can even sweep out and tidy your garage.
+                </p>
               </div>
             </div>
           </div>
