@@ -66,7 +66,7 @@ const Index = () => {
       title: "End of Lease Cleaning",
       description: "End of lease cleaning services in Sydney with a 100% bond back guarantee",
       price: "Starts from $390",
-      image: ovenCleaningImage,
+      image: kitchenCleaningImage,
       isRecommended: false,
     },
     {
@@ -323,7 +323,7 @@ const Index = () => {
                 <img 
                   src={service.image} 
                   alt={service.title}
-                  className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+                  className="w-full h-full object-cover object-[center_20%] transition-transform duration-300 hover:scale-105"
                 />
               </div>
               <CardContent className="p-6">
@@ -383,11 +383,11 @@ const Index = () => {
       {/* Satisfaction Guarantee */}
       <section className="container mx-auto px-4 py-16">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <div className="relative">
+          <div className="relative flex justify-center">
             <img 
               src={satisfactionBadgeImage} 
               alt="100% Satisfaction Guaranteed" 
-              className="rounded-2xl shadow-xl w-full h-[400px] object-contain bg-white p-8"
+              className="w-[500px] h-[500px] object-contain"
             />
           </div>
           <div className="space-y-6">
@@ -429,11 +429,11 @@ const Index = () => {
             ))}
           </div>
 
-          <div className="relative">
+          <div className="flex justify-center">
             <img 
               src={sydneyServiceMapImage} 
               alt="Sydney service areas map" 
-              className="w-full h-[500px] lg:h-[600px] object-contain rounded-2xl shadow-xl bg-gradient-to-br from-teal-50 to-teal-100 p-8"
+              className="w-full max-w-[900px] h-auto object-contain"
             />
           </div>
         </div>
