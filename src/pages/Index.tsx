@@ -5,7 +5,7 @@ import { Star, Check, X, Plus } from "lucide-react";
 import { useState } from "react";
 
 // Import images
-import heroImage from "@/assets/hero-clean-room.jpg";
+import heroImage from "/lovable-uploads/f95aaec9-9081-472d-8441-55ad3aa6ff51.png";
 import endOfLeaseImage from "@/assets/end-of-lease-clean-room.jpg";
 import verifiedBadgeClean from "@/assets/verified-badge-clean.png";
 import profileVanessa from "@/assets/profile-vanessa.jpg";
@@ -174,40 +174,39 @@ const Index = () => {
               <div className="absolute -bottom-8 -left-8 w-24 h-24 bg-accent/20 rounded-full blur-2xl"></div>
               
               {/* Main image container */}
-              <div className="relative">
-                <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-accent/20 rounded-3xl transform rotate-3"></div>
+              <div className="relative flex justify-center">
                 <img 
                   src={heroImage} 
-                  alt="Spotless clean room" 
-                  className="relative rounded-3xl shadow-2xl w-full h-[400px] lg:h-[450px] object-cover transform -rotate-2 hover:rotate-0 transition-transform duration-700 border-4 border-white/20"
+                  alt="Professional cleaner with cleaning supplies" 
+                  className="relative w-full max-w-md h-auto object-contain"
                 />
                 
                 {/* Floating stats card */}
-                <div className="absolute -bottom-8 -left-8 bg-white rounded-xl p-6 shadow-xl border border-gray-100">
-                  <div className="flex items-center space-x-4">
+                <div className="absolute bottom-8 left-4 bg-white rounded-xl p-4 shadow-xl border border-gray-100 z-10">
+                  <div className="flex items-center space-x-3">
                     <div className="flex text-yellow-400">
                       {[...Array(4)].map((_, i) => (
-                        <Star key={i} className="w-6 h-6 fill-current" />
+                        <Star key={i} className="w-5 h-5 fill-current" />
                       ))}
-                      <div className="relative w-6 h-6">
-                        <Star className="w-6 h-6 text-gray-300 fill-current absolute" />
+                      <div className="relative w-5 h-5">
+                        <Star className="w-5 h-5 text-gray-300 fill-current absolute" />
                         <div className="absolute inset-0 overflow-hidden w-1/2">
-                          <Star className="w-6 h-6 text-yellow-400 fill-current" />
+                          <Star className="w-5 h-5 text-yellow-400 fill-current" />
                         </div>
                       </div>
                     </div>
                     <div>
-                      <div className="font-bold text-xl text-gray-900">4.5 Rating</div>
-                      <div className="text-base text-gray-600">289 Reviews</div>
+                      <div className="font-bold text-lg text-gray-900">4.5 Rating</div>
+                      <div className="text-sm text-gray-600">289 Reviews</div>
                     </div>
                   </div>
                 </div>
                 
                 {/* Floating guarantee badge */}
-                <div className="absolute -top-8 -right-8 bg-accent text-white rounded-full p-6 shadow-lg transform rotate-12">
+                <div className="absolute top-8 right-4 bg-accent text-white rounded-full p-4 shadow-lg transform rotate-12 z-10">
                   <div className="text-center">
-                    <div className="font-bold text-xl">100%</div>
-                    <div className="text-base">Guarantee</div>
+                    <div className="font-bold text-lg">100%</div>
+                    <div className="text-sm">Guarantee</div>
                   </div>
                 </div>
               </div>
@@ -286,8 +285,7 @@ const Index = () => {
                             )}
                           </div>
                           
-                          <p className="text-sm text-foreground leading-relaxed mb-2">{review.text}</p>
-                          <button className="text-xs text-blue-600 hover:underline">Read more</button>
+                          <p className="text-sm text-foreground leading-relaxed">{review.text}</p>
                         </CardContent>
                       </Card>
                     </div>
@@ -327,8 +325,7 @@ const Index = () => {
                             )}
                           </div>
                           
-                          <p className="text-sm text-foreground leading-relaxed mb-2">{review.text}</p>
-                          <button className="text-xs text-blue-600 hover:underline">Read more</button>
+                          <p className="text-sm text-foreground leading-relaxed">{review.text}</p>
                         </CardContent>
                       </Card>
                     </div>
