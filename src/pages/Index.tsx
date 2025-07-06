@@ -704,6 +704,10 @@ const Index = () => {
                   </div>
                   <div className="flex items-start space-x-3">
                     <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                    <span className="text-sm">Empty bins</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
                     <span className="text-sm">Clean hallways, staircases</span>
                   </div>
                   <div className="flex items-start space-x-3">
@@ -765,10 +769,6 @@ const Index = () => {
                   <div className="flex items-start space-x-3">
                     <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
                     <span className="text-sm">Clean mirrors</span>
-                  </div>
-                  <div className="flex items-start space-x-3">
-                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
-                    <span className="text-sm">Clean inside cabinets, drawers and shelves</span>
                   </div>
                 </div>
               </div>
@@ -846,7 +846,55 @@ const Index = () => {
                     <div className="w-5 h-5 border-2 border-gray-400 rounded mt-1 flex-shrink-0 flex items-center justify-center">
                       <Plus className="w-3 h-3 text-gray-400" />
                     </div>
-                    <span className="text-sm">Complete wall washing</span>
+                    <span className="text-sm">End of Lease Cleaning</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <div className="w-5 h-5 border-2 border-gray-400 rounded mt-1 flex-shrink-0 flex items-center justify-center">
+                      <Plus className="w-3 h-3 text-gray-400" />
+                    </div>
+                    <span className="text-sm">Inside Cabinets</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <div className="w-5 h-5 border-2 border-gray-400 rounded mt-1 flex-shrink-0 flex items-center justify-center">
+                      <Plus className="w-3 h-3 text-gray-400" />
+                    </div>
+                    <span className="text-sm">Inside Fridge</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <div className="w-5 h-5 border-2 border-gray-400 rounded mt-1 flex-shrink-0 flex items-center justify-center">
+                      <Plus className="w-3 h-3 text-gray-400" />
+                    </div>
+                    <span className="text-sm">Inside Oven</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <div className="w-5 h-5 border-2 border-gray-400 rounded mt-1 flex-shrink-0 flex items-center justify-center">
+                      <Plus className="w-3 h-3 text-gray-400" />
+                    </div>
+                    <span className="text-sm">Interior Windows</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <div className="w-5 h-5 border-2 border-gray-400 rounded mt-1 flex-shrink-0 flex items-center justify-center">
+                      <Plus className="w-3 h-3 text-gray-400" />
+                    </div>
+                    <span className="text-sm">Washing Dishes</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <div className="w-5 h-5 border-2 border-gray-400 rounded mt-1 flex-shrink-0 flex items-center justify-center">
+                      <Plus className="w-3 h-3 text-gray-400" />
+                    </div>
+                    <span className="text-sm">Skirting Boards</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <div className="w-5 h-5 border-2 border-gray-400 rounded mt-1 flex-shrink-0 flex items-center justify-center">
+                      <Plus className="w-3 h-3 text-gray-400" />
+                    </div>
+                    <span className="text-sm">Blinds</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <div className="w-5 h-5 border-2 border-gray-400 rounded mt-1 flex-shrink-0 flex items-center justify-center">
+                      <Plus className="w-3 h-3 text-gray-400" />
+                    </div>
+                    <span className="text-sm">Walls</span>
                   </div>
                   <div className="flex items-start space-x-3">
                     <div className="w-5 h-5 border-2 border-gray-400 rounded mt-1 flex-shrink-0 flex items-center justify-center">
