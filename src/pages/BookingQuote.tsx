@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Sparkles, Building, Clock, Heart, Home, Briefcase } from "lucide-react";
+import { Sparkles, Clock, Home } from "lucide-react";
 
 const BookingQuote = () => {
   const [selectedService, setSelectedService] = useState("End of Lease/Bond Clean");
@@ -10,7 +10,6 @@ const BookingQuote = () => {
   const [selectedStoreys, setSelectedStoreys] = useState(2);
   const [selectedBathrooms, setSelectedBathrooms] = useState(2);
   const [selectedLaundries, setSelectedLaundries] = useState(1);
-  const [selectedSpecialServices, setSelectedSpecialServices] = useState<string[]>([]);
 
   const services = [
     {
@@ -22,7 +21,7 @@ const BookingQuote = () => {
     {
       id: "deep",
       name: "Deep Clean",
-      icon: <Building className="w-8 h-8" />,
+      icon: <Sparkles className="w-8 h-8" />,
       description: "Deep Cleaning is more thorough."
     },
     {
@@ -38,32 +37,6 @@ const BookingQuote = () => {
       description: "Hourly Cleaning is best for partial cleaning services where the whole property does not need to be cleaned."
     }
   ];
-
-  const specialServices = [
-    {
-      id: "ndis",
-      name: "NDIS Cleaning",
-      icon: <Heart className="w-8 h-8" />
-    },
-    {
-      id: "office",
-      name: "Office Cleaning",
-      icon: <Briefcase className="w-8 h-8" />
-    },
-    {
-      id: "commercial",
-      name: "Commercial Cleaning",
-      icon: <Building className="w-8 h-8" />
-    }
-  ];
-
-  const handleSpecialServiceToggle = (serviceId: string) => {
-    setSelectedSpecialServices(prev => 
-      prev.includes(serviceId) 
-        ? prev.filter(id => id !== serviceId)
-        : [...prev, serviceId]
-    );
-  };
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -161,33 +134,6 @@ const BookingQuote = () => {
                 </p>
               </div>
 
-              {/* Special Services */}
-              <div className="mb-8">
-                <h3 className="text-xl font-semibold mb-2">Special services</h3>
-                <p className="text-sm text-gray-600 mb-4">
-                  In this case you will be redirected to corresponding quotation request forms.
-                </p>
-                <div className="grid grid-cols-3 gap-4">
-                  {specialServices.map((service) => (
-                    <button
-                      key={service.id}
-                      onClick={() => handleSpecialServiceToggle(service.id)}
-                      className={`p-4 rounded-lg border-2 transition-all ${
-                        selectedSpecialServices.includes(service.id)
-                          ? "border-primary bg-primary text-white"
-                          : "border-gray-200 hover:border-gray-300"
-                      }`}
-                    >
-                      <div className="flex flex-col items-center text-center space-y-2">
-                        <div className={selectedSpecialServices.includes(service.id) ? "text-white" : "text-primary"}>
-                          {service.icon}
-                        </div>
-                        <span className="font-medium text-sm">{service.name}</span>
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              </div>
 
               {/* Home Size */}
               <div className="mb-8">
