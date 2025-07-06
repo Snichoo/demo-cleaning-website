@@ -29,45 +29,50 @@ const Index = () => {
       text: "Wonderful work. Highly recommended", 
       rating: 5,
       date: "14/10/2024",
-      avatar: "VL",
+      avatar: "V",
       verified: true,
-      profileImage: profileVanessa
+      profileImage: profileVanessa,
+      avatarBg: "#5C6BC0"
     },
     { 
       name: "Sonia Sofat", 
       text: "Very easy and smooth booking process. The end of lease clean was fantastic and done to a high standard and...", 
       rating: 5,
       date: "04/10/2024",
-      avatar: "SS",
+      avatar: "S",
       verified: true,
-      profileImage: profileSonia
+      profileImage: profileSonia,
+      avatarBg: "#EC407A"
     },
     { 
       name: "Jian Tai", 
       text: "Good and thorough cleaning", 
       rating: 5,
       date: "04/10/2024",
-      avatar: "JT",
+      avatar: "J",
       verified: true,
-      profileImage: profileJian
+      profileImage: profileJian,
+      avatarBg: "#F4511E"
     },
     { 
       name: "Michael Chen", 
       text: "Absolutely fantastic service! They left my home spotless and the staff were very professional.", 
       rating: 5,
       date: "28/09/2024",
-      avatar: "MC",
+      avatar: "M",
       verified: true,
-      profileImage: profileMichael
+      profileImage: profileMichael,
+      avatarBg: "#5C6BC0"
     },
     { 
       name: "Sarah Williams", 
       text: "Best cleaning service in Sydney. Great value for money and attention to detail is amazing.", 
       rating: 5,
       date: "22/09/2024",
-      avatar: "SW",
+      avatar: "S",
       verified: true,
-      profileImage: profileSarah
+      profileImage: profileSarah,
+      avatarBg: "#EC407A"
     },
   ];
 
@@ -237,7 +242,9 @@ const Index = () => {
                 </div>
               </div>
             </div>
-            <img src={googleTextLogo} alt="Google" className="h-16" />
+            <div className="flex justify-center">
+              <img src={googleTextLogo} alt="Google" className="h-16" />
+            </div>
           </div>
           
           <div className="relative overflow-hidden">
@@ -248,7 +255,7 @@ const Index = () => {
                   <Card className="p-6 h-full shadow-lg hover:shadow-xl transition-shadow">
                     <CardContent className="p-0">
                       <div className="flex items-start space-x-4 mb-4">
-                        <div className="w-12 h-12 rounded-full overflow-hidden flex items-center justify-center bg-primary text-primary-foreground font-semibold text-lg">
+                        <div className={`w-12 h-12 rounded-full overflow-hidden flex items-center justify-center text-white font-semibold text-lg`} style={index === 0 ? {} : { backgroundColor: review.avatarBg }}>
                           {index === 0 ? (
                             <img src={review.profileImage} alt={review.name} className="w-full h-full object-cover" />
                           ) : (
@@ -288,7 +295,7 @@ const Index = () => {
                   <Card className="p-6 h-full shadow-lg hover:shadow-xl transition-shadow">
                     <CardContent className="p-0">
                       <div className="flex items-start space-x-4 mb-4">
-                        <div className="w-12 h-12 rounded-full overflow-hidden flex items-center justify-center bg-primary text-primary-foreground font-semibold text-lg">
+                        <div className={`w-12 h-12 rounded-full overflow-hidden flex items-center justify-center text-white font-semibold text-lg`} style={index === 0 ? {} : { backgroundColor: review.avatarBg }}>
                           {index === 0 ? (
                             <img src={review.profileImage} alt={review.name} className="w-full h-full object-cover" />
                           ) : (
