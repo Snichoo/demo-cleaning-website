@@ -443,7 +443,7 @@ const Index = () => {
               <div className="space-y-4">
                 <div className="relative h-48 rounded-lg overflow-hidden">
                   <img 
-                    src="/lovable-uploads/379cf469-f7bc-42da-9f5d-b84d9c949344.png" 
+                    src="/lovable-uploads/059cd865-1215-4c12-b700-e927818ce020.png" 
                     alt="Living room cleaning"
                     className="w-full h-full object-cover"
                   />
@@ -496,7 +496,7 @@ const Index = () => {
               <div className="space-y-4">
                 <div className="relative h-48 rounded-lg overflow-hidden">
                   <img 
-                    src="/lovable-uploads/8b75347e-d91b-46a1-bbfd-ded446d4b356.png" 
+                    src="/lovable-uploads/b90629f4-2a50-4c64-beb9-edda94c37c30.png" 
                     alt="Bathroom cleaning"
                     className="w-full h-full object-cover"
                   />
@@ -537,7 +537,7 @@ const Index = () => {
               <div className="space-y-4">
                 <div className="relative h-48 rounded-lg overflow-hidden">
                   <img 
-                    src="/lovable-uploads/d22ae5c7-0034-41a0-b474-cea438e99126.png" 
+                    src="/lovable-uploads/c2e1d7c7-1005-46b0-ac6e-4bcdb539ad12.png" 
                     alt="Kitchen cleaning"
                     className="w-full h-full object-cover"
                   />
@@ -582,7 +582,7 @@ const Index = () => {
               <div className="space-y-4">
                 <div className="relative h-48 rounded-lg overflow-hidden">
                   <img 
-                    src="/lovable-uploads/721857a0-8cbc-420b-8eb8-a177304fd16c.png" 
+                    src="/lovable-uploads/b3121347-6724-41d6-97d9-3cf5bef8a2c7.png" 
                     alt="Optional extras"
                     className="w-full h-full object-cover"
                   />
@@ -647,7 +647,7 @@ const Index = () => {
               <div className="space-y-4">
                 <div className="relative h-48 rounded-lg overflow-hidden">
                   <img 
-                    src="/lovable-uploads/379cf469-f7bc-42da-9f5d-b84d9c949344.png" 
+                    src="/lovable-uploads/059cd865-1215-4c12-b700-e927818ce020.png" 
                     alt="Living room cleaning"
                     className="w-full h-full object-cover"
                   />
@@ -720,7 +720,7 @@ const Index = () => {
               <div className="space-y-4">
                 <div className="relative h-48 rounded-lg overflow-hidden">
                   <img 
-                    src="/lovable-uploads/8b75347e-d91b-46a1-bbfd-ded446d4b356.png" 
+                    src="/lovable-uploads/b90629f4-2a50-4c64-beb9-edda94c37c30.png" 
                     alt="Bathroom cleaning"
                     className="w-full h-full object-cover"
                   />
@@ -761,7 +761,7 @@ const Index = () => {
               <div className="space-y-4">
                 <div className="relative h-48 rounded-lg overflow-hidden">
                   <img 
-                    src="/lovable-uploads/d22ae5c7-0034-41a0-b474-cea438e99126.png" 
+                    src="/lovable-uploads/c2e1d7c7-1005-46b0-ac6e-4bcdb539ad12.png" 
                     alt="Kitchen cleaning"
                     className="w-full h-full object-cover"
                   />
@@ -806,7 +806,7 @@ const Index = () => {
               <div className="space-y-4">
                 <div className="relative h-48 rounded-lg overflow-hidden">
                   <img 
-                    src="/lovable-uploads/721857a0-8cbc-420b-8eb8-a177304fd16c.png" 
+                    src="/lovable-uploads/b3121347-6724-41d6-97d9-3cf5bef8a2c7.png" 
                     alt="Optional extras"
                     className="w-full h-full object-cover"
                   />
