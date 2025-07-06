@@ -203,17 +203,29 @@ const Index = () => {
         <div className="container mx-auto px-4">
           <div className="text-center mb-8">
             <div className="flex items-center justify-center space-x-4 mb-4">
-              <div className="text-4xl font-bold text-blue-600">Google</div>
+              <div className="flex items-center space-x-2">
+                <svg className="w-8 h-8" viewBox="0 0 272 92" fill="none">
+                  <path d="M115.75 47.18c0 12.77-9.99 18.64-22.25 18.64-12.25 0-22.25-5.87-22.25-18.64v-1.96h2.4v1.96c0 11.27 8.8 16.24 19.85 16.24s19.85-4.97 19.85-16.24c0-11.33-8.8-16.24-19.85-16.24-7.33 0-13.17 2.76-16.51 7.18l-1.8-1.66c3.94-5.1 10.59-8.03 18.31-8.03 12.26 0 22.25 5.87 22.25 18.64v1.11z" fill="#4285f4"/>
+                  <path d="M149.77 47.18c0 12.77-9.99 18.64-22.25 18.64s-22.25-5.87-22.25-18.64 9.99-18.64 22.25-18.64 22.25 5.87 22.25 18.64zm-42.10 0c0 11.27 8.8 16.24 19.85 16.24s19.85-4.97 19.85-16.24-8.8-16.24-19.85-16.24-19.85 4.97-19.85 16.24z" fill="#ea4335"/>
+                  <path d="M183.79 47.18c0 12.77-9.99 18.64-22.25 18.64s-22.25-5.87-22.25-18.64 9.99-18.64 22.25-18.64 22.25 5.87 22.25 18.64zm-42.10 0c0 11.27 8.8 16.24 19.85 16.24s19.85-4.97 19.85-16.24-8.8-16.24-19.85-16.24-19.85 4.97-19.85 16.24z" fill="#fbbc05"/>
+                  <path d="M209.48 65.82h-2.4V30.54h2.4v14.02c2.66-3.94 7.75-6.02 13.17-6.02 11.05 0 19.85 4.97 19.85 16.24s-8.8 16.24-19.85 16.24c-5.42 0-10.51-2.08-13.17-6.02v0.82zm13.17-37.28c-10.45 0-15.57 6.02-15.57 16.24s5.12 16.24 15.57 16.24 15.57-6.02 15.57-16.24-5.12-16.24-15.57-16.24z" fill="#4285f4"/>
+                  <path d="M269.88 30.54v35.28h-2.4V59.8c-2.66 3.94-7.75 6.02-13.17 6.02-11.05 0-19.85-4.97-19.85-16.24s8.8-16.24 19.85-16.24c5.42 0 10.51 2.08 13.17 6.02V30.54h2.4zm-15.57 8c-10.45 0-15.57 6.02-15.57 16.24s5.12 16.24 15.57 16.24 15.57-6.02 15.57-16.24-5.12-16.24-15.57-16.24z" fill="#34a853"/>
+                  <path d="M52.29 42.43c0-3.64-3.05-6.64-6.75-6.64-3.64 0-6.75 3-6.75 6.64s3.11 6.64 6.75 6.64c3.7 0 6.75-3 6.75-6.64z" fill="#ea4335"/>
+                  <path d="M66.64 42.43c0-3.64-3.05-6.64-6.75-6.64-3.64 0-6.75 3-6.75 6.64s3.11 6.64 6.75 6.64c3.7 0 6.75-3 6.75-6.64z" fill="#fbbc05"/>
+                  <path d="M52.29 56.78c0-3.64-3.05-6.64-6.75-6.64-3.64 0-6.75 3-6.75 6.64s3.11 6.64 6.75 6.64c3.7 0 6.75-3 6.75-6.64z" fill="#4285f4"/>
+                  <path d="M66.64 56.78c0-3.64-3.05-6.64-6.75-6.64-3.64 0-6.75 3-6.75 6.64s3.11 6.64 6.75 6.64c3.7 0 6.75-3 6.75-6.64z" fill="#34a853"/>
+                </svg>
+              </div>
               <div className="flex items-center space-x-2">
                 <div className="flex text-yellow-400">
                   {[...Array(5)].map((_, i) => (
                     <Star key={i} className="w-6 h-6 fill-current" />
                   ))}
                 </div>
-                <span className="font-semibold text-lg">5.0</span>
+                <span className="font-semibold text-lg">4.5</span>
               </div>
             </div>
-            <p className="font-semibold text-lg mb-2">EXCELLENT</p>
+            <p className="font-bold text-2xl mb-2">EXCELLENT</p>
             <p className="text-muted-foreground">Based on 293 reviews</p>
           </div>
           
@@ -228,35 +240,35 @@ const Index = () => {
                         <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg">
                           {review.avatar}
                         </div>
-                        <div className="flex-1">
-                          <div className="flex items-center space-x-2 mb-1">
-                            <h4 className="font-semibold text-foreground">{review.name}</h4>
-                            <div className="w-4 h-4 text-blue-600">
-                              <svg viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
-                              </svg>
-                            </div>
-                          </div>
-                          <div className="flex items-center space-x-2 mb-2">
-                            <div className="flex text-yellow-400">
-                              {[...Array(5)].map((_, i) => (
-                                <Star key={i} className="w-4 h-4 fill-current" />
-                              ))}
-                            </div>
-                            {review.verified && (
-                              <Check className="w-4 h-4 text-blue-600" />
-                            )}
-                          </div>
-                          <p className="text-sm text-muted-foreground mb-3">{review.date}</p>
-                        </div>
-                        <div className="text-blue-600">
-                          <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
-                            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
-                          </svg>
-                        </div>
+                         <div className="flex-1">
+                           <div className="flex items-center space-x-2 mb-1">
+                             <h4 className="font-semibold text-foreground">{review.name}</h4>
+                           </div>
+                           <div className="flex items-center space-x-2 mb-2">
+                             <div className="flex text-yellow-400">
+                               {[...Array(5)].map((_, i) => (
+                                 <Star key={i} className="w-4 h-4 fill-current" />
+                               ))}
+                             </div>
+                             {review.verified && (
+                               <div className="w-4 h-4">
+                                 <svg viewBox="0 0 24 24" fill="none">
+                                   <circle cx="12" cy="12" r="10" fill="#1877f2"/>
+                                   <path d="M10 14.5l-2.5-2.5 1.4-1.4L10 12.2l4.6-4.6 1.4 1.4L10 14.5z" fill="white"/>
+                                 </svg>
+                               </div>
+                             )}
+                           </div>
+                           <p className="text-sm text-muted-foreground mb-3">{review.date}</p>
+                         </div>
+                         <div className="flex-shrink-0">
+                           <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none">
+                             <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285f4"/>
+                             <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34a853"/>
+                             <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#fbbc05"/>
+                             <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#ea4335"/>
+                           </svg>
+                         </div>
                       </div>
                       <p className="text-foreground leading-relaxed">{review.text}</p>
                     </CardContent>
@@ -272,35 +284,35 @@ const Index = () => {
                         <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg">
                           {review.avatar}
                         </div>
-                        <div className="flex-1">
-                          <div className="flex items-center space-x-2 mb-1">
-                            <h4 className="font-semibold text-foreground">{review.name}</h4>
-                            <div className="w-4 h-4 text-blue-600">
-                              <svg viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
-                              </svg>
-                            </div>
-                          </div>
-                          <div className="flex items-center space-x-2 mb-2">
-                            <div className="flex text-yellow-400">
-                              {[...Array(5)].map((_, i) => (
-                                <Star key={i} className="w-4 h-4 fill-current" />
-                              ))}
-                            </div>
-                            {review.verified && (
-                              <Check className="w-4 h-4 text-blue-600" />
-                            )}
-                          </div>
-                          <p className="text-sm text-muted-foreground mb-3">{review.date}</p>
-                        </div>
-                        <div className="text-blue-600">
-                          <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
-                            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
-                          </svg>
-                        </div>
+                         <div className="flex-1">
+                           <div className="flex items-center space-x-2 mb-1">
+                             <h4 className="font-semibold text-foreground">{review.name}</h4>
+                           </div>
+                           <div className="flex items-center space-x-2 mb-2">
+                             <div className="flex text-yellow-400">
+                               {[...Array(5)].map((_, i) => (
+                                 <Star key={i} className="w-4 h-4 fill-current" />
+                               ))}
+                             </div>
+                             {review.verified && (
+                               <div className="w-4 h-4">
+                                 <svg viewBox="0 0 24 24" fill="none">
+                                   <circle cx="12" cy="12" r="10" fill="#1877f2"/>
+                                   <path d="M10 14.5l-2.5-2.5 1.4-1.4L10 12.2l4.6-4.6 1.4 1.4L10 14.5z" fill="white"/>
+                                 </svg>
+                               </div>
+                             )}
+                           </div>
+                           <p className="text-sm text-muted-foreground mb-3">{review.date}</p>
+                         </div>
+                         <div className="flex-shrink-0">
+                           <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none">
+                             <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285f4"/>
+                             <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34a853"/>
+                             <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#fbbc05"/>
+                             <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#ea4335"/>
+                           </svg>
+                         </div>
                       </div>
                       <p className="text-foreground leading-relaxed">{review.text}</p>
                     </CardContent>
