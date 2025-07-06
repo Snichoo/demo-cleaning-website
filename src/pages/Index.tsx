@@ -6,8 +6,9 @@ import { Star, Check, X } from "lucide-react";
 // Import images
 import heroImage from "@/assets/hero-clean-room.jpg";
 import endOfLeaseImage from "@/assets/end-of-lease-clean-room.jpg";
-import googleLogoClean from "@/assets/google-logo-clean.png";
 import verifiedBadgeClean from "@/assets/verified-badge-clean.png";
+const googleGLogo = "/lovable-uploads/62f09e6e-dfbb-477d-9d96-884f48b77d99.png";
+const googleTextLogo = "/lovable-uploads/83aa7a0b-cc33-4b7b-98cc-f881f45f6654.png";
 const generalCleaningImage = "/lovable-uploads/379cf469-f7bc-42da-9f5d-b84d9c949344.png";
 const deepCleaningImage = "/lovable-uploads/8b75347e-d91b-46a1-bbfd-ded446d4b356.png";
 const satisfactionBadgeImage = "/lovable-uploads/721857a0-8cbc-420b-8eb8-a177304fd16c.png";
@@ -224,8 +225,7 @@ const Index = () => {
                     <Star key={i} className="w-6 h-6 fill-current" />
                   ))}
                 </div>
-                <span className="font-semibold text-lg">4.5</span>
-                <img src={googleLogoClean} alt="Google" className="w-12 h-12" />
+                <img src={googleTextLogo} alt="Google" className="h-8" />
               </div>
             </div>
             <p className="font-bold text-2xl mb-2">EXCELLENT</p>
@@ -262,7 +262,7 @@ const Index = () => {
                            <p className="text-sm text-muted-foreground mb-3">{review.date}</p>
                          </div>
                           <div className="flex-shrink-0">
-                            <img src={googleLogoClean} alt="Google" className="w-8 h-8" />
+                            <img src={googleGLogo} alt="Google" className="w-8 h-8" />
                           </div>
                       </div>
                       <p className="text-foreground leading-relaxed">{review.text}</p>
@@ -298,7 +298,7 @@ const Index = () => {
                            <p className="text-sm text-muted-foreground mb-3">{review.date}</p>
                          </div>
                           <div className="flex-shrink-0">
-                            <img src={googleLogoClean} alt="Google" className="w-8 h-8" />
+                            <img src={googleGLogo} alt="Google" className="w-8 h-8" />
                           </div>
                       </div>
                       <p className="text-foreground leading-relaxed">{review.text}</p>
