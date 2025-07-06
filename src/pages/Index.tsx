@@ -479,152 +479,79 @@ const Index = () => {
       </section>
 
       {/* General Home Cleaning Section */}
-      <section className="bg-secondary/20 py-16">
-        <div className="container mx-auto px-4">
-          <h2 className="text-4xl lg:text-5xl font-bold text-center mb-4">General Home Cleaning</h2>
-          <p className="text-lg text-muted-foreground text-center mb-12 max-w-3xl mx-auto">
-            All <span className="font-semibold text-primary">general residential cleaning services</span> in Sydney include the following:
+      <section className="container mx-auto px-4 py-16">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-4xl lg:text-5xl font-bold mb-4">General Home Cleaning</h2>
+          <p className="text-lg text-muted-foreground mb-12">
+            All general residential cleaning services in Sydney include the following:
           </p>
           
-          {/* Main Cleaning Services - Two Column Layout */}
-          <div className="grid lg:grid-cols-2 gap-12 mb-16">
-            <div className="space-y-8">
-              <div className="flex items-start space-x-4">
-                <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                  <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v0" />
-                  </svg>
-                </div>
-                <div>
-                  <h3 className="text-2xl font-bold mb-3 text-primary">Kitchen</h3>
-                  <p className="text-muted-foreground leading-relaxed">
-                    Clean stove and oven exteriors; sanitise splash-back and bench-top; stack dishwasher; clean sinks and taps; wipe down cabinet and appliance exteriors; clean microwave; and mop floor.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start space-x-4">
-                <div className="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                  <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v0" />
-                  </svg>
-                </div>
-                <div>
-                  <h3 className="text-2xl font-bold mb-3 text-primary">Bedrooms & Living Areas</h3>
-                  <p className="text-muted-foreground leading-relaxed">
-                    Tidy beds; dust and wipe down furniture; dust and dry wipe electronics; tidy up shoes, toys and clothing; clean floors.
-                  </p>
-                </div>
-              </div>
+          {/* Simple Grid Layout */}
+          <div className="grid md:grid-cols-2 gap-8 mb-16 text-left">
+            <div>
+              <h3 className="text-2xl font-bold mb-4 text-primary">🏠 Kitchen</h3>
+              <p className="text-muted-foreground mb-6">
+                Clean stove and oven exteriors, sanitise splash-back and bench-top, stack dishwasher, clean sinks and taps, wipe down cabinet and appliance exteriors, clean microwave, and mop floor.
+              </p>
+              
+              <h3 className="text-2xl font-bold mb-4 text-primary">🛏️ Bedrooms & Living Areas</h3>
+              <p className="text-muted-foreground">
+                Tidy beds, dust and wipe down furniture, dust and dry wipe electronics, tidy up shoes, toys and clothing, clean floors.
+              </p>
             </div>
-
-            <div className="space-y-8">
-              <div className="flex items-start space-x-4">
-                <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                  <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10v11M20 10v11" />
-                  </svg>
-                </div>
-                <div>
-                  <h3 className="text-2xl font-bold mb-3 text-primary">Bathrooms & Laundry</h3>
-                  <p className="text-muted-foreground leading-relaxed">
-                    Clean and sanitise bathtub, shower, shower screen, and recess; scrub and sanitise toilets; polish sinks and taps; clean mirrors and cabinet exteriors; mop and sanitise floor.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start space-x-4">
-                <div className="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                  <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16M3 5a2 2 0 012-2h14a2 2 0 012 2v16l-7-3.5L7 21.5z" />
-                  </svg>
-                </div>
-                <div>
-                  <h3 className="text-2xl font-bold mb-3 text-primary">All Rooms</h3>
-                  <p className="text-muted-foreground leading-relaxed">
-                    Dusting; vacuuming carpets; sweeping and mopping floorboards and tiles; clean mirrors; and empty rubbish bins.
-                  </p>
-                </div>
-              </div>
+            
+            <div>
+              <h3 className="text-2xl font-bold mb-4 text-primary">🚿 Bathrooms & Laundry</h3>
+              <p className="text-muted-foreground mb-6">
+                Clean and sanitise bathtub, shower, shower screen, and recess, scrub and sanitise toilets, polish sinks and taps, clean mirrors and cabinet exteriors, mop and sanitise floor.
+              </p>
+              
+              <h3 className="text-2xl font-bold mb-4 text-primary">🏡 All Rooms</h3>
+              <p className="text-muted-foreground">
+                Dusting, vacuuming carpets, sweeping and mopping floorboards and tiles, clean mirrors, and empty rubbish bins.
+              </p>
             </div>
           </div>
 
-          {/* Optional Extras - Different Style */}
-          <div className="bg-white rounded-2xl p-8 shadow-lg">
-            <div className="text-center mb-8">
-              <h3 className="text-3xl font-bold mb-4 text-primary">Optional Extras</h3>
-              <p className="text-lg text-muted-foreground">
-                <span className="font-semibold">Add extras</span> and customise your cleaning service to meet your needs:
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="space-y-4">
-                <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                  <div className="w-3 h-3 bg-red-500 rounded-full flex-shrink-0"></div>
-                  <div>
-                    <h4 className="font-semibold text-primary">Deep Cleaning</h4>
-                    <p className="text-sm text-muted-foreground">Remove built-up dust and scrub mineral deposits or mould</p>
-                  </div>
-                </div>
-
-                <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                  <div className="w-3 h-3 bg-cyan-500 rounded-full flex-shrink-0"></div>
-                  <div>
-                    <h4 className="font-semibold text-primary">Window Interiors</h4>
-                    <p className="text-sm text-muted-foreground">Streak-free cleaning of window interiors, tracks, and sills</p>
-                  </div>
-                </div>
-
-                <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                  <div className="w-3 h-3 bg-yellow-500 rounded-full flex-shrink-0"></div>
-                  <div>
-                    <h4 className="font-semibold text-primary">Oven Cleaning</h4>
-                    <p className="text-sm text-muted-foreground">Clean inside of oven, including trays and racks</p>
-                  </div>
-                </div>
-
-                <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                  <div className="w-3 h-3 bg-indigo-500 rounded-full flex-shrink-0"></div>
-                  <div>
-                    <h4 className="font-semibold text-primary">Blind Cleaning</h4>
-                    <p className="text-sm text-muted-foreground">Professional cleaning of window blinds</p>
-                  </div>
-                </div>
+          {/* Optional Extras - Simple List */}
+          <div className="border-t pt-16">
+            <h3 className="text-3xl font-bold mb-8 text-primary">Optional Extras</h3>
+            <p className="text-lg text-muted-foreground mb-8">
+              Add extras and customise your cleaning service to meet your needs:
+            </p>
+            
+            <div className="grid md:grid-cols-2 gap-4 text-left max-w-3xl mx-auto">
+              <div className="flex items-center space-x-3 py-2">
+                <span className="text-primary">+</span>
+                <span>Deep Cleaning</span>
               </div>
-
-              <div className="space-y-4">
-                <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                  <div className="w-3 h-3 bg-pink-500 rounded-full flex-shrink-0"></div>
-                  <div>
-                    <h4 className="font-semibold text-primary">Changing Bedsheets</h4>
-                    <p className="text-sm text-muted-foreground">Fresh bedsheet changing service</p>
-                  </div>
-                </div>
-
-                <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                  <div className="w-3 h-3 bg-teal-500 rounded-full flex-shrink-0"></div>
-                  <div>
-                    <h4 className="font-semibold text-primary">Balcony/Deck/Patio Cleaning</h4>
-                    <p className="text-sm text-muted-foreground">Outdoor area cleaning and maintenance</p>
-                  </div>
-                </div>
-
-                <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                  <div className="w-3 h-3 bg-emerald-500 rounded-full flex-shrink-0"></div>
-                  <div>
-                    <h4 className="font-semibold text-primary">Sliding Glass Doors</h4>
-                    <p className="text-sm text-muted-foreground">Professional glass door cleaning</p>
-                  </div>
-                </div>
-
-                <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                  <div className="w-3 h-3 bg-slate-500 rounded-full flex-shrink-0"></div>
-                  <div>
-                    <h4 className="font-semibold text-primary">Garage Sweep & Tidy</h4>
-                    <p className="text-sm text-muted-foreground">Garage cleaning and organization</p>
-                  </div>
-                </div>
+              <div className="flex items-center space-x-3 py-2">
+                <span className="text-primary">+</span>
+                <span>Window Interiors</span>
+              </div>
+              <div className="flex items-center space-x-3 py-2">
+                <span className="text-primary">+</span>
+                <span>Oven Cleaning</span>
+              </div>
+              <div className="flex items-center space-x-3 py-2">
+                <span className="text-primary">+</span>
+                <span>Blind Cleaning</span>
+              </div>
+              <div className="flex items-center space-x-3 py-2">
+                <span className="text-primary">+</span>
+                <span>Changing Bedsheets</span>
+              </div>
+              <div className="flex items-center space-x-3 py-2">
+                <span className="text-primary">+</span>
+                <span>Balcony/Deck/Patio Cleaning</span>
+              </div>
+              <div className="flex items-center space-x-3 py-2">
+                <span className="text-primary">+</span>
+                <span>Sliding Glass Doors</span>
+              </div>
+              <div className="flex items-center space-x-3 py-2">
+                <span className="text-primary">+</span>
+                <span>Garage Sweep & Tidy</span>
               </div>
             </div>
           </div>
