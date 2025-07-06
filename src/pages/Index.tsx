@@ -867,7 +867,7 @@ const Index = () => {
               <div className="space-y-4">
                 <div className="relative">
                   <img 
-                    src={generalCleaningImage} 
+                    src="/lovable-uploads/059cd865-1215-4c12-b700-e927818ce020.png" 
                     alt="Bedroom and Living Areas" 
                     className="w-full h-48 object-cover rounded-lg"
                   />
@@ -931,7 +931,7 @@ const Index = () => {
               <div className="space-y-4">
                 <div className="relative">
                   <img 
-                    src={endOfLeaseImage} 
+                    src="/lovable-uploads/b90629f4-2a50-4c64-beb9-edda94c37c30.png" 
                     alt="Bathroom Cleaning" 
                     className="w-full h-48 object-cover rounded-lg"
                   />
@@ -975,7 +975,7 @@ const Index = () => {
               <div className="space-y-4">
                 <div className="relative">
                   <img 
-                    src={deepCleaningImage} 
+                    src="/lovable-uploads/c2e1d7c7-1005-46b0-ac6e-4bcdb539ad12.png" 
                     alt="Kitchen Cleaning" 
                     className="w-full h-48 object-cover rounded-lg"
                   />
@@ -1031,7 +1031,7 @@ const Index = () => {
               <div className="space-y-4">
                 <div className="relative">
                   <img 
-                    src={endOfLeaseImage} 
+                    src="/lovable-uploads/b3121347-6724-41d6-97d9-3cf5bef8a2c7.png" 
                     alt="Optional Extras" 
                     className="w-full h-48 object-cover rounded-lg"
                   />
