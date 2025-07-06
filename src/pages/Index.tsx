@@ -108,7 +108,7 @@ const Index = () => {
                   Cleaning Service
                 </span>
                 <br />
-                in <span className="text-accent-foreground drop-shadow-lg">Sydney</span>
+                in <span className="text-accent drop-shadow-lg">Sydney</span>
               </h1>
               
               <p className="text-xl text-primary-foreground/90 leading-relaxed max-w-lg drop-shadow-sm">
