@@ -486,186 +486,147 @@ const Index = () => {
             All <span className="font-semibold text-primary">general residential cleaning services</span> in Sydney include the following:
           </p>
           
-          {/* Main Cleaning Services */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-            <Card className="p-6 hover:shadow-card-hover transition-all duration-300 transform hover:-translate-y-1">
-              <CardContent className="p-0">
-                <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center mb-4">
-                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          {/* Main Cleaning Services - Two Column Layout */}
+          <div className="grid lg:grid-cols-2 gap-12 mb-16">
+            <div className="space-y-8">
+              <div className="flex items-start space-x-4">
+                <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                  <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v0" />
                   </svg>
                 </div>
-                <h3 className="text-xl font-bold mb-3 text-primary">Kitchen</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  Clean stove and oven exteriors; sanitise splash-back and bench-top; stack dishwasher; clean sinks and taps; wipe down cabinet and appliance exteriors; clean microwave; and mop floor.
-                </p>
-              </CardContent>
-            </Card>
+                <div>
+                  <h3 className="text-2xl font-bold mb-3 text-primary">Kitchen</h3>
+                  <p className="text-muted-foreground leading-relaxed">
+                    Clean stove and oven exteriors; sanitise splash-back and bench-top; stack dishwasher; clean sinks and taps; wipe down cabinet and appliance exteriors; clean microwave; and mop floor.
+                  </p>
+                </div>
+              </div>
 
-            <Card className="p-6 hover:shadow-card-hover transition-all duration-300 transform hover:-translate-y-1">
-              <CardContent className="p-0">
-                <div className="w-12 h-12 bg-gradient-to-br from-green-500 to-green-600 rounded-full flex items-center justify-center mb-4">
-                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="flex items-start space-x-4">
+                <div className="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                  <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v0" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 className="text-2xl font-bold mb-3 text-primary">Bedrooms & Living Areas</h3>
+                  <p className="text-muted-foreground leading-relaxed">
+                    Tidy beds; dust and wipe down furniture; dust and dry wipe electronics; tidy up shoes, toys and clothing; clean floors.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-8">
+              <div className="flex items-start space-x-4">
+                <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                  <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10v11M20 10v11" />
                   </svg>
                 </div>
-                <h3 className="text-xl font-bold mb-3 text-primary">Bathrooms & Laundry</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  Clean and sanitise bathtub, shower, shower screen, and recess; scrub and sanitise toilets; polish sinks and taps; clean mirrors and cabinet exteriors; mop and sanitise floor.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="p-6 hover:shadow-card-hover transition-all duration-300 transform hover:-translate-y-1">
-              <CardContent className="p-0">
-                <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full flex items-center justify-center mb-4">
-                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v0" />
-                  </svg>
+                <div>
+                  <h3 className="text-2xl font-bold mb-3 text-primary">Bathrooms & Laundry</h3>
+                  <p className="text-muted-foreground leading-relaxed">
+                    Clean and sanitise bathtub, shower, shower screen, and recess; scrub and sanitise toilets; polish sinks and taps; clean mirrors and cabinet exteriors; mop and sanitise floor.
+                  </p>
                 </div>
-                <h3 className="text-xl font-bold mb-3 text-primary">Bedrooms & Living Areas</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  Tidy beds; dust and wipe down furniture; dust and dry wipe electronics; tidy up shoes, toys and clothing; clean floors.
-                </p>
-              </CardContent>
-            </Card>
+              </div>
 
-            <Card className="p-6 hover:shadow-card-hover transition-all duration-300 transform hover:-translate-y-1">
-              <CardContent className="p-0">
-                <div className="w-12 h-12 bg-gradient-to-br from-orange-500 to-orange-600 rounded-full flex items-center justify-center mb-4">
-                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="flex items-start space-x-4">
+                <div className="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                  <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16M3 5a2 2 0 012-2h14a2 2 0 012 2v16l-7-3.5L7 21.5z" />
                   </svg>
                 </div>
-                <h3 className="text-xl font-bold mb-3 text-primary">All Rooms</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  Dusting; vacuuming carpets; sweeping and moping floorboards and tiles; clean mirrors; and empty rubbish bins.
-                </p>
-              </CardContent>
-            </Card>
+                <div>
+                  <h3 className="text-2xl font-bold mb-3 text-primary">All Rooms</h3>
+                  <p className="text-muted-foreground leading-relaxed">
+                    Dusting; vacuuming carpets; sweeping and mopping floorboards and tiles; clean mirrors; and empty rubbish bins.
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
 
-          {/* Optional Extras */}
-          <div className="text-center mb-8">
-            <h3 className="text-3xl font-bold mb-4 text-primary">Optional Extras</h3>
-            <p className="text-lg text-muted-foreground">
-              <span className="font-semibold">Add extras</span> and customise your cleaning service to meet your needs:
-            </p>
-          </div>
+          {/* Optional Extras - Different Style */}
+          <div className="bg-white rounded-2xl p-8 shadow-lg">
+            <div className="text-center mb-8">
+              <h3 className="text-3xl font-bold mb-4 text-primary">Optional Extras</h3>
+              <p className="text-lg text-muted-foreground">
+                <span className="font-semibold">Add extras</span> and customise your cleaning service to meet your needs:
+              </p>
+            </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <Card className="p-6 hover:shadow-card-hover transition-all duration-300 transform hover:-translate-y-1 border-2 border-dashed border-primary/30">
-              <CardContent className="p-0">
-                <div className="w-12 h-12 bg-gradient-to-br from-red-500 to-red-600 rounded-full flex items-center justify-center mb-4">
-                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="space-y-4">
+                <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                  <div className="w-3 h-3 bg-red-500 rounded-full flex-shrink-0"></div>
+                  <div>
+                    <h4 className="font-semibold text-primary">Deep Cleaning</h4>
+                    <p className="text-sm text-muted-foreground">Remove built-up dust and scrub mineral deposits or mould</p>
+                  </div>
                 </div>
-                <h4 className="text-lg font-bold mb-3 text-primary">Deep Cleaning</h4>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  For properties that need a bit of extra attention, our home cleaners will remove built-up dust, and scrub mineral deposits or mould.
-                </p>
-              </CardContent>
-            </Card>
 
-            <Card className="p-6 hover:shadow-card-hover transition-all duration-300 transform hover:-translate-y-1 border-2 border-dashed border-primary/30">
-              <CardContent className="p-0">
-                <div className="w-12 h-12 bg-gradient-to-br from-cyan-500 to-cyan-600 rounded-full flex items-center justify-center mb-4">
-                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                  </svg>
+                <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                  <div className="w-3 h-3 bg-cyan-500 rounded-full flex-shrink-0"></div>
+                  <div>
+                    <h4 className="font-semibold text-primary">Window Interiors</h4>
+                    <p className="text-sm text-muted-foreground">Streak-free cleaning of window interiors, tracks, and sills</p>
+                  </div>
                 </div>
-                <h4 className="text-lg font-bold mb-3 text-primary">Window Interiors</h4>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  Streak-free cleaning of window interiors, tracks, and windows sills. Add interiors and exteriors of glass doors as well if required.
-                </p>
-              </CardContent>
-            </Card>
 
-            <Card className="p-6 hover:shadow-card-hover transition-all duration-300 transform hover:-translate-y-1 border-2 border-dashed border-primary/30">
-              <CardContent className="p-0">
-                <div className="w-12 h-12 bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-full flex items-center justify-center mb-4">
-                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
-                  </svg>
+                <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                  <div className="w-3 h-3 bg-yellow-500 rounded-full flex-shrink-0"></div>
+                  <div>
+                    <h4 className="font-semibold text-primary">Oven Cleaning</h4>
+                    <p className="text-sm text-muted-foreground">Clean inside of oven, including trays and racks</p>
+                  </div>
                 </div>
-                <h4 className="text-lg font-bold mb-3 text-primary">Oven Cleaning</h4>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  Need the oven cleaned? We can clean the inside of the oven, including the oven trays and oven racks.
-                </p>
-              </CardContent>
-            </Card>
 
-            <Card className="p-6 hover:shadow-card-hover transition-all duration-300 transform hover:-translate-y-1 border-2 border-dashed border-primary/30">
-              <CardContent className="p-0">
-                <div className="w-12 h-12 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-full flex items-center justify-center mb-4">
-                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 10h16M4 14h16M4 18h16" />
-                  </svg>
+                <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                  <div className="w-3 h-3 bg-indigo-500 rounded-full flex-shrink-0"></div>
+                  <div>
+                    <h4 className="font-semibold text-primary">Blind Cleaning</h4>
+                    <p className="text-sm text-muted-foreground">Professional cleaning of window blinds</p>
+                  </div>
                 </div>
-                <h4 className="text-lg font-bold mb-3 text-primary">Blind Cleaning</h4>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  Got blinds on your windows that need to be cleaned? Simply add the blind cleaning extra to your domestic cleaning service and tell us how many blinds you have.
-                </p>
-              </CardContent>
-            </Card>
+              </div>
 
-            <Card className="p-6 hover:shadow-card-hover transition-all duration-300 transform hover:-translate-y-1 border-2 border-dashed border-primary/30">
-              <CardContent className="p-0">
-                <div className="w-12 h-12 bg-gradient-to-br from-pink-500 to-pink-600 rounded-full flex items-center justify-center mb-4">
-                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v0" />
-                  </svg>
+              <div className="space-y-4">
+                <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                  <div className="w-3 h-3 bg-pink-500 rounded-full flex-shrink-0"></div>
+                  <div>
+                    <h4 className="font-semibold text-primary">Changing Bedsheets</h4>
+                    <p className="text-sm text-muted-foreground">Fresh bedsheet changing service</p>
+                  </div>
                 </div>
-                <h4 className="text-lg font-bold mb-3 text-primary">Changing Bedsheets</h4>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  Want your cleaners to change your bedsheets too? No worries, there's an extra for that too.
-                </p>
-              </CardContent>
-            </Card>
 
-            <Card className="p-6 hover:shadow-card-hover transition-all duration-300 transform hover:-translate-y-1 border-2 border-dashed border-primary/30">
-              <CardContent className="p-0">
-                <div className="w-12 h-12 bg-gradient-to-br from-teal-500 to-teal-600 rounded-full flex items-center justify-center mb-4">
-                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16M3 5a2 2 0 012-2h14a2 2 0 012 2v16l-7-3.5L7 21.5z" />
-                  </svg>
+                <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                  <div className="w-3 h-3 bg-teal-500 rounded-full flex-shrink-0"></div>
+                  <div>
+                    <h4 className="font-semibold text-primary">Balcony/Deck/Patio Cleaning</h4>
+                    <p className="text-sm text-muted-foreground">Outdoor area cleaning and maintenance</p>
+                  </div>
                 </div>
-                <h4 className="text-lg font-bold mb-3 text-primary">Balcony/Deck/Patio Cleaning</h4>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  Got a balcony, deck, patio, or veranda? Customise your service and we can clean that for you too.
-                </p>
-              </CardContent>
-            </Card>
 
-            <Card className="p-6 hover:shadow-card-hover transition-all duration-300 transform hover:-translate-y-1 border-2 border-dashed border-primary/30">
-              <CardContent className="p-0">
-                <div className="w-12 h-12 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-full flex items-center justify-center mb-4">
-                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                  </svg>
+                <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                  <div className="w-3 h-3 bg-emerald-500 rounded-full flex-shrink-0"></div>
+                  <div>
+                    <h4 className="font-semibold text-primary">Sliding Glass Doors</h4>
+                    <p className="text-sm text-muted-foreground">Professional glass door cleaning</p>
+                  </div>
                 </div>
-                <h4 className="text-lg font-bold mb-3 text-primary">Sliding Glass Doors</h4>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  If you need window cleaning, then you may also need cleaning of glass doors.
-                </p>
-              </CardContent>
-            </Card>
 
-            <Card className="p-6 hover:shadow-card-hover transition-all duration-300 transform hover:-translate-y-1 border-2 border-dashed border-primary/30">
-              <CardContent className="p-0">
-                <div className="w-12 h-12 bg-gradient-to-br from-slate-500 to-slate-600 rounded-full flex items-center justify-center mb-4">
-                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                  </svg>
+                <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                  <div className="w-3 h-3 bg-slate-500 rounded-full flex-shrink-0"></div>
+                  <div>
+                    <h4 className="font-semibold text-primary">Garage Sweep & Tidy</h4>
+                    <p className="text-sm text-muted-foreground">Garage cleaning and organization</p>
+                  </div>
                 </div>
-                <h4 className="text-lg font-bold mb-3 text-primary">Garage Sweep & Tidy</h4>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  Feel like spring cleaning your home? Our domestic cleaners can even sweep out and tidy your garage.
-                </p>
-              </CardContent>
-            </Card>
+              </div>
+            </div>
           </div>
         </div>
       </section>
