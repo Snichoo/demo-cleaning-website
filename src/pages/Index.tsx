@@ -120,9 +120,6 @@ const Index = () => {
                 <Button size="lg" className="text-lg px-8 py-6 bg-primary-foreground text-primary hover:bg-primary-foreground/90 hover:scale-105 transition-all duration-300 shadow-lg">
                   Get Your Quote
                 </Button>
-                <Button variant="outline" size="lg" className="text-lg px-8 py-6 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 backdrop-blur-sm">
-                  View Services
-                </Button>
               </div>
             </div>
             
@@ -141,25 +138,25 @@ const Index = () => {
                 />
                 
                 {/* Floating stats card */}
-                <div className="absolute -bottom-6 -left-6 bg-white rounded-xl p-4 shadow-xl border border-gray-100">
-                  <div className="flex items-center space-x-3">
+                <div className="absolute -bottom-8 -left-8 bg-white rounded-xl p-6 shadow-xl border border-gray-100">
+                  <div className="flex items-center space-x-4">
                     <div className="flex text-yellow-400">
                       {[...Array(5)].map((_, i) => (
-                        <Star key={i} className="w-4 h-4 fill-current" />
+                        <Star key={i} className="w-6 h-6 fill-current" />
                       ))}
                     </div>
                     <div>
-                      <div className="font-bold text-sm text-gray-900">5.0 Rating</div>
-                      <div className="text-xs text-gray-600">159+ Reviews</div>
+                      <div className="font-bold text-lg text-gray-900">5.0 Rating</div>
+                      <div className="text-sm text-gray-600">159+ Reviews</div>
                     </div>
                   </div>
                 </div>
                 
                 {/* Floating guarantee badge */}
-                <div className="absolute -top-6 -right-6 bg-accent text-white rounded-full p-3 shadow-lg transform rotate-12">
+                <div className="absolute -top-8 -right-8 bg-accent text-white rounded-full p-6 shadow-lg transform rotate-12">
                   <div className="text-center">
-                    <div className="font-bold text-sm">100%</div>
-                    <div className="text-xs">Guarantee</div>
+                    <div className="font-bold text-lg">100%</div>
+                    <div className="text-sm">Guarantee</div>
                   </div>
                 </div>
               </div>
@@ -170,7 +167,7 @@ const Index = () => {
         {/* Bottom wave decoration */}
         <div className="absolute bottom-0 left-0 right-0">
           <svg className="w-full h-12 text-background" fill="currentColor" viewBox="0 0 1200 120" preserveAspectRatio="none">
-            <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z"></path>
+            <path d="M1200,0V46.29c-47.79,22.2-103.59,32.17-158,28-70.36-5.37-136.33-33.31-206.8-37.5C761.36,32.43,687.66,53.67,617,72.05c-69.27,18-138.3,24.88-209.4,13.08-36.15-6-69.85-17.84-104.45-29.34C210.51,25,87-14.29,0,52.47V0Z"></path>
           </svg>
         </div>
       </section>
