@@ -106,10 +106,10 @@ const Index = () => {
           ⭐ TidyStar Cleaning
         </div>
         <nav className="hidden md:flex space-x-8">
-          <a href="#services" className="text-foreground hover:text-primary transition-colors">Services</a>
-          <a href="#about" className="text-foreground hover:text-primary transition-colors">About</a>
-          <a href="#areas" className="text-foreground hover:text-primary transition-colors">Areas</a>
-          <Button variant="default">Book Now</Button>
+          <a href="#services" className="text-lg text-foreground hover:text-primary transition-colors">Services</a>
+          <a href="#about" className="text-lg text-foreground hover:text-primary transition-colors">About</a>
+          <a href="#areas" className="text-lg text-foreground hover:text-primary transition-colors">Areas</a>
+          <Button variant="default" className="text-lg">Book Now</Button>
         </nav>
       </header>
 
@@ -130,7 +130,7 @@ const Index = () => {
                 <span>Sydney&apos;s #1 Rated Cleaning Service</span>
               </div>
               
-              <h1 className="text-5xl lg:text-7xl font-bold text-primary-foreground leading-tight drop-shadow-lg">
+              <h1 className="text-6xl lg:text-8xl font-bold text-primary-foreground leading-tight drop-shadow-lg">
                 The Best
                 <br />
                 <span className="text-primary-foreground">
@@ -140,13 +140,13 @@ const Index = () => {
                 in <span className="text-orange-400 drop-shadow-lg">Sydney</span>
               </h1>
               
-              <p className="text-xl text-primary-foreground/90 leading-relaxed max-w-lg drop-shadow-sm">
+              <p className="text-2xl text-primary-foreground/90 leading-relaxed max-w-lg drop-shadow-sm">
                 Use our booking form to create a customised quote for a cleaning service in Sydney. 
                 Then book your Simply Spotless home cleaning service or end of lease cleaning online in 2 minutes.
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4">
-                <Button size="lg" className="text-3xl px-16 py-10 bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-all duration-300 shadow-2xl font-bold rounded-2xl border-4 border-orange-400">
+                <Button size="lg" className="text-4xl px-16 py-10 bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-all duration-300 shadow-2xl font-bold rounded-2xl border-4 border-orange-400">
                   Get Your Quote
                 </Button>
               </div>
@@ -175,8 +175,8 @@ const Index = () => {
                       ))}
                     </div>
                     <div>
-                      <div className="font-bold text-lg text-gray-900">5.0 Rating</div>
-                      <div className="text-sm text-gray-600">159+ Reviews</div>
+                      <div className="font-bold text-xl text-gray-900">5.0 Rating</div>
+                      <div className="text-base text-gray-600">159+ Reviews</div>
                     </div>
                   </div>
                 </div>
@@ -184,8 +184,8 @@ const Index = () => {
                 {/* Floating guarantee badge */}
                 <div className="absolute -top-8 -right-8 bg-accent text-white rounded-full p-6 shadow-lg transform rotate-12">
                   <div className="text-center">
-                    <div className="font-bold text-lg">100%</div>
-                    <div className="text-sm">Guarantee</div>
+                    <div className="font-bold text-xl">100%</div>
+                    <div className="text-base">Guarantee</div>
                   </div>
                 </div>
               </div>
@@ -228,8 +228,8 @@ const Index = () => {
                 <img src={googleTextLogo} alt="Google" className="h-8" />
               </div>
             </div>
-            <p className="font-bold text-2xl mb-2">EXCELLENT</p>
-            <p className="text-muted-foreground">Based on 293 reviews</p>
+            <p className="font-bold text-3xl mb-2">EXCELLENT</p>
+            <p className="text-lg text-muted-foreground">Based on 293 reviews</p>
           </div>
           
           <div className="relative overflow-hidden">
@@ -245,7 +245,7 @@ const Index = () => {
                         </div>
                          <div className="flex-1">
                            <div className="flex items-center space-x-2 mb-1">
-                             <h4 className="font-semibold text-foreground">{review.name}</h4>
+                             <h4 className="font-semibold text-lg text-foreground">{review.name}</h4>
                            </div>
                            <div className="flex items-center space-x-2 mb-2">
                              <div className="flex text-yellow-400">
@@ -259,13 +259,13 @@ const Index = () => {
                                 </div>
                               )}
                            </div>
-                           <p className="text-sm text-muted-foreground mb-3">{review.date}</p>
+                           <p className="text-base text-muted-foreground mb-3">{review.date}</p>
                          </div>
                           <div className="flex-shrink-0">
                             <img src={googleGLogo} alt="Google" className="w-8 h-8" />
                           </div>
                       </div>
-                      <p className="text-foreground leading-relaxed">{review.text}</p>
+                      <p className="text-lg text-foreground leading-relaxed">{review.text}</p>
                     </CardContent>
                   </Card>
                 </div>
@@ -281,7 +281,7 @@ const Index = () => {
                         </div>
                          <div className="flex-1">
                            <div className="flex items-center space-x-2 mb-1">
-                             <h4 className="font-semibold text-foreground">{review.name}</h4>
+                             <h4 className="font-semibold text-lg text-foreground">{review.name}</h4>
                            </div>
                            <div className="flex items-center space-x-2 mb-2">
                              <div className="flex text-yellow-400">
@@ -295,13 +295,13 @@ const Index = () => {
                                 </div>
                               )}
                            </div>
-                           <p className="text-sm text-muted-foreground mb-3">{review.date}</p>
+                           <p className="text-base text-muted-foreground mb-3">{review.date}</p>
                          </div>
                           <div className="flex-shrink-0">
                             <img src={googleGLogo} alt="Google" className="w-8 h-8" />
                           </div>
                       </div>
-                      <p className="text-foreground leading-relaxed">{review.text}</p>
+                      <p className="text-lg text-foreground leading-relaxed">{review.text}</p>
                     </CardContent>
                   </Card>
                 </div>
@@ -313,7 +313,7 @@ const Index = () => {
 
       {/* Services Section */}
       <section id="services" className="container mx-auto px-4 py-16">
-        <h2 className="text-3xl lg:text-4xl font-bold text-center mb-12">Our Services</h2>
+        <h2 className="text-4xl lg:text-5xl font-bold text-center mb-12">Our Services</h2>
         <div className="grid md:grid-cols-3 gap-8">
           {services.map((service, index) => (
             <Card key={index} className="relative overflow-hidden hover:shadow-card-hover transition-all duration-300 transform hover:-translate-y-2">
@@ -330,11 +330,11 @@ const Index = () => {
                 />
               </div>
               <CardContent className="p-6">
-                <h3 className="text-xl font-semibold mb-3">{service.title}</h3>
-                <p className="text-muted-foreground mb-4">{service.description}</p>
+                <h3 className="text-2xl font-semibold mb-3">{service.title}</h3>
+                <p className="text-lg text-muted-foreground mb-4">{service.description}</p>
                 <div className="flex justify-between items-center">
-                  <span className="text-lg font-bold text-primary">{service.price}</span>
-                  <Button variant="outline">Learn More</Button>
+                  <span className="text-xl font-bold text-primary">{service.price}</span>
+                  <Button variant="outline" className="text-lg">Learn More</Button>
                 </div>
               </CardContent>
             </Card>
@@ -345,21 +345,21 @@ const Index = () => {
       {/* Comparison Table */}
       <section className="bg-secondary/20 py-16">
         <div className="container mx-auto px-4">
-          <h2 className="text-3xl lg:text-4xl font-bold text-center mb-12">What Makes Us Different?</h2>
+          <h2 className="text-4xl lg:text-5xl font-bold text-center mb-12">What Makes Us Different?</h2>
           <div className="max-w-4xl mx-auto bg-card rounded-2xl shadow-service overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead className="bg-primary text-primary-foreground">
                   <tr>
-                    <th className="text-left p-4 font-semibold">Benefits</th>
-                    <th className="text-center p-4 font-semibold">TidyStar Cleaning</th>
-                    <th className="text-center p-4 font-semibold">Standard Cleaning Companies</th>
+                    <th className="text-left p-4 text-lg font-semibold">Benefits</th>
+                    <th className="text-center p-4 text-lg font-semibold">TidyStar Cleaning</th>
+                    <th className="text-center p-4 text-lg font-semibold">Standard Cleaning Companies</th>
                   </tr>
                 </thead>
                 <tbody>
                   {comparisonData.map((row, index) => (
                     <tr key={index} className={index % 2 === 0 ? "bg-secondary/10" : "bg-background"}>
-                      <td className="p-4 font-medium">{row.benefit}</td>
+                      <td className="p-4 text-lg font-medium">{row.benefit}</td>
                       <td className="p-4 text-center">
                         {row.tidyStar ? (
                           <Check className="w-6 h-6 text-accent mx-auto" />
@@ -394,17 +394,17 @@ const Index = () => {
             />
           </div>
           <div className="space-y-6">
-            <h2 className="text-3xl lg:text-4xl font-bold">
+            <h2 className="text-4xl lg:text-5xl font-bold">
               We offer a <span className="text-accent">100% satisfaction guarantee</span> on our cleaning services.
             </h2>
-            <p className="text-lg text-muted-foreground">
+            <p className="text-xl text-muted-foreground">
               If your cleaner misses something on the <strong>cleaning service checklist</strong>, 
               we'll send the cleaner back to redo it free of charge.
             </p>
-            <p className="text-lg text-muted-foreground">
+            <p className="text-xl text-muted-foreground">
               We also offer a <strong className="text-accent">100% bond back guarantee</strong> on end of lease cleaning services.
             </p>
-            <p className="text-lg text-muted-foreground">
+            <p className="text-xl text-muted-foreground">
               If your cleaners miss something on your <strong>end of lease cleaning checklist</strong>, 
               we'll send the cleaners back free of charge.
             </p>
@@ -415,8 +415,8 @@ const Index = () => {
       {/* Service Areas */}
       <section id="areas" className="bg-secondary/20 py-16">
         <div className="container mx-auto px-4">
-          <h2 className="text-3xl lg:text-4xl font-bold text-center mb-6">Areas We Service</h2>
-          <p className="text-center text-muted-foreground mb-8 max-w-3xl mx-auto">
+          <h2 className="text-4xl lg:text-5xl font-bold text-center mb-6">Areas We Service</h2>
+          <p className="text-lg text-center text-muted-foreground mb-8 max-w-3xl mx-auto">
             Simply Spotless provides home cleaning services to most of Sydney. The map below shows the areas of Sydney 
             that we service in Green. If your home is located within one of the areas shown in green, 
             then you can be certain that we currently service your area.
@@ -426,7 +426,7 @@ const Index = () => {
             {serviceAreas.map((area, index) => (
               <Card key={index} className="p-4 text-center hover:shadow-lg transition-shadow">
                 <CardContent className="p-0">
-                  <span className="font-medium">{area}</span>
+                  <span className="text-lg font-medium">{area}</span>
                 </CardContent>
               </Card>
             ))}
@@ -447,41 +447,41 @@ const Index = () => {
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-4 gap-8">
             <div>
-              <h3 className="text-xl font-bold mb-4">⭐ TidyStar Cleaning</h3>
-              <p className="text-primary-foreground/80">
+              <h3 className="text-2xl font-bold mb-4">⭐ TidyStar Cleaning</h3>
+              <p className="text-lg text-primary-foreground/80">
                 Sydney's most trusted cleaning service with 100% satisfaction guarantee.
               </p>
             </div>
             <div>
-              <h4 className="font-semibold mb-4">Services</h4>
-              <ul className="space-y-2 text-primary-foreground/80">
+              <h4 className="text-lg font-semibold mb-4">Services</h4>
+              <ul className="space-y-2 text-lg text-primary-foreground/80">
                 <li>General Home Cleaning</li>
                 <li>End of Lease Cleaning</li>
                 <li>Deep Cleaning</li>
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold mb-4">Contact</h4>
-              <ul className="space-y-2 text-primary-foreground/80">
+              <h4 className="text-lg font-semibold mb-4">Contact</h4>
+              <ul className="space-y-2 text-lg text-primary-foreground/80">
                 <li>Phone: (02) 1234 5678</li>
                 <li>Email: info@tidystarcleaning.com.au</li>
                 <li>Available 7 days a week</li>
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold mb-4">Follow Us</h4>
+              <h4 className="text-lg font-semibold mb-4">Follow Us</h4>
               <div className="flex space-x-4">
-                <Button variant="outline" size="sm" className="text-primary-foreground border-primary-foreground/20">
+                <Button variant="outline" size="sm" className="text-lg text-primary-foreground border-primary-foreground/20">
                   Facebook
                 </Button>
-                <Button variant="outline" size="sm" className="text-primary-foreground border-primary-foreground/20">
+                <Button variant="outline" size="sm" className="text-lg text-primary-foreground border-primary-foreground/20">
                   Instagram
                 </Button>
               </div>
             </div>
           </div>
           <div className="border-t border-primary-foreground/20 mt-8 pt-8 text-center">
-            <p className="text-primary-foreground/80">
+            <p className="text-lg text-primary-foreground/80">
               © 2024 TidyStar Cleaning. All rights reserved.
             </p>
           </div>
