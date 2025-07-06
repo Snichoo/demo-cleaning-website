@@ -85,10 +85,10 @@ const Index = () => {
       </header>
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-hero-gradient">
-        <div className="absolute inset-0 opacity-30">
-          <div className="absolute inset-0 bg-white/5" style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
+      <section className="relative overflow-hidden bg-gradient-to-br from-primary via-primary/90 to-accent">
+        <div className="absolute inset-0 opacity-20">
+          <div className="absolute inset-0 bg-foreground/5" style={{
+            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
           }}></div>
         </div>
         
@@ -96,31 +96,31 @@ const Index = () => {
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className="space-y-8 relative">
               {/* Floating badge */}
-              <div className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 text-sm font-medium text-white">
-                <span className="w-2 h-2 bg-accent rounded-full animate-pulse"></span>
-                <span>Sydney's #1 Rated Cleaning Service</span>
+              <div className="inline-flex items-center space-x-2 bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/20 rounded-full px-4 py-2 text-sm font-medium text-primary-foreground">
+                <span className="w-2 h-2 bg-primary-foreground rounded-full animate-pulse"></span>
+                <span>Sydney&apos;s #1 Rated Cleaning Service</span>
               </div>
               
-              <h1 className="text-5xl lg:text-7xl font-bold text-white leading-tight">
+              <h1 className="text-5xl lg:text-7xl font-bold text-primary-foreground leading-tight drop-shadow-lg">
                 The Best
                 <br />
-                <span className="bg-gradient-to-r from-white to-white/80 bg-clip-text text-transparent">
+                <span className="text-primary-foreground">
                   Cleaning Service
                 </span>
                 <br />
-                in <span className="text-accent drop-shadow-lg">Sydney</span>
+                in <span className="text-primary-foreground drop-shadow-lg">Sydney</span>
               </h1>
               
-              <p className="text-xl text-white/90 leading-relaxed max-w-lg">
+              <p className="text-xl text-primary-foreground/90 leading-relaxed max-w-lg drop-shadow-sm">
                 Use our booking form to create a customised quote for a cleaning service in Sydney. 
                 Then book your Simply Spotless home cleaning service or end of lease cleaning online in 2 minutes.
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4">
-                <Button size="lg" className="text-lg px-8 py-6 bg-white text-primary hover:bg-white/90 hover:scale-105 transition-all duration-300 shadow-lg">
+                <Button size="lg" className="text-lg px-8 py-6 bg-primary-foreground text-primary hover:bg-primary-foreground/90 hover:scale-105 transition-all duration-300 shadow-lg">
                   Get Your Quote
                 </Button>
-                <Button variant="outline" size="lg" className="text-lg px-8 py-6 border-white/30 text-white hover:bg-white/10 backdrop-blur-sm">
+                <Button variant="outline" size="lg" className="text-lg px-8 py-6 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 backdrop-blur-sm">
                   View Services
                 </Button>
               </div>
