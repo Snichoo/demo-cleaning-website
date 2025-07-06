@@ -108,7 +108,7 @@ const Index = () => {
                   Cleaning Service
                 </span>
                 <br />
-                in <span className="text-accent drop-shadow-lg">Sydney</span>
+                in <span className="text-orange-400 drop-shadow-lg">Sydney</span>
               </h1>
               
               <p className="text-xl text-primary-foreground/90 leading-relaxed max-w-lg drop-shadow-sm">
@@ -117,7 +117,7 @@ const Index = () => {
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4">
-                <Button size="lg" className="text-2xl px-12 py-8 bg-white text-primary hover:bg-white/95 hover:scale-105 transition-all duration-300 shadow-2xl font-bold rounded-xl">
+                <Button size="lg" className="text-3xl px-16 py-10 bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-all duration-300 shadow-2xl font-bold rounded-2xl border-4 border-orange-400">
                   Get Your Quote
                 </Button>
               </div>
