@@ -8,6 +8,11 @@ import { useState } from "react";
 import heroImage from "@/assets/hero-clean-room.jpg";
 import endOfLeaseImage from "@/assets/end-of-lease-clean-room.jpg";
 import verifiedBadgeClean from "@/assets/verified-badge-clean.png";
+import profileVanessa from "@/assets/profile-vanessa.jpg";
+import profileSonia from "@/assets/profile-sonia.jpg";
+import profileJian from "@/assets/profile-jian.jpg";
+import profileMichael from "@/assets/profile-michael.jpg";
+import profileSarah from "@/assets/profile-sarah.jpg";
 const googleGLogo = "/lovable-uploads/62f09e6e-dfbb-477d-9d96-884f48b77d99.png";
 const googleTextLogo = "/lovable-uploads/83aa7a0b-cc33-4b7b-98cc-f881f45f6654.png";
 const generalCleaningImage = "/lovable-uploads/379cf469-f7bc-42da-9f5d-b84d9c949344.png";
@@ -25,7 +30,8 @@ const Index = () => {
       rating: 5,
       date: "14/10/2024",
       avatar: "VL",
-      verified: true
+      verified: true,
+      profileImage: profileVanessa
     },
     { 
       name: "Sonia Sofat", 
@@ -33,7 +39,8 @@ const Index = () => {
       rating: 5,
       date: "04/10/2024",
       avatar: "SS",
-      verified: true
+      verified: true,
+      profileImage: profileSonia
     },
     { 
       name: "Jian Tai", 
@@ -41,7 +48,8 @@ const Index = () => {
       rating: 5,
       date: "04/10/2024",
       avatar: "JT",
-      verified: true
+      verified: true,
+      profileImage: profileJian
     },
     { 
       name: "Michael Chen", 
@@ -49,7 +57,8 @@ const Index = () => {
       rating: 5,
       date: "28/09/2024",
       avatar: "MC",
-      verified: true
+      verified: true,
+      profileImage: profileMichael
     },
     { 
       name: "Sarah Williams", 
@@ -57,7 +66,8 @@ const Index = () => {
       rating: 5,
       date: "22/09/2024",
       avatar: "SW",
-      verified: true
+      verified: true,
+      profileImage: profileSarah
     },
   ];
 
@@ -136,7 +146,7 @@ const Index = () => {
               <h1 className="text-6xl lg:text-8xl font-bold text-primary-foreground leading-tight drop-shadow-lg">
                 The Best
                 <br />
-                <span className="text-primary-foreground">Cleaning Service</span>
+                <span className="text-primary-foreground whitespace-nowrap">Cleaning Service</span>
                 <br />
                 in <span className="text-orange-400 drop-shadow-lg">Sydney</span>
               </h1>
@@ -209,15 +219,21 @@ const Index = () => {
             <div className="flex items-center justify-center space-x-4 mb-4">
               <div className="flex items-center space-x-2">
                 <div className="flex text-yellow-400">
-                  {[...Array(5)].map((_, i) => (
+                  {[...Array(4)].map((_, i) => (
                     <Star key={i} className="w-6 h-6 fill-current" />
                   ))}
+                  <div className="relative w-6 h-6">
+                    <Star className="w-6 h-6 text-yellow-400 fill-current absolute" />
+                    <div className="absolute inset-0 overflow-hidden w-1/2">
+                      <Star className="w-6 h-6 text-yellow-400 fill-current" />
+                    </div>
+                  </div>
                 </div>
                 <img src={googleTextLogo} alt="Google" className="h-12" />
               </div>
             </div>
             <p className="font-bold text-3xl mb-2">EXCELLENT</p>
-            <p className="text-lg text-muted-foreground">Based on 293 reviews</p>
+            <p className="text-lg text-muted-foreground">Based on 289 reviews</p>
           </div>
           
           <div className="relative overflow-hidden">
@@ -228,8 +244,8 @@ const Index = () => {
                   <Card className="p-6 h-full shadow-lg hover:shadow-xl transition-shadow">
                     <CardContent className="p-0">
                       <div className="flex items-start space-x-4 mb-4">
-                        <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg">
-                          {review.avatar}
+                        <div className="w-12 h-12 rounded-full overflow-hidden">
+                          <img src={review.profileImage} alt={review.name} className="w-full h-full object-cover" />
                         </div>
                          <div className="flex-1">
                            <div className="flex items-center space-x-2 mb-1">
@@ -264,8 +280,8 @@ const Index = () => {
                   <Card className="p-6 h-full shadow-lg hover:shadow-xl transition-shadow">
                     <CardContent className="p-0">
                       <div className="flex items-start space-x-4 mb-4">
-                        <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg">
-                          {review.avatar}
+                        <div className="w-12 h-12 rounded-full overflow-hidden">
+                          <img src={review.profileImage} alt={review.name} className="w-full h-full object-cover" />
                         </div>
                          <div className="flex-1">
                            <div className="flex items-center space-x-2 mb-1">
