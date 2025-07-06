@@ -133,9 +133,7 @@ const Index = () => {
           <a href="#services" className="text-lg text-foreground hover:text-primary transition-colors">Services</a>
           <a href="#about" className="text-lg text-foreground hover:text-primary transition-colors">About</a>
           <a href="#areas" className="text-lg text-foreground hover:text-primary transition-colors">Areas</a>
-          <Button variant="default" className="text-lg" asChild>
-            <a href="/booking">Book Now</a>
-          </Button>
+          <Button variant="default" className="text-lg">Book Now</Button>
         </nav>
       </header>
 
