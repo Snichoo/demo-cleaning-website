@@ -128,7 +128,7 @@ const Index = () => {
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className="space-y-8 relative">
               {/* Floating badge */}
-              <div className="inline-flex items-center space-x-2 bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/20 rounded-full px-4 py-2 text-sm font-medium text-primary-foreground">
+              <div className="inline-flex items-center space-x-2 bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/20 rounded-full px-4 py-2 text-lg font-medium text-primary-foreground">
                 <span className="w-2 h-2 bg-primary-foreground rounded-full animate-pulse"></span>
                 <span>Sydney&apos;s #1 Rated Cleaning Service</span>
               </div>
@@ -136,9 +136,7 @@ const Index = () => {
               <h1 className="text-6xl lg:text-8xl font-bold text-primary-foreground leading-tight drop-shadow-lg">
                 The Best
                 <br />
-                <span className="text-primary-foreground">
-                  Cleaning Service
-                </span>
+                <span className="text-primary-foreground">Cleaning Service</span>
                 <br />
                 in <span className="text-orange-400 drop-shadow-lg">Sydney</span>
               </h1>
@@ -210,25 +208,12 @@ const Index = () => {
           <div className="text-center mb-8">
             <div className="flex items-center justify-center space-x-4 mb-4">
               <div className="flex items-center space-x-2">
-                <svg className="w-8 h-8" viewBox="0 0 272 92" fill="none">
-                  <path d="M115.75 47.18c0 12.77-9.99 18.64-22.25 18.64-12.25 0-22.25-5.87-22.25-18.64v-1.96h2.4v1.96c0 11.27 8.8 16.24 19.85 16.24s19.85-4.97 19.85-16.24c0-11.33-8.8-16.24-19.85-16.24-7.33 0-13.17 2.76-16.51 7.18l-1.8-1.66c3.94-5.1 10.59-8.03 18.31-8.03 12.26 0 22.25 5.87 22.25 18.64v1.11z" fill="#4285f4"/>
-                  <path d="M149.77 47.18c0 12.77-9.99 18.64-22.25 18.64s-22.25-5.87-22.25-18.64 9.99-18.64 22.25-18.64 22.25 5.87 22.25 18.64zm-42.10 0c0 11.27 8.8 16.24 19.85 16.24s19.85-4.97 19.85-16.24-8.8-16.24-19.85-16.24-19.85 4.97-19.85 16.24z" fill="#ea4335"/>
-                  <path d="M183.79 47.18c0 12.77-9.99 18.64-22.25 18.64s-22.25-5.87-22.25-18.64 9.99-18.64 22.25-18.64 22.25 5.87 22.25 18.64zm-42.10 0c0 11.27 8.8 16.24 19.85 16.24s19.85-4.97 19.85-16.24-8.8-16.24-19.85-16.24-19.85 4.97-19.85 16.24z" fill="#fbbc05"/>
-                  <path d="M209.48 65.82h-2.4V30.54h2.4v14.02c2.66-3.94 7.75-6.02 13.17-6.02 11.05 0 19.85 4.97 19.85 16.24s-8.8 16.24-19.85 16.24c-5.42 0-10.51-2.08-13.17-6.02v0.82zm13.17-37.28c-10.45 0-15.57 6.02-15.57 16.24s5.12 16.24 15.57 16.24 15.57-6.02 15.57-16.24-5.12-16.24-15.57-16.24z" fill="#4285f4"/>
-                  <path d="M269.88 30.54v35.28h-2.4V59.8c-2.66 3.94-7.75 6.02-13.17 6.02-11.05 0-19.85-4.97-19.85-16.24s8.8-16.24 19.85-16.24c5.42 0 10.51 2.08 13.17 6.02V30.54h2.4zm-15.57 8c-10.45 0-15.57 6.02-15.57 16.24s5.12 16.24 15.57 16.24 15.57-6.02 15.57-16.24-5.12-16.24-15.57-16.24z" fill="#34a853"/>
-                  <path d="M52.29 42.43c0-3.64-3.05-6.64-6.75-6.64-3.64 0-6.75 3-6.75 6.64s3.11 6.64 6.75 6.64c3.7 0 6.75-3 6.75-6.64z" fill="#ea4335"/>
-                  <path d="M66.64 42.43c0-3.64-3.05-6.64-6.75-6.64-3.64 0-6.75 3-6.75 6.64s3.11 6.64 6.75 6.64c3.7 0 6.75-3 6.75-6.64z" fill="#fbbc05"/>
-                  <path d="M52.29 56.78c0-3.64-3.05-6.64-6.75-6.64-3.64 0-6.75 3-6.75 6.64s3.11 6.64 6.75 6.64c3.7 0 6.75-3 6.75-6.64z" fill="#4285f4"/>
-                  <path d="M66.64 56.78c0-3.64-3.05-6.64-6.75-6.64-3.64 0-6.75 3-6.75 6.64s3.11 6.64 6.75 6.64c3.7 0 6.75-3 6.75-6.64z" fill="#34a853"/>
-                </svg>
-              </div>
-              <div className="flex items-center space-x-2">
                 <div className="flex text-yellow-400">
                   {[...Array(5)].map((_, i) => (
                     <Star key={i} className="w-6 h-6 fill-current" />
                   ))}
                 </div>
-                <img src={googleTextLogo} alt="Google" className="h-8" />
+                <img src={googleTextLogo} alt="Google" className="h-12" />
               </div>
             </div>
             <p className="font-bold text-3xl mb-2">EXCELLENT</p>
