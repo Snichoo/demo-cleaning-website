@@ -27,24 +27,30 @@ serve(async (req) => {
     logStep("Function started");
 
     const stripeKey = Deno.env.get("STRIPE_SECRET_KEY");
-    if (!stripeKey) throw new Error("STRIPE_SECRET_KEY is not set");
+    if (!stripeKey) {
+      logStep("ERROR: STRIPE_SECRET_KEY not found in environment");
+      throw new Error("STRIPE_SECRET_KEY is not set");
+    }
     logStep("Stripe key verified");
 
     const requestBody = await req.json();
     const { bookingData, paymentMethodId } = requestBody;
     
     if (!bookingData) {
+      logStep("ERROR: No booking data provided");
       throw new Error("Booking data is required");
     }
 
     if (!paymentMethodId) {
+      logStep("ERROR: No payment method ID provided");
       throw new Error("Payment method is required");
     }
 
     logStep("Received booking data", { 
       totalCents: bookingData.total_cents, 
       email: bookingData.email,
-      frequency: bookingData.frequency 
+      frequency: bookingData.frequency,
+      serviceType: bookingData.service_type
     });
 
     // Initialize Stripe
@@ -97,6 +103,8 @@ serve(async (req) => {
         throw new Error(`Invalid frequency for subscription: ${bookingData.frequency}`);
     }
 
+    logStep("Billing interval determined", { interval, intervalCount });
+
     // Create product and price for subscription
     const product = await stripe.products.create({
       name: `${bookingData.service_type} - ${bookingData.frequency}`,
@@ -113,6 +121,8 @@ serve(async (req) => {
       },
     });
 
+    logStep("Product and price created", { productId: product.id, priceId: price.id });
+
     // Create subscription
     const subscription = await stripe.subscriptions.create({
       customer: customerId,
@@ -120,31 +130,73 @@ serve(async (req) => {
       default_payment_method: paymentMethodId,
       expand: ['latest_invoice.payment_intent'],
       metadata: {
-        payment_type: 'subscription'
+        payment_type: 'subscription',
+        booking_service: bookingData.service_type,
+        booking_email: bookingData.email
       }
     });
 
-    logStep("Subscription created", { subscriptionId: subscription.id, status: subscription.status });
+    logStep("Subscription created", { 
+      subscriptionId: subscription.id, 
+      status: subscription.status,
+      amount: bookingData.total_cents
+    });
 
     // Create booking record
+    const bookingRecord = {
+      service_type: bookingData.service_type,
+      bedrooms: bookingData.bedrooms,
+      bathrooms: bookingData.bathrooms,
+      laundries: bookingData.laundries,
+      storeys: bookingData.storeys,
+      extras: bookingData.extras,
+      frequency: bookingData.frequency,
+      subtotal_cents: bookingData.subtotal_cents,
+      gst_cents: bookingData.gst_cents,
+      total_cents: bookingData.total_cents,
+      discount_percentage: bookingData.discount_percentage || 0,
+      preferred_date: bookingData.preferred_date,
+      preferred_time: bookingData.preferred_time,
+      is_flexible: bookingData.is_flexible,
+      first_name: bookingData.first_name,
+      last_name: bookingData.last_name,
+      email: bookingData.email,
+      mobile: bookingData.mobile,
+      unit_number: bookingData.unit_number,
+      street_address: bookingData.street_address,
+      suburb: bookingData.suburb,
+      postcode: bookingData.postcode,
+      state: bookingData.state,
+      entry_method: bookingData.entry_method,
+      parking_info: bookingData.parking_info,
+      pets_info: bookingData.pets_info,
+      bond_clean_info: bookingData.bond_clean_info,
+      special_notes: bookingData.special_notes,
+      stripe_customer_id: customerId,
+      stripe_subscription_id: subscription.id,
+      payment_type: 'subscription',
+      payment_status: subscription.status === "active" ? "paid" : "pending"
+    };
+
+    logStep("Attempting to create booking record", { recordKeys: Object.keys(bookingRecord) });
+
     const { data: booking, error: bookingError } = await supabaseClient
       .from("bookings")
-      .insert({
-        ...bookingData,
-        stripe_customer_id: customerId,
-        stripe_subscription_id: subscription.id,
-        payment_type: 'subscription',
-        payment_status: subscription.status === "active" ? "paid" : "pending"
-      })
+      .insert(bookingRecord)
       .select()
       .single();
 
     if (bookingError) {
-      logStep("ERROR creating booking", { error: bookingError });
+      logStep("ERROR creating booking", { 
+        error: bookingError,
+        code: bookingError.code,
+        message: bookingError.message,
+        details: bookingError.details
+      });
       throw new Error(`Failed to create booking: ${bookingError.message}`);
     }
 
-    logStep("Booking created", { bookingId: booking.id });
+    logStep("Booking created successfully", { bookingId: booking.id });
 
     const latestInvoice = subscription.latest_invoice as any;
     const paymentIntent = latestInvoice?.payment_intent;
@@ -161,7 +213,10 @@ serve(async (req) => {
 
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
-    logStep("ERROR in create-subscription", { message: errorMessage });
+    logStep("ERROR in create-subscription", { 
+      message: errorMessage,
+      stack: error instanceof Error ? error.stack : undefined
+    });
     return new Response(JSON.stringify({ error: errorMessage }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
       status: 500,
