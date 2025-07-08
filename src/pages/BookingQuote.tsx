@@ -7,16 +7,16 @@ import { Sparkles, Clock, Home, Bed, ChefHat, ShowerHead, House, Sparkles as Dee
 
 const BookingQuote = () => {
   const [selectedService, setSelectedService] = useState("");
-  const [selectedBedrooms, setSelectedBedrooms] = useState(2);
-  const [selectedStoreys, setSelectedStoreys] = useState(2);
-  const [selectedBathrooms, setSelectedBathrooms] = useState(2);
-  const [selectedLaundries, setSelectedLaundries] = useState(1);
+  const [selectedBedrooms, setSelectedBedrooms] = useState<number | null>(null);
+  const [selectedStoreys, setSelectedStoreys] = useState<number | null>(null);
+  const [selectedBathrooms, setSelectedBathrooms] = useState<number | null>(null);
+  const [selectedLaundries, setSelectedLaundries] = useState<number | null>(null);
 
   const services = [
     {
       id: "general",
       name: "General Clean",
-      icon: <Sparkles className="w-8 h-8" />,
+      icon: <House className="w-8 h-8" />,
       description: "General Cleaning is best suited for weekly or fortnightly services."
     },
     {
@@ -104,7 +104,18 @@ const BookingQuote = () => {
               {/* Service Selection */}
               <div className="mb-8">
                 <h3 className="text-xl font-semibold mb-4">What kind of clean do you need?</h3>
-                <div className="grid grid-cols-2 gap-4 mb-4">
+                
+                <div className="text-sm text-gray-600 space-y-1 mb-4">
+                  <p>General Cleaning is best suited for weekly or fortnightly services.</p>
+                  <p>Deep Cleaning is more thorough.</p>
+                  <p>End of Lease/Bond Cleaning is designed for people moving out of or into a property.</p>
+                  <p>Hourly Cleaning is best for partial cleaning services where the whole property does not need to be cleaned.</p>
+                </div>
+                <p className="text-sm text-primary mb-4">
+                  Click to see our <a href="#" className="hover:underline">Cleaning Checklists</a>
+                </p>
+                
+                <div className="grid grid-cols-2 gap-4">
                   {services.map((service) => (
                     <button
                       key={service.id}
@@ -124,16 +135,6 @@ const BookingQuote = () => {
                     </button>
                   ))}
                 </div>
-                
-                <div className="text-sm text-gray-600 space-y-1 mb-4">
-                  <p>General Cleaning is best suited for weekly or fortnightly services.</p>
-                  <p>Deep Cleaning is more thorough.</p>
-                  <p>End of Lease/Bond Cleaning is designed for people moving out of or into a property.</p>
-                  <p>Hourly Cleaning is best for partial cleaning services where the whole property does not need to be cleaned.</p>
-                </div>
-                <p className="text-sm text-primary">
-                  Click to see our <a href="#" className="hover:underline">Cleaning Checklists</a>
-                </p>
               </div>
 
 
@@ -306,18 +307,20 @@ const BookingQuote = () => {
                 <div className="space-y-3 mb-4">
                   <div className="flex justify-between text-sm">
                     <span>Service</span>
-                    <span className="font-medium">End of Lease/Bond Clean</span>
+                    <span className="font-medium">{selectedService || "Not selected"}</span>
                   </div>
                   
-                  <div className="flex justify-between text-sm">
-                    <span>Home size</span>
-                    <div className="text-right">
-                      <div>{selectedBedrooms} Bedroom Home</div>
-                      <div>{selectedBathrooms} Bathrooms</div>
-                      <div>{selectedLaundries} Laundry room/cupboard</div>
-                      <div>{selectedStoreys} Storey/Levels</div>
+                  {selectedService && (selectedBedrooms || selectedBathrooms || selectedLaundries || selectedStoreys) && (
+                    <div className="flex justify-between text-sm">
+                      <span>Home size</span>
+                      <div className="text-right">
+                        {selectedBedrooms && <div>{selectedBedrooms} Bedroom Home</div>}
+                        {selectedBathrooms && <div>{selectedBathrooms} Bathrooms</div>}
+                        {selectedLaundries && <div>{selectedLaundries} Laundry room/cupboard</div>}
+                        {selectedStoreys && <div>{selectedStoreys} Storey/Levels</div>}
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </div>
 
                 <div className="border-t border-white/20 pt-4 space-y-2">
