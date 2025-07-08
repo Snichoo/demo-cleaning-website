@@ -18,25 +18,25 @@ const BookingQuote = () => {
     {
       id: "general",
       name: "General Clean",
-      icon: <img src="/lovable-uploads/7814c837-d2b6-4402-bf93-4c9122390d71.png" alt="General Clean" className="w-8 h-8" />,
+      icon: "/lovable-uploads/7814c837-d2b6-4402-bf93-4c9122390d71.png",
       description: "General Cleaning is best suited for weekly or fortnightly services."
     },
     {
       id: "deep",
       name: "Deep Clean",
-      icon: <img src="/lovable-uploads/520cddf8-6493-4dd0-a2c7-d9053b8a89cb.png" alt="Deep Clean" className="w-8 h-8" />,
+      icon: "/lovable-uploads/520cddf8-6493-4dd0-a2c7-d9053b8a89cb.png",
       description: "Deep Cleaning is more thorough."
     },
     {
       id: "endlease",
       name: "End of Lease/Bond Clean",
-      icon: <img src="/lovable-uploads/378066bc-77d5-4fde-9ed8-f84a7ba0b7d2.png" alt="End of Lease Clean" className="w-8 h-8" />,
+      icon: "/lovable-uploads/378066bc-77d5-4fde-9ed8-f84a7ba0b7d2.png",
       description: "End of Lease/Bond Cleaning is designed for people moving out of or into a property."
     },
     {
       id: "hourly",
       name: "Hourly Clean",
-      icon: <img src="/lovable-uploads/5410d5ea-434c-4c92-82dc-66b657a9fb52.png" alt="Hourly Clean" className="w-8 h-8" />,
+      icon: "/lovable-uploads/5410d5ea-434c-4c92-82dc-66b657a9fb52.png",
       description: "Hourly Cleaning is best for partial cleaning services where the whole property does not need to be cleaned."
     }
   ];
@@ -166,12 +166,18 @@ const BookingQuote = () => {
                           : "border-gray-200 hover:border-gray-300"
                       }`}
                     >
-                      <div className="flex flex-col items-center text-center space-y-2">
-                        <div className={selectedService === service.name ? "text-white" : "text-primary"}>
-                          {service.icon}
-                        </div>
-                        <span className="font-medium">{service.name}</span>
-                      </div>
+                       <div className="flex flex-col items-center text-center space-y-2">
+                         <img 
+                           src={service.icon} 
+                           alt={service.name} 
+                           className={`w-8 h-8 transition-all ${
+                             selectedService === service.name 
+                               ? "brightness-0 invert" 
+                               : ""
+                           }`}
+                         />
+                         <span className="font-medium">{service.name}</span>
+                       </div>
                     </button>
                   ))}
                 </div>
