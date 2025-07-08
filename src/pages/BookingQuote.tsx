@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -147,7 +148,7 @@ const BookingQuote = () => {
                   <p>Hourly Cleaning is best for partial cleaning services where the whole property does not need to be cleaned.</p>
                 </div>
                 <p className="text-base text-primary mb-4">
-                  Click to see our <a href="#" className="hover:underline">Cleaning Checklists</a>
+                  Click to see our <Link to="/faq" className="hover:underline">Cleaning Checklists</Link>
                 </p>
                 
                 <div className="grid grid-cols-2 gap-4">
