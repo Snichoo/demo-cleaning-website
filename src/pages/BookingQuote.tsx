@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Sparkles, Clock, Home, Bed, ChefHat, ShowerHead, House, Sparkles as DeepCleanIcon, Star, Brush, Info, Minus, Plus } from "lucide-react";
+import { Sparkles, Clock, Home, Bed, ChefHat, ShowerHead, House, Sparkles as DeepCleanIcon, Star, Brush, Info, Minus, Plus, Crown, Circle } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 const BookingQuote = () => {
@@ -683,7 +683,10 @@ const BookingQuote = () => {
                   <div className="mb-8">
                     <div className="flex items-center mb-4">
                       <h3 className="text-2xl font-semibold">Recurring service</h3>
-                      <Badge className="ml-3 bg-yellow-400 text-black">👑 Most popular</Badge>
+                      <Badge className="ml-3 bg-yellow-400 text-black flex items-center gap-1">
+                        <Crown className="w-4 h-4" />
+                        Most popular
+                      </Badge>
                     </div>
                     
                     <div className="space-y-3 mb-6">
@@ -744,7 +747,9 @@ const BookingQuote = () => {
                       }`}
                     >
                       <div className="flex items-center">
-                        <span className={`mr-2 ${selectedFrequency === "One Time" ? 'text-white' : 'text-primary'}`}>⚪</span>
+                        <Circle className={`w-5 h-5 mr-2 ${
+                          selectedFrequency === "One Time" ? 'text-white fill-white' : 'text-primary'
+                        }`} />
                         <span className="font-medium">One Time</span>
                       </div>
                     </button>
@@ -827,6 +832,19 @@ const BookingQuote = () => {
                               </div>
                             );
                           })}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Selected Frequency */}
+                    {selectedFrequency && (
+                      <div className="flex justify-between text-sm">
+                        <span>Frequency</span>
+                        <div className="text-right">
+                          <div>{selectedFrequency}</div>
+                          {selectedFrequency === "Weekly" && <div className="text-yellow-300 font-medium">20% discount</div>}
+                          {selectedFrequency === "Fortnightly" && <div className="text-yellow-300 font-medium">15% discount</div>}
+                          {selectedFrequency === "Monthly" && <div className="text-yellow-300 font-medium">10% discount</div>}
                         </div>
                       </div>
                     )}
