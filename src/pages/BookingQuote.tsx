@@ -563,50 +563,37 @@ const BookingQuote = () => {
                     
                     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                       {extrasOptions.map((extra) => (
-                        <div key={extra.id} className="flex flex-col">
-                          <button
-                            onClick={() => toggleExtra(extra.id)}
-                            className={`relative p-4 rounded-lg border-2 transition-all text-center ${
-                              selectedExtras.includes(extra.id)
-                                ? "border-primary bg-primary text-white"
-                                : "border-gray-200 hover:border-gray-300"
-                            }`}
-                          >
-                            <Tooltip>
-                              <TooltipTrigger 
-                                asChild
-                                onClick={(e) => e.stopPropagation()}
-                              >
-                                <button className="absolute top-2 right-2 p-1">
-                                  <Info 
-                                    className={`w-4 h-4 ${
-                                      selectedExtras.includes(extra.id) ? 'text-white' : 'text-gray-400'
-                                    }`} 
-                                  />
-                                </button>
-                              </TooltipTrigger>
-                              <TooltipContent>
-                                <p className="max-w-xs text-sm">{extra.description}</p>
-                              </TooltipContent>
-                            </Tooltip>
-                            <div className="flex flex-col items-center space-y-3">
-                              <img 
-                                src={extra.icon} 
-                                alt={extra.name} 
-                                className={`w-12 h-12 ${
-                                  selectedExtras.includes(extra.id) 
-                                    ? 'brightness-0 invert' 
-                                    : ''
-                                }`}
-                              />
-                              <span className="text-sm font-medium leading-tight">{extra.name}</span>
-                            </div>
-                          </button>
+                        <button
+                          key={extra.id}
+                          onClick={() => toggleExtra(extra.id)}
+                          className={`relative p-4 rounded-lg border-2 transition-all text-center h-32 flex flex-col justify-center ${
+                            selectedExtras.includes(extra.id)
+                              ? "border-primary bg-primary text-white"
+                              : "border-gray-200 hover:border-gray-300"
+                          }`}
+                        >
+                          <Tooltip>
+                            <TooltipTrigger 
+                              asChild
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              <button className="absolute top-2 right-2 p-1">
+                                <Info 
+                                  className={`w-4 h-4 ${
+                                    selectedExtras.includes(extra.id) ? 'text-white' : 'text-gray-400'
+                                  }`} 
+                                />
+                              </button>
+                            </TooltipTrigger>
+                            <TooltipContent>
+                              <p className="max-w-xs text-sm">{extra.description}</p>
+                            </TooltipContent>
+                          </Tooltip>
                           
-                          {/* Quantity Selector - Shows when extra is selected and requires quantity */}
-                          {selectedExtras.includes(extra.id) && quantityExtras.includes(extra.id) && (
-                            <div className="mt-2 bg-primary rounded-lg p-3 text-white">
-                              <div className="flex items-center justify-center space-x-3">
+                          <div className="flex flex-col items-center space-y-3">
+                            {/* Show counter interface if this is a quantity extra and it's selected */}
+                            {selectedExtras.includes(extra.id) && quantityExtras.includes(extra.id) ? (
+                              <div className="flex items-center space-x-3">
                                 <button
                                   onClick={(e) => {
                                     e.stopPropagation();
@@ -631,12 +618,21 @@ const BookingQuote = () => {
                                   <Plus className="w-4 h-4" />
                                 </button>
                               </div>
-                              <div className="text-center text-xs mt-2 opacity-90">
-                                {extra.name}
-                              </div>
-                            </div>
-                          )}
-                        </div>
+                            ) : (
+                              /* Show regular icon if not selected or not a quantity extra */
+                              <img 
+                                src={extra.icon} 
+                                alt={extra.name} 
+                                className={`w-12 h-12 ${
+                                  selectedExtras.includes(extra.id) 
+                                    ? 'brightness-0 invert' 
+                                    : ''
+                                }`}
+                              />
+                            )}
+                            <span className="text-sm font-medium leading-tight">{extra.name}</span>
+                          </div>
+                        </button>
                       ))}
                     </div>
                   </div>
