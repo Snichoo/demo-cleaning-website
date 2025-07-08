@@ -359,25 +359,25 @@ const BookingQuote = () => {
     {
       id: "general",
       name: "General Clean",
-      icon: "/lovable-uploads/7814c837-d2b6-4402-bf93-4c9122390d71.png",
+      icon: "/lovable-uploads/520cddf8-6493-4dd0-a2c7-d9053b8a89cb.png",
       description: "General Cleaning is best suited for weekly or fortnightly services."
     },
     {
       id: "deep",
       name: "Deep Clean",
-      icon: "/lovable-uploads/520cddf8-6493-4dd0-a2c7-d9053b8a89cb.png",
+      icon: "/lovable-uploads/7814c837-d2b6-4402-bf93-4c9122390d71.png",
       description: "Deep Cleaning is more thorough."
     },
     {
       id: "endlease",
       name: "End of Lease/Bond Clean",
-      icon: "/lovable-uploads/378066bc-77d5-4fde-9ed8-f84a7ba0b7d2.png",
+      icon: "/lovable-uploads/5410d5ea-434c-4c92-82dc-66b657a9fb52.png",
       description: "End of Lease/Bond Cleaning is designed for people moving out of or into a property."
     },
     {
       id: "hourly",
       name: "Hourly Clean",
-      icon: "/lovable-uploads/5410d5ea-434c-4c92-82dc-66b657a9fb52.png",
+      icon: "/lovable-uploads/378066bc-77d5-4fde-9ed8-f84a7ba0b7d2.png",
       description: "Hourly Cleaning is best for partial cleaning services where the whole property does not need to be cleaned."
     }
   ];
