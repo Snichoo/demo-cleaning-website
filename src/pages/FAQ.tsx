@@ -531,6 +531,41 @@ const FAQ = () => {
                 </tbody>
               </table>
             </div>
+
+            {/* Optional Extras Table */}
+            <div className="overflow-x-auto mt-12">
+              <table className="w-full border-collapse">
+                <thead>
+                  <tr>
+                    <th className="bg-teal-500 text-white p-4 text-left font-semibold border">OPTIONAL EXTRAS</th>
+                    <th className="bg-teal-500 text-white p-4 text-center font-semibold border">GENERAL CLEAN*</th>
+                    <th className="bg-teal-500 text-white p-4 text-center font-semibold border">DEEP CLEAN</th>
+                    <th className="bg-teal-500 text-white p-4 text-center font-semibold border">END OF LEASE</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td className="p-4 border bg-gray-50">Carpet Steam Cleaning</td><td className="p-4 border text-center">$69 per area</td><td className="p-4 border text-center">$69 per area</td><td className="p-4 border text-center">$69 per area</td></tr>
+                  <tr><td className="p-4 border">Wall Washing</td><td className="p-4 border text-center">N/A</td><td className="p-4 border text-center">$69/hr</td><td className="p-4 border text-center">$69/hr</td></tr>
+                  <tr><td className="p-4 border bg-gray-50">Oven Cleaning</td><td className="p-4 border text-center">$64</td><td className="p-4 border text-center">$64</td><td className="p-4 border text-center font-semibold text-green-600">Included</td></tr>
+                  <tr><td className="p-4 border">Rangehood</td><td className="p-4 border text-center">$64</td><td className="p-4 border text-center">$64</td><td className="p-4 border text-center font-semibold text-green-600">Included</td></tr>
+                  <tr><td className="p-4 border bg-gray-50">Window Interiors (1-3 bedroom home)</td><td className="p-4 border text-center">$64<br/>(1 hour of labour)</td><td className="p-4 border text-center">$64<br/>(1 hour of labour)</td><td className="p-4 border text-center font-semibold text-green-600">Included<br/>(1 hour of labour)</td></tr>
+                  <tr><td className="p-4 border">Window Interiors (4 bedroom home)</td><td className="p-4 border text-center">$99<br/>(1.5 hours of labour)</td><td className="p-4 border text-center">$99<br/>(1.5 hours of labour)</td><td className="p-4 border text-center font-semibold text-green-600">Included<br/>(1.5 hours of labour)</td></tr>
+                  <tr><td className="p-4 border bg-gray-50">Window Interiors (5 bedroom home)</td><td className="p-4 border text-center">$129<br/>(2 hours of labour)</td><td className="p-4 border text-center">$129<br/>(2 hours of labour)</td><td className="p-4 border text-center font-semibold text-green-600">Included<br/>(2 hours of labour)</td></tr>
+                  <tr><td className="p-4 border">Window Interiors (6 bedroom home)</td><td className="p-4 border text-center">$159<br/>(2.5 hours of labour)</td><td className="p-4 border text-center">$159<br/>(2.5 hours of labour)</td><td className="p-4 border text-center font-semibold text-green-600">Included<br/>(2.5 hours of labour)</td></tr>
+                  <tr><td className="p-4 border bg-gray-50">Sliding Glass Doors</td><td className="p-4 border text-center">$34 per set</td><td className="p-4 border text-center">$34 per set</td><td className="p-4 border text-center font-semibold text-green-600">1 set Included<br/>$34 per extra set</td></tr>
+                  <tr><td className="p-4 border">Blind Cleaning</td><td className="p-4 border text-center">$33 per set</td><td className="p-4 border text-center">$33 per set</td><td className="p-4 border text-center">$33 per set</td></tr>
+                  <tr><td className="p-4 border bg-gray-50">Fridge Interior (must be empty)</td><td className="p-4 border text-center">N/A</td><td className="p-4 border text-center">$34</td><td className="p-4 border text-center">$34</td></tr>
+                  <tr><td className="p-4 border">Dishwasher Interior</td><td className="p-4 border text-center">N/A</td><td className="p-4 border text-center">$34</td><td className="p-4 border text-center">$34</td></tr>
+                  <tr><td className="p-4 border bg-gray-50">Tumble Dryer</td><td className="p-4 border text-center">N/A</td><td className="p-4 border text-center">$34</td><td className="p-4 border text-center">$34</td></tr>
+                  <tr><td className="p-4 border">Cupboard Interiors</td><td className="p-4 border text-center">N/A</td><td className="p-4 border text-center">$64/hr</td><td className="p-4 border text-center font-semibold text-green-600">Included<br/>(1 hour of labour)</td></tr>
+                  <tr><td className="p-4 border bg-gray-50">Small Balcony / Deck / Patio</td><td className="p-4 border text-center">$34 each</td><td className="p-4 border text-center">$34 each</td><td className="p-4 border text-center">$34 each</td></tr>
+                  <tr><td className="p-4 border">Large Balcony / Deck / Patio</td><td className="p-4 border text-center">$64 each</td><td className="p-4 border text-center">$64 each</td><td className="p-4 border text-center">$64 each</td></tr>
+                  <tr><td className="p-4 border bg-gray-50">Garage Sweep & Tidy</td><td className="p-4 border text-center">N/A</td><td className="p-4 border text-center">$34 per car spot</td><td className="p-4 border text-center">$34 per car spot</td></tr>
+                  <tr><td className="p-4 border">Changing Bedsheets</td><td className="p-4 border text-center">$17 per bed</td><td className="p-4 border text-center">$17 per bed</td><td className="p-4 border text-center">N/A</td></tr>
+                  <tr><td className="p-4 border bg-gray-50">End of Lease Flea Treatment (pest control)</td><td className="p-4 border text-center">N/A</td><td className="p-4 border text-center">N/A</td><td className="p-4 border text-center">$199</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </div>
