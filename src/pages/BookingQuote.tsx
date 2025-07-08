@@ -364,10 +364,46 @@ const BookingQuote = () => {
               {/* Next Button */}
               <Button 
                 onClick={handleNext}
-                className="w-full bg-yellow-400 hover:bg-yellow-500 text-black font-semibold text-lg py-3"
+                className="w-full bg-yellow-400 hover:bg-yellow-500 text-black font-semibold text-lg py-3 mb-8"
               >
                 Next
               </Button>
+
+              {/* Testimonials Section */}
+              <Card className="bg-white shadow-sm">
+                <CardContent className="p-6">
+                  <Accordion type="single" collapsible className="w-full">
+                    <AccordionItem value="testimonials" className="border-none">
+                      <AccordionTrigger 
+                        onClick={() => setShowTestimonials(!showTestimonials)}
+                        className="text-primary hover:no-underline text-base font-semibold py-2"
+                      >
+                        See Testimonials
+                      </AccordionTrigger>
+                      <AccordionContent>
+                        <div className="space-y-4 pt-2">
+                          {testimonials.map((testimonial, index) => (
+                            <div key={index} className="border-b border-gray-100 last:border-b-0 pb-4 last:pb-0">
+                              <div className="flex items-center justify-between mb-2">
+                                <div>
+                                  <h4 className="font-semibold text-gray-900">{testimonial.name}</h4>
+                                  <p className="text-sm text-gray-600">{testimonial.suburb}</p>
+                                </div>
+                                <div className="flex text-yellow-400">
+                                  {[...Array(testimonial.rating)].map((_, i) => (
+                                    <Star key={i} className="w-4 h-4 fill-current" />
+                                  ))}
+                                </div>
+                              </div>
+                              <p className="text-sm text-gray-700 leading-relaxed">{testimonial.text}</p>
+                            </div>
+                          ))}
+                        </div>
+                      </AccordionContent>
+                    </AccordionItem>
+                  </Accordion>
+                </CardContent>
+              </Card>
             </div>
           </div>
 
@@ -416,41 +452,6 @@ const BookingQuote = () => {
               </Card>
             </div>
 
-            {/* Testimonials Section - Separate Card */}
-            <Card className="bg-white shadow-sm">
-              <CardContent className="p-6">
-                <Accordion type="single" collapsible className="w-full">
-                  <AccordionItem value="testimonials" className="border-none">
-                    <AccordionTrigger 
-                      onClick={() => setShowTestimonials(!showTestimonials)}
-                      className="text-primary hover:no-underline text-base font-semibold py-2"
-                    >
-                      See Testimonials
-                    </AccordionTrigger>
-                    <AccordionContent>
-                      <div className="space-y-4 pt-2">
-                        {testimonials.map((testimonial, index) => (
-                          <div key={index} className="border-b border-gray-100 last:border-b-0 pb-4 last:pb-0">
-                            <div className="flex items-center justify-between mb-2">
-                              <div>
-                                <h4 className="font-semibold text-gray-900">{testimonial.name}</h4>
-                                <p className="text-sm text-gray-600">{testimonial.suburb}</p>
-                              </div>
-                              <div className="flex text-yellow-400">
-                                {[...Array(testimonial.rating)].map((_, i) => (
-                                  <Star key={i} className="w-4 h-4 fill-current" />
-                                ))}
-                              </div>
-                            </div>
-                            <p className="text-sm text-gray-700 leading-relaxed">{testimonial.text}</p>
-                          </div>
-                        ))}
-                      </div>
-                    </AccordionContent>
-                  </AccordionItem>
-                </Accordion>
-              </CardContent>
-            </Card>
           </div>
         </div>
       </div>
