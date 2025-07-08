@@ -566,6 +566,13 @@ const FAQ = () => {
                 </tbody>
               </table>
             </div>
+
+            {/* Disclaimer */}
+            <div className="mt-8 p-4 bg-gray-100 rounded-lg">
+              <p className="text-sm text-gray-700">
+                *Optional extra prices displayed for general cleans are for once-off services. Regular clients get a discount on each extra (20% off for weekly clients & 15% off for fortnightly clients) except for carpet steam cleaning.
+              </p>
+            </div>
           </div>
         </div>
       </div>
