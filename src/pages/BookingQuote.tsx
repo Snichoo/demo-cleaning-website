@@ -14,6 +14,8 @@ const BookingQuote = () => {
   const [selectedLaundries, setSelectedLaundries] = useState<number | null>(null);
   const [showValidationErrors, setShowValidationErrors] = useState(false);
   const [showTestimonials, setShowTestimonials] = useState(false);
+  const [currentStep, setCurrentStep] = useState(1);
+  const [selectedExtras, setSelectedExtras] = useState<string[]>([]);
 
   const services = [
     {
@@ -42,13 +44,41 @@ const BookingQuote = () => {
     }
   ];
 
+  const extrasOptions = [
+    { id: "deep-initial", name: "Deep/Initial Clean", icon: "🧽" },
+    { id: "carpet-steam", name: "Carpet Steam Cleaning (per room/area)", icon: "🧹" },
+    { id: "inside-windows", name: "Inside Windows", icon: "🪟" },
+    { id: "sliding-doors", name: "Sliding Glass Doors (per set)", icon: "🚪" },
+    { id: "blinds", name: "Blinds (per piece/fixture)", icon: "🪟" },
+    { id: "inside-oven", name: "Inside the Oven", icon: "🔥" },
+    { id: "rangehood", name: "Rangehood", icon: "💨" },
+    { id: "small-balcony", name: "Small Balcony/Deck/Patio (up to 12m sq.)", icon: "🏡" },
+    { id: "large-balcony", name: "Large Balcony/Deck/Patio (>12m sq.)", icon: "🏠" },
+    { id: "change-bedsheets", name: "Change Bedsheets", icon: "🛏️" }
+  ];
+
   const handleNext = () => {
-    if (!selectedService || !selectedBedrooms || !selectedBathrooms || selectedLaundries === null || !selectedStoreys) {
-      setShowValidationErrors(true);
-      return;
+    if (currentStep === 1) {
+      if (!selectedService || !selectedBedrooms || !selectedBathrooms || selectedLaundries === null || !selectedStoreys) {
+        setShowValidationErrors(true);
+        return;
+      }
+      setCurrentStep(2);
     }
-    // Continue to next step
-    console.log("Form is valid, continue to next step");
+  };
+
+  const handleBack = () => {
+    if (currentStep === 2) {
+      setCurrentStep(1);
+    }
+  };
+
+  const toggleExtra = (extraId: string) => {
+    setSelectedExtras(prev => 
+      prev.includes(extraId) 
+        ? prev.filter(id => id !== extraId)
+        : [...prev, extraId]
+    );
   };
 
   const testimonials = [
@@ -104,13 +134,17 @@ const BookingQuote = () => {
               {/* Progress Steps */}
               <div className="flex items-center mb-8">
                 <div className="flex items-center">
-                  <div className="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center text-sm font-semibold">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold ${
+                    currentStep >= 1 ? "bg-primary text-white" : "bg-gray-300 text-gray-600"
+                  }`}>
                     1
                   </div>
                   <div className="w-16 h-0.5 bg-gray-300 mx-2"></div>
                 </div>
                 <div className="flex items-center">
-                  <div className="w-8 h-8 bg-gray-300 text-gray-600 rounded-full flex items-center justify-center text-sm font-semibold">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold ${
+                    currentStep >= 2 ? "bg-primary text-white" : "bg-gray-300 text-gray-600"
+                  }`}>
                     2
                   </div>
                   <div className="w-16 h-0.5 bg-gray-300 mx-2"></div>
@@ -126,284 +160,352 @@ const BookingQuote = () => {
                 </div>
               </div>
 
-              {/* Step 1 Header */}
-              <div className="mb-8">
-                <div className="flex items-center mb-4">
-                  <Badge variant="outline" className="mr-3">Step 1</Badge>
-                  <h2 className="text-3xl font-semibold">General information</h2>
-                </div>
-              </div>
-
-              {/* Service Selection */}
-              <div className="mb-8">
-                <h3 className="text-2xl font-semibold mb-4">What kind of clean do you need?</h3>
-                {showValidationErrors && !selectedService && (
-                  <div className="text-red-500 text-sm mb-2">Please select a service type</div>
-                )}
-                
-                <div className="text-base text-gray-600 space-y-1 mb-4">
-                  <p>General Cleaning is best suited for weekly or fortnightly services.</p>
-                  <p>Deep Cleaning is more thorough.</p>
-                  <p>End of Lease/Bond Cleaning is designed for people moving out of or into a property.</p>
-                  <p>Hourly Cleaning is best for partial cleaning services where the whole property does not need to be cleaned.</p>
-                </div>
-                <p className="text-base text-primary mb-4">
-                  Click to see our <Link to="/faq" className="hover:underline">Cleaning Checklists</Link>
-                </p>
-                
-                <div className="grid grid-cols-2 gap-4">
-                  {services.map((service) => (
-                    <button
-                      key={service.id}
-                      onClick={() => {
-                        setSelectedService(service.name);
-                        setShowValidationErrors(false);
-                      }}
-                      className={`p-4 rounded-lg border-2 transition-all ${
-                        selectedService === service.name
-                          ? "border-primary bg-primary text-white"
-                          : showValidationErrors && !selectedService
-                          ? "border-red-500 hover:border-red-400"
-                          : "border-gray-200 hover:border-gray-300"
-                      }`}
-                    >
-                       <div className="flex flex-col items-center text-center space-y-2">
-                         <img 
-                           src={service.icon} 
-                           alt={service.name} 
-                           className={`w-16 h-16 transition-all ${
-                             selectedService === service.name 
-                               ? "brightness-0 invert" 
-                               : ""
-                           }`}
-                         />
-                         <span className="font-medium">{service.name}</span>
-                       </div>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-
-              {/* Home Size - Only show after service selection */}
-              {selectedService && (
-                <div className="mb-8">
-                  <h3 className="text-2xl font-semibold mb-4">How big is your home?</h3>
-                  {showValidationErrors && (!selectedBedrooms || !selectedBathrooms || selectedLaundries === null || !selectedStoreys) && (
-                    <div className="text-red-500 text-sm mb-2">Please select all home size options</div>
-                  )}
-                  <p className="text-base text-gray-600 mb-4">
-                    We use this information to estimate the overall size of your property.
-                  </p>
-                  <div className="text-base text-gray-600 mb-4 space-y-1">
-                    <p>If you have a <strong>studio/office/sunroom</strong>, please add an additional 'bedroom'.</p>
-                    <p>If you have a separate toilet/powder room, please add an additional 'bathroom' for the sake of simplicity.</p>
-                    <p>This will ensure your quote is accurate.</p>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-8">
-                    {/* Bedrooms */}
-                    <div>
-                      <h4 className="font-medium mb-3">Bedrooms</h4>
-                      <div className="flex gap-2">
-                        {[1, 2, 3, 4, 5, 6].map((num) => (
-                          <button
-                            key={num}
-                            onClick={() => {
-                              setSelectedBedrooms(num);
-                              setShowValidationErrors(false);
-                            }}
-                            className={`w-10 h-10 rounded border-2 font-medium transition-all ${
-                              selectedBedrooms === num
-                                ? "border-primary bg-primary text-white"
-                                : showValidationErrors && !selectedBedrooms
-                                ? "border-red-500 hover:border-red-400"
-                                : "border-gray-300 hover:border-gray-400"
-                            }`}
-                          >
-                            {num === 6 ? "6+" : num}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Storeys */}
-                    <div>
-                      <h4 className="font-medium mb-3">Storeys</h4>
-                      <div className="flex gap-2">
-                        {[1, 2, 3].map((num) => (
-                          <button
-                            key={num}
-                            onClick={() => {
-                              setSelectedStoreys(num);
-                              setShowValidationErrors(false);
-                            }}
-                            className={`w-10 h-10 rounded border-2 font-medium transition-all ${
-                              selectedStoreys === num
-                                ? "border-primary bg-primary text-white"
-                                : showValidationErrors && !selectedStoreys
-                                ? "border-red-500 hover:border-red-400"
-                                : "border-gray-300 hover:border-gray-400"
-                            }`}
-                          >
-                            {num}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Bathrooms */}
-                    <div>
-                      <h4 className="font-medium mb-3">Bathrooms</h4>
-                      <div className="flex gap-2">
-                        {[1, 2, 3, 4, 5, 6].map((num) => (
-                          <button
-                            key={num}
-                            onClick={() => {
-                              setSelectedBathrooms(num);
-                              setShowValidationErrors(false);
-                            }}
-                            className={`w-10 h-10 rounded border-2 font-medium transition-all ${
-                              selectedBathrooms === num
-                                ? "border-primary bg-primary text-white"
-                                : showValidationErrors && !selectedBathrooms
-                                ? "border-red-500 hover:border-red-400"
-                                : "border-gray-300 hover:border-gray-400"
-                            }`}
-                          >
-                            {num === 6 ? "6+" : num}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Laundries */}
-                    <div>
-                      <h4 className="font-medium mb-3">Laundries</h4>
-                      <div className="flex gap-2">
-                        {[0, 1, 2].map((num) => (
-                          <button
-                            key={num}
-                            onClick={() => {
-                              setSelectedLaundries(num);
-                              setShowValidationErrors(false);
-                            }}
-                            className={`w-10 h-10 rounded border-2 font-medium transition-all ${
-                              selectedLaundries === num
-                                ? "border-primary bg-primary text-white"
-                                : showValidationErrors && selectedLaundries === null
-                                ? "border-red-500 hover:border-red-400"
-                                : "border-gray-300 hover:border-gray-400"
-                            }`}
-                          >
-                            {num}
-                          </button>
-                        ))}
-                      </div>
+              {currentStep === 1 && (
+                <>
+                  {/* Step 1 Header */}
+                  <div className="mb-8">
+                    <div className="flex items-center mb-4">
+                      <Badge variant="outline" className="mr-3">Step 1</Badge>
+                      <h2 className="text-3xl font-semibold">General information</h2>
                     </div>
                   </div>
-                </div>
-              )}
 
-              {/* What's included accordion */}
-              {selectedService && (
-                <div className="mb-8">
-                  <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="whats-included" className="border rounded-lg px-4">
-                      <AccordionTrigger className="text-primary hover:no-underline">
-                        What's included
-                      </AccordionTrigger>
-                      <AccordionContent>
-                        <div className="space-y-4 pt-2">
-                          <div className="flex items-start gap-3">
-                            <img src="/lovable-uploads/46bd0414-e98c-4f13-9adf-6edb2dad264f.png" alt="Bedrooms" className="w-12 h-12 mt-1" />
-                            <div>
-                              <h4 className="font-medium">Bedrooms & Living Areas</h4>
-                              <p className="text-sm text-gray-600">Tidy up bedrooms, make beds, dust and wipe surfaces, clean mirrors and floors</p>
-                            </div>
-                          </div>
-                          
-                          <div className="flex items-start gap-3">
-                            <img src="/lovable-uploads/177ce7eb-66ca-4077-b4ad-b885a7f2c6b1.png" alt="Kitchen" className="w-12 h-12 mt-1" />
-                            <div>
-                              <h4 className="font-medium">Kitchen</h4>
-                              <p className="text-sm text-gray-600">Full kitchen clean, including sink, stove, countertops, splash-back, outside of appliances, inside microwave, floors, and stacking dishwasher</p>
-                            </div>
-                          </div>
-                          
-                          <div className="flex items-start gap-3">
-                            <img src="/lovable-uploads/5f6fde4d-07c0-4540-9443-d1eafe15df2a.png" alt="Bathrooms" className="w-12 h-12 mt-1" />
-                            <div>
-                              <h4 className="font-medium">Bathrooms & Laundry</h4>
-                              <p className="text-sm text-gray-600">Thorough clean of bathrooms, including toilet, sink, shower, bath, taps, mirrors, countertops, and tiles</p>
-                            </div>
-                          </div>
-                          
-                          <div className="flex items-start gap-3">
-                            <img src="/lovable-uploads/76b18715-b3e4-45e3-ac4a-f2c3db3ae095.png" alt="All Rooms" className="w-12 h-12 mt-1" />
-                            <div>
-                              <h4 className="font-medium">All Rooms</h4>
-                              <p className="text-sm text-gray-600">All areas tidied up, floors swept, vacuumed and/or mopped. Rubbish placed in outdoor bins and bin liner replaced</p>
-                            </div>
-                          </div>
-                          
-                          <div className="flex items-start gap-3">
-                            <img src="/lovable-uploads/9b5787f1-366f-460f-9524-850258d3a0ec.png" alt="Deep Clean" className="w-12 h-12 mt-1" />
-                            <div>
-                              <h4 className="font-medium">Deep Clean</h4>
-                              <p className="text-sm text-gray-600">Additional time to tackle built-up dirt, dust, grime, and mould. See FAQ page for details</p>
-                            </div>
+                  {/* Service Selection */}
+                  <div className="mb-8">
+                    <h3 className="text-2xl font-semibold mb-4">What kind of clean do you need?</h3>
+                    {showValidationErrors && !selectedService && (
+                      <div className="text-red-500 text-sm mb-2">Please select a service type</div>
+                    )}
+                    
+                    <div className="text-base text-gray-600 space-y-1 mb-4">
+                      <p>General Cleaning is best suited for weekly or fortnightly services.</p>
+                      <p>Deep Cleaning is more thorough.</p>
+                      <p>End of Lease/Bond Cleaning is designed for people moving out of or into a property.</p>
+                      <p>Hourly Cleaning is best for partial cleaning services where the whole property does not need to be cleaned.</p>
+                    </div>
+                    <p className="text-base text-primary mb-4">
+                      Click to see our <Link to="/faq" className="hover:underline">Cleaning Checklists</Link>
+                    </p>
+                    
+                    <div className="grid grid-cols-2 gap-4">
+                      {services.map((service) => (
+                        <button
+                          key={service.id}
+                          onClick={() => {
+                            setSelectedService(service.name);
+                            setShowValidationErrors(false);
+                          }}
+                          className={`p-4 rounded-lg border-2 transition-all ${
+                            selectedService === service.name
+                              ? "border-primary bg-primary text-white"
+                              : showValidationErrors && !selectedService
+                              ? "border-red-500 hover:border-red-400"
+                              : "border-gray-200 hover:border-gray-300"
+                          }`}
+                        >
+                           <div className="flex flex-col items-center text-center space-y-2">
+                             <img 
+                               src={service.icon} 
+                               alt={service.name} 
+                               className={`w-16 h-16 transition-all ${
+                                 selectedService === service.name 
+                                   ? "brightness-0 invert" 
+                                   : ""
+                               }`}
+                             />
+                             <span className="font-medium">{service.name}</span>
+                           </div>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Home Size - Only show after service selection */}
+                  {selectedService && (
+                    <div className="mb-8">
+                      <h3 className="text-2xl font-semibold mb-4">How big is your home?</h3>
+                      {showValidationErrors && (!selectedBedrooms || !selectedBathrooms || selectedLaundries === null || !selectedStoreys) && (
+                        <div className="text-red-500 text-sm mb-2">Please select all home size options</div>
+                      )}
+                      <p className="text-base text-gray-600 mb-4">
+                        We use this information to estimate the overall size of your property.
+                      </p>
+                      <div className="text-base text-gray-600 mb-4 space-y-1">
+                        <p>If you have a <strong>studio/office/sunroom</strong>, please add an additional 'bedroom'.</p>
+                        <p>If you have a separate toilet/powder room, please add an additional 'bathroom' for the sake of simplicity.</p>
+                        <p>This will ensure your quote is accurate.</p>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-8">
+                        {/* Bedrooms */}
+                        <div>
+                          <h4 className="font-medium mb-3">Bedrooms</h4>
+                          <div className="flex gap-2">
+                            {[1, 2, 3, 4, 5, 6].map((num) => (
+                              <button
+                                key={num}
+                                onClick={() => {
+                                  setSelectedBedrooms(num);
+                                  setShowValidationErrors(false);
+                                }}
+                                className={`w-10 h-10 rounded border-2 font-medium transition-all ${
+                                  selectedBedrooms === num
+                                    ? "border-primary bg-primary text-white"
+                                    : showValidationErrors && !selectedBedrooms
+                                    ? "border-red-500 hover:border-red-400"
+                                    : "border-gray-300 hover:border-gray-400"
+                                }`}
+                              >
+                                {num === 6 ? "6+" : num}
+                              </button>
+                            ))}
                           </div>
                         </div>
-                      </AccordionContent>
-                    </AccordionItem>
-                  </Accordion>
-                </div>
-              )}
 
-              {/* Next Button */}
-              <Button 
-                onClick={handleNext}
-                className="w-full bg-yellow-400 hover:bg-yellow-500 text-black font-semibold text-lg py-3 mb-8"
-              >
-                Next
-              </Button>
+                        {/* Storeys */}
+                        <div>
+                          <h4 className="font-medium mb-3">Storeys</h4>
+                          <div className="flex gap-2">
+                            {[1, 2, 3].map((num) => (
+                              <button
+                                key={num}
+                                onClick={() => {
+                                  setSelectedStoreys(num);
+                                  setShowValidationErrors(false);
+                                }}
+                                className={`w-10 h-10 rounded border-2 font-medium transition-all ${
+                                  selectedStoreys === num
+                                    ? "border-primary bg-primary text-white"
+                                    : showValidationErrors && !selectedStoreys
+                                    ? "border-red-500 hover:border-red-400"
+                                    : "border-gray-300 hover:border-gray-400"
+                                }`}
+                              >
+                                {num}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
 
-              {/* Testimonials Section */}
-              <Card className="bg-white shadow-sm">
-                <CardContent className="p-6">
-                  <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="testimonials" className="border-none">
-                      <AccordionTrigger 
-                        onClick={() => setShowTestimonials(!showTestimonials)}
-                        className="text-primary hover:no-underline text-base font-semibold py-2"
-                      >
-                        See Testimonials
-                      </AccordionTrigger>
-                      <AccordionContent>
-                        <div className="space-y-4 pt-2">
-                          {testimonials.map((testimonial, index) => (
-                            <div key={index} className="border-b border-gray-100 last:border-b-0 pb-4 last:pb-0">
-                              <div className="flex items-center justify-between mb-2">
+                        {/* Bathrooms */}
+                        <div>
+                          <h4 className="font-medium mb-3">Bathrooms</h4>
+                          <div className="flex gap-2">
+                            {[1, 2, 3, 4, 5, 6].map((num) => (
+                              <button
+                                key={num}
+                                onClick={() => {
+                                  setSelectedBathrooms(num);
+                                  setShowValidationErrors(false);
+                                }}
+                                className={`w-10 h-10 rounded border-2 font-medium transition-all ${
+                                  selectedBathrooms === num
+                                    ? "border-primary bg-primary text-white"
+                                    : showValidationErrors && !selectedBathrooms
+                                    ? "border-red-500 hover:border-red-400"
+                                    : "border-gray-300 hover:border-gray-400"
+                                }`}
+                              >
+                                {num === 6 ? "6+" : num}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* Laundries */}
+                        <div>
+                          <h4 className="font-medium mb-3">Laundries</h4>
+                          <div className="flex gap-2">
+                            {[0, 1, 2].map((num) => (
+                              <button
+                                key={num}
+                                onClick={() => {
+                                  setSelectedLaundries(num);
+                                  setShowValidationErrors(false);
+                                }}
+                                className={`w-10 h-10 rounded border-2 font-medium transition-all ${
+                                  selectedLaundries === num
+                                    ? "border-primary bg-primary text-white"
+                                    : showValidationErrors && selectedLaundries === null
+                                    ? "border-red-500 hover:border-red-400"
+                                    : "border-gray-300 hover:border-gray-400"
+                                }`}
+                              >
+                                {num}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* What's included accordion */}
+                  {selectedService && (
+                    <div className="mb-8">
+                      <Accordion type="single" collapsible className="w-full">
+                        <AccordionItem value="whats-included" className="border rounded-lg px-4">
+                          <AccordionTrigger className="text-primary hover:no-underline">
+                            What's included
+                          </AccordionTrigger>
+                          <AccordionContent>
+                            <div className="space-y-4 pt-2">
+                              <div className="flex items-start gap-3">
+                                <img src="/lovable-uploads/46bd0414-e98c-4f13-9adf-6edb2dad264f.png" alt="Bedrooms" className="w-12 h-12 mt-1" />
                                 <div>
-                                  <h4 className="font-semibold text-gray-900">{testimonial.name}</h4>
-                                  <p className="text-sm text-gray-600">{testimonial.suburb}</p>
-                                </div>
-                                <div className="flex text-yellow-400">
-                                  {[...Array(testimonial.rating)].map((_, i) => (
-                                    <Star key={i} className="w-4 h-4 fill-current" />
-                                  ))}
+                                  <h4 className="font-medium">Bedrooms & Living Areas</h4>
+                                  <p className="text-sm text-gray-600">Tidy up bedrooms, make beds, dust and wipe surfaces, clean mirrors and floors</p>
                                 </div>
                               </div>
-                              <p className="text-sm text-gray-700 leading-relaxed">{testimonial.text}</p>
+                              
+                              <div className="flex items-start gap-3">
+                                <img src="/lovable-uploads/177ce7eb-66ca-4077-b4ad-b885a7f2c6b1.png" alt="Kitchen" className="w-12 h-12 mt-1" />
+                                <div>
+                                  <h4 className="font-medium">Kitchen</h4>
+                                  <p className="text-sm text-gray-600">Full kitchen clean, including sink, stove, countertops, splash-back, outside of appliances, inside microwave, floors, and stacking dishwasher</p>
+                                </div>
+                              </div>
+                              
+                              <div className="flex items-start gap-3">
+                                <img src="/lovable-uploads/5f6fde4d-07c0-4540-9443-d1eafe15df2a.png" alt="Bathrooms" className="w-12 h-12 mt-1" />
+                                <div>
+                                  <h4 className="font-medium">Bathrooms & Laundry</h4>
+                                  <p className="text-sm text-gray-600">Thorough clean of bathrooms, including toilet, sink, shower, bath, taps, mirrors, countertops, and tiles</p>
+                                </div>
+                              </div>
+                              
+                              <div className="flex items-start gap-3">
+                                <img src="/lovable-uploads/76b18715-b3e4-45e3-ac4a-f2c3db3ae095.png" alt="All Rooms" className="w-12 h-12 mt-1" />
+                                <div>
+                                  <h4 className="font-medium">All Rooms</h4>
+                                  <p className="text-sm text-gray-600">All areas tidied up, floors swept, vacuumed and/or mopped. Rubbish placed in outdoor bins and bin liner replaced</p>
+                                </div>
+                              </div>
+                              
+                              <div className="flex items-start gap-3">
+                                <img src="/lovable-uploads/9b5787f1-366f-460f-9524-850258d3a0ec.png" alt="Deep Clean" className="w-12 h-12 mt-1" />
+                                <div>
+                                  <h4 className="font-medium">Deep Clean</h4>
+                                  <p className="text-sm text-gray-600">Additional time to tackle built-up dirt, dust, grime, and mould. See FAQ page for details</p>
+                                </div>
+                              </div>
                             </div>
-                          ))}
-                        </div>
-                      </AccordionContent>
-                    </AccordionItem>
-                  </Accordion>
-                </CardContent>
-              </Card>
+                          </AccordionContent>
+                        </AccordionItem>
+                      </Accordion>
+                    </div>
+                  )}
+
+                  {/* Next Button */}
+                  <Button 
+                    onClick={handleNext}
+                    className="w-full bg-yellow-400 hover:bg-yellow-500 text-black font-semibold text-lg py-3 mb-8"
+                  >
+                    Next
+                  </Button>
+
+                  {/* Testimonials Section */}
+                  <Card className="bg-white shadow-sm">
+                    <CardContent className="p-6">
+                      <Accordion type="single" collapsible className="w-full">
+                        <AccordionItem value="testimonials" className="border-none">
+                          <AccordionTrigger 
+                            onClick={() => setShowTestimonials(!showTestimonials)}
+                            className="text-primary hover:no-underline text-base font-semibold py-2"
+                          >
+                            See Testimonials
+                          </AccordionTrigger>
+                          <AccordionContent>
+                            <div className="space-y-4 pt-2">
+                              {testimonials.map((testimonial, index) => (
+                                <div key={index} className="border-b border-gray-100 last:border-b-0 pb-4 last:pb-0">
+                                  <div className="flex items-center justify-between mb-2">
+                                    <div>
+                                      <h4 className="font-semibold text-gray-900">{testimonial.name}</h4>
+                                      <p className="text-sm text-gray-600">{testimonial.suburb}</p>
+                                    </div>
+                                    <div className="flex text-yellow-400">
+                                      {[...Array(testimonial.rating)].map((_, i) => (
+                                        <Star key={i} className="w-4 h-4 fill-current" />
+                                      ))}
+                                    </div>
+                                  </div>
+                                  <p className="text-sm text-gray-700 leading-relaxed">{testimonial.text}</p>
+                                </div>
+                              ))}
+                            </div>
+                          </AccordionContent>
+                        </AccordionItem>
+                      </Accordion>
+                    </CardContent>
+                  </Card>
+                </>
+              )}
+
+              {currentStep === 2 && (
+                <>
+                  {/* Step 2 Header */}
+                  <div className="mb-8">
+                    <div className="flex items-center mb-4">
+                      <Badge variant="outline" className="mr-3">Step 2</Badge>
+                      <h2 className="text-3xl font-semibold">Customise your service</h2>
+                    </div>
+                    <p className="text-base text-gray-600 mb-2">
+                      Select the optional extras you wish to add to your booking.
+                    </p>
+                    <p className="text-base text-gray-600 mb-2">
+                      For homes not cleaned for 30 days and for first visits we <span className="font-bold text-primary">HIGHLY</span> recommend adding the "Deep/Initial Clean", it will need to be applied to the initial service and not all subsequent services.
+                    </p>
+                    <p className="text-base text-primary mb-4">
+                      Click to see our <Link to="/faq" className="hover:underline">Checklist & Optional Extras</Link>
+                    </p>
+                  </div>
+
+                  {/* Optional Extras */}
+                  <div className="mb-8">
+                    <h3 className="text-2xl font-semibold mb-4">What extra options do you wish to add?</h3>
+                    <p className="text-base text-gray-600 mb-6">
+                      Changing of bedsheets & cleaning a balcony/deck/patio will be added to all future bookings but the other extras will only be applied to your 1st service if you book a weekly or fortnightly clean.
+                    </p>
+                    
+                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                      {extrasOptions.map((extra) => (
+                        <button
+                          key={extra.id}
+                          onClick={() => toggleExtra(extra.id)}
+                          className={`p-4 rounded-lg border-2 transition-all text-center ${
+                            selectedExtras.includes(extra.id)
+                              ? "border-primary bg-primary text-white"
+                              : "border-gray-200 hover:border-gray-300"
+                          }`}
+                        >
+                          <div className="flex flex-col items-center space-y-3">
+                            <div className="text-3xl">{extra.icon}</div>
+                            <span className="text-sm font-medium leading-tight">{extra.name}</span>
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Navigation Buttons */}
+                  <div className="flex gap-4">
+                    <Button 
+                      onClick={handleBack}
+                      variant="outline"
+                      className="flex-1 py-3"
+                    >
+                      Back
+                    </Button>
+                    <Button 
+                      onClick={() => console.log("Continue to step 3")}
+                      className="flex-1 bg-yellow-400 hover:bg-yellow-500 text-black font-semibold py-3"
+                    >
+                      Next
+                    </Button>
+                  </div>
+                </>
+              )}
             </div>
           </div>
 
