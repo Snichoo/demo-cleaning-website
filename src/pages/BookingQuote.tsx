@@ -747,9 +747,6 @@ const BookingQuote = () => {
                       }`}
                     >
                       <div className="flex items-center">
-                        <Circle className={`w-5 h-5 mr-2 ${
-                          selectedFrequency === "One Time" ? 'text-white fill-white' : 'text-primary'
-                        }`} />
                         <span className="font-medium">One Time</span>
                       </div>
                     </button>
