@@ -18,25 +18,25 @@ const BookingQuote = () => {
     {
       id: "general",
       name: "General Clean",
-      icon: <Brush className="w-8 h-8" />,
+      icon: <img src="/lovable-uploads/7814c837-d2b6-4402-bf93-4c9122390d71.png" alt="General Clean" className="w-8 h-8" />,
       description: "General Cleaning is best suited for weekly or fortnightly services."
     },
     {
       id: "deep",
       name: "Deep Clean",
-      icon: <Sparkles className="w-8 h-8" />,
+      icon: <img src="/lovable-uploads/520cddf8-6493-4dd0-a2c7-d9053b8a89cb.png" alt="Deep Clean" className="w-8 h-8" />,
       description: "Deep Cleaning is more thorough."
     },
     {
       id: "endlease",
       name: "End of Lease/Bond Clean",
-      icon: <Home className="w-8 h-8" />,
+      icon: <img src="/lovable-uploads/378066bc-77d5-4fde-9ed8-f84a7ba0b7d2.png" alt="End of Lease Clean" className="w-8 h-8" />,
       description: "End of Lease/Bond Cleaning is designed for people moving out of or into a property."
     },
     {
       id: "hourly",
       name: "Hourly Clean",
-      icon: <Clock className="w-8 h-8" />,
+      icon: <img src="/lovable-uploads/5410d5ea-434c-4c92-82dc-66b657a9fb52.png" alt="Hourly Clean" className="w-8 h-8" />,
       description: "Hourly Cleaning is best for partial cleaning services where the whole property does not need to be cleaned."
     }
   ];
