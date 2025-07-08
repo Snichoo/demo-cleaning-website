@@ -2,10 +2,11 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Sparkles, Clock, Home } from "lucide-react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Sparkles, Clock, Home, Bed, ChefHat, ShowerHead, House, Sparkles as DeepCleanIcon } from "lucide-react";
 
 const BookingQuote = () => {
-  const [selectedService, setSelectedService] = useState("End of Lease/Bond Clean");
+  const [selectedService, setSelectedService] = useState("");
   const [selectedBedrooms, setSelectedBedrooms] = useState(2);
   const [selectedStoreys, setSelectedStoreys] = useState(2);
   const [selectedBathrooms, setSelectedBathrooms] = useState(2);
@@ -123,119 +124,175 @@ const BookingQuote = () => {
                     </button>
                   ))}
                 </div>
-                <div className="text-sm text-gray-600 space-y-1">
-                  <p>General Cleaning is best suited for weekly or fortnightly services.</p>
-                  <p>Deep Cleaning is more thorough.</p>
-                  <p>End of Lease/Bond Cleaning is designed for people moving out of or into a property.</p>
-                  <p>Hourly Cleaning is best for partial cleaning services where the whole property does not need to be cleaned.</p>
-                </div>
-                <p className="text-sm text-primary mt-2">
-                  Click to see our <a href="#" className="hover:underline">Cleaning Checklists</a>
-                </p>
+                
+                {selectedService && (
+                  <>
+                    <div className="text-sm text-gray-600 space-y-1 mb-4">
+                      <p>General Cleaning is best suited for weekly or fortnightly services.</p>
+                      <p>Deep Cleaning is more thorough.</p>
+                      <p>End of Lease/Bond Cleaning is designed for people moving out of or into a property.</p>
+                      <p>Hourly Cleaning is best for partial cleaning services where the whole property does not need to be cleaned.</p>
+                    </div>
+                    <p className="text-sm text-primary">
+                      Click to see our <a href="#" className="hover:underline">Cleaning Checklists</a>
+                    </p>
+                  </>
+                )}
               </div>
 
 
-              {/* Home Size */}
-              <div className="mb-8">
-                <h3 className="text-xl font-semibold mb-4">How big is your home?</h3>
-                <p className="text-sm text-gray-600 mb-4">
-                  We use this information to estimate the overall size of your property.
-                </p>
-                <div className="text-sm text-gray-600 mb-4 space-y-1">
-                  <p>If you have a <strong>studio/office/sunroom</strong>, please add an additional 'bedroom'.</p>
-                  <p>If you have a separate toilet/powder room, please add an additional 'bathroom' for the sake of simplicity.</p>
-                  <p>This will ensure your quote is accurate.</p>
+              {/* Home Size - Only show after service selection */}
+              {selectedService && (
+                <div className="mb-8">
+                  <h3 className="text-xl font-semibold mb-4">How big is your home?</h3>
+                  <p className="text-sm text-gray-600 mb-4">
+                    We use this information to estimate the overall size of your property.
+                  </p>
+                  <div className="text-sm text-gray-600 mb-4 space-y-1">
+                    <p>If you have a <strong>studio/office/sunroom</strong>, please add an additional 'bedroom'.</p>
+                    <p>If you have a separate toilet/powder room, please add an additional 'bathroom' for the sake of simplicity.</p>
+                    <p>This will ensure your quote is accurate.</p>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-8">
+                    {/* Bedrooms */}
+                    <div>
+                      <h4 className="font-medium mb-3">Bedrooms</h4>
+                      <div className="flex gap-2">
+                        {[1, 2, 3, 4, 5, 6].map((num) => (
+                          <button
+                            key={num}
+                            onClick={() => setSelectedBedrooms(num)}
+                            className={`w-10 h-10 rounded border-2 font-medium transition-all ${
+                              selectedBedrooms === num
+                                ? "border-primary bg-primary text-white"
+                                : "border-gray-300 hover:border-gray-400"
+                            }`}
+                          >
+                            {num === 6 ? "6+" : num}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Storeys */}
+                    <div>
+                      <h4 className="font-medium mb-3">Storeys</h4>
+                      <div className="flex gap-2">
+                        {[1, 2, 3].map((num) => (
+                          <button
+                            key={num}
+                            onClick={() => setSelectedStoreys(num)}
+                            className={`w-10 h-10 rounded border-2 font-medium transition-all ${
+                              selectedStoreys === num
+                                ? "border-primary bg-primary text-white"
+                                : "border-gray-300 hover:border-gray-400"
+                            }`}
+                          >
+                            {num}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Bathrooms */}
+                    <div>
+                      <h4 className="font-medium mb-3">Bathrooms</h4>
+                      <div className="flex gap-2">
+                        {[1, 2, 3, 4, 5, 6].map((num) => (
+                          <button
+                            key={num}
+                            onClick={() => setSelectedBathrooms(num)}
+                            className={`w-10 h-10 rounded border-2 font-medium transition-all ${
+                              selectedBathrooms === num
+                                ? "border-primary bg-primary text-white"
+                                : "border-gray-300 hover:border-gray-400"
+                            }`}
+                          >
+                            {num === 6 ? "6+" : num}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Laundries */}
+                    <div>
+                      <h4 className="font-medium mb-3">Laundries</h4>
+                      <div className="flex gap-2">
+                        {[0, 1, 2].map((num) => (
+                          <button
+                            key={num}
+                            onClick={() => setSelectedLaundries(num)}
+                            className={`w-10 h-10 rounded border-2 font-medium transition-all ${
+                              selectedLaundries === num
+                                ? "border-primary bg-primary text-white"
+                                : "border-gray-300 hover:border-gray-400"
+                            }`}
+                          >
+                            {num}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
                 </div>
+              )}
 
-                <div className="grid grid-cols-2 gap-8">
-                  {/* Bedrooms */}
-                  <div>
-                    <h4 className="font-medium mb-3">Bedrooms</h4>
-                    <div className="flex gap-2">
-                      {[1, 2, 3, 4, 5, 6].map((num) => (
-                        <button
-                          key={num}
-                          onClick={() => setSelectedBedrooms(num)}
-                          className={`w-10 h-10 rounded border-2 font-medium transition-all ${
-                            selectedBedrooms === num
-                              ? "border-primary bg-primary text-white"
-                              : "border-gray-300 hover:border-gray-400"
-                          }`}
-                        >
-                          {num === 6 ? "6+" : num}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Storeys */}
-                  <div>
-                    <h4 className="font-medium mb-3">Storeys</h4>
-                    <div className="flex gap-2">
-                      {[1, 2, 3].map((num) => (
-                        <button
-                          key={num}
-                          onClick={() => setSelectedStoreys(num)}
-                          className={`w-10 h-10 rounded border-2 font-medium transition-all ${
-                            selectedStoreys === num
-                              ? "border-primary bg-primary text-white"
-                              : "border-gray-300 hover:border-gray-400"
-                          }`}
-                        >
-                          {num}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Bathrooms */}
-                  <div>
-                    <h4 className="font-medium mb-3">Bathrooms</h4>
-                    <div className="flex gap-2">
-                      {[1, 2, 3, 4, 5, 6].map((num) => (
-                        <button
-                          key={num}
-                          onClick={() => setSelectedBathrooms(num)}
-                          className={`w-10 h-10 rounded border-2 font-medium transition-all ${
-                            selectedBathrooms === num
-                              ? "border-primary bg-primary text-white"
-                              : "border-gray-300 hover:border-gray-400"
-                          }`}
-                        >
-                          {num === 6 ? "6+" : num}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Laundries */}
-                  <div>
-                    <h4 className="font-medium mb-3">Laundries</h4>
-                    <div className="flex gap-2">
-                      {[0, 1, 2].map((num) => (
-                        <button
-                          key={num}
-                          onClick={() => setSelectedLaundries(num)}
-                          className={`w-10 h-10 rounded border-2 font-medium transition-all ${
-                            selectedLaundries === num
-                              ? "border-primary bg-primary text-white"
-                              : "border-gray-300 hover:border-gray-400"
-                          }`}
-                        >
-                          {num}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
+              {/* What's included accordion */}
+              {selectedService && (
+                <div className="mb-8">
+                  <Accordion type="single" collapsible className="w-full">
+                    <AccordionItem value="whats-included" className="border rounded-lg px-4">
+                      <AccordionTrigger className="text-primary hover:no-underline">
+                        What's included
+                      </AccordionTrigger>
+                      <AccordionContent>
+                        <div className="space-y-4 pt-2">
+                          <div className="flex items-start gap-3">
+                            <img src="/lovable-uploads/46bd0414-e98c-4f13-9adf-6edb2dad264f.png" alt="Bedrooms" className="w-6 h-6 mt-1" />
+                            <div>
+                              <h4 className="font-medium">Bedrooms & Living Areas</h4>
+                              <p className="text-sm text-gray-600">Tidy up bedrooms, make beds, dust and wipe surfaces, clean mirrors and floors</p>
+                            </div>
+                          </div>
+                          
+                          <div className="flex items-start gap-3">
+                            <img src="/lovable-uploads/177ce7eb-66ca-4077-b4ad-b885a7f2c6b1.png" alt="Kitchen" className="w-6 h-6 mt-1" />
+                            <div>
+                              <h4 className="font-medium">Kitchen</h4>
+                              <p className="text-sm text-gray-600">Full kitchen clean, including sink, stove, countertops, splash-back, outside of appliances, inside microwave, floors, and stacking dishwasher</p>
+                            </div>
+                          </div>
+                          
+                          <div className="flex items-start gap-3">
+                            <img src="/lovable-uploads/5f6fde4d-07c0-4540-9443-d1eafe15df2a.png" alt="Bathrooms" className="w-6 h-6 mt-1" />
+                            <div>
+                              <h4 className="font-medium">Bathrooms & Laundry</h4>
+                              <p className="text-sm text-gray-600">Thorough clean of bathrooms, including toilet, sink, shower, bath, taps, mirrors, countertops, and tiles</p>
+                            </div>
+                          </div>
+                          
+                          <div className="flex items-start gap-3">
+                            <img src="/lovable-uploads/76b18715-b3e4-45e3-ac4a-f2c3db3ae095.png" alt="All Rooms" className="w-6 h-6 mt-1" />
+                            <div>
+                              <h4 className="font-medium">All Rooms</h4>
+                              <p className="text-sm text-gray-600">All areas tidied up, floors swept, vacuumed and/or mopped. Rubbish placed in outdoor bins and bin liner replaced</p>
+                            </div>
+                          </div>
+                          
+                          <div className="flex items-start gap-3">
+                            <img src="/lovable-uploads/9b5787f1-366f-460f-9524-850258d3a0ec.png" alt="Deep Clean" className="w-6 h-6 mt-1" />
+                            <div>
+                              <h4 className="font-medium">Deep Clean</h4>
+                              <p className="text-sm text-gray-600">Additional time to tackle built-up dirt, dust, grime, and mould. See FAQ page for details</p>
+                            </div>
+                          </div>
+                        </div>
+                      </AccordionContent>
+                    </AccordionItem>
+                  </Accordion>
                 </div>
-              </div>
-
-              {/* What's included link */}
-              <div className="mb-8">
-                <a href="#" className="text-primary hover:underline text-sm">
-                  What's included ▽
-                </a>
-              </div>
+              )}
 
               {/* Next Button */}
               <Button className="w-full bg-yellow-400 hover:bg-yellow-500 text-black font-semibold text-lg py-3">
