@@ -4,6 +4,17 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Checkbox } from "@/components/ui/checkbox";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { format } from "date-fns";
+import { CalendarIcon } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { Sparkles, Clock, Home, Bed, ChefHat, ShowerHead, House, Sparkles as DeepCleanIcon, Star, Brush, Info, Minus, Plus, Crown, Circle } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
@@ -19,6 +30,29 @@ const BookingQuote = () => {
   const [selectedExtras, setSelectedExtras] = useState<string[]>([]);
   const [extraQuantities, setExtraQuantities] = useState<Record<string, number>>({});
   const [selectedFrequency, setSelectedFrequency] = useState("");
+  const [selectedDate, setSelectedDate] = useState<Date>();
+  const [selectedTime, setSelectedTime] = useState("");
+  const [isFlexible, setIsFlexible] = useState(false);
+  const [contactInfo, setContactInfo] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    mobile: ""
+  });
+  const [address, setAddress] = useState({
+    unit: "",
+    street: "",
+    postcode: "",
+    suburb: "",
+    state: ""
+  });
+  const [additionalInfo, setAdditionalInfo] = useState({
+    entry: "",
+    parking: "",
+    pets: "",
+    bondClean: "",
+    notes: ""
+  });
 
   // Extras that require quantity selection
   const quantityExtras = ["carpet-steam", "sliding-doors", "blinds", "large-balcony", "change-bedsheets"];
@@ -122,6 +156,8 @@ const BookingQuote = () => {
       setCurrentStep(2);
     } else if (currentStep === 2) {
       setCurrentStep(3);
+    } else if (currentStep === 3) {
+      setCurrentStep(4);
     }
   };
 
@@ -130,6 +166,8 @@ const BookingQuote = () => {
       setCurrentStep(1);
     } else if (currentStep === 3) {
       setCurrentStep(2);
+    } else if (currentStep === 4) {
+      setCurrentStep(3);
     }
   };
 
@@ -255,7 +293,9 @@ const BookingQuote = () => {
                   </div>
                   <div className="w-16 h-0.5 bg-gray-300 mx-2"></div>
                 </div>
-                <div className="w-8 h-8 bg-gray-300 text-gray-600 rounded-full flex items-center justify-center text-sm font-semibold">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold ${
+                  currentStep >= 4 ? "bg-primary text-white" : "bg-gray-300 text-gray-600"
+                }`}>
                   4
                 </div>
               </div>
@@ -777,7 +817,309 @@ const BookingQuote = () => {
                       Back
                     </Button>
                     <Button 
-                      onClick={() => console.log("Continue to step 4")}
+                      onClick={handleNext}
+                      className="flex-1 bg-yellow-400 hover:bg-yellow-500 text-black font-semibold py-3"
+                    >
+                      Next
+                    </Button>
+                  </div>
+                </>
+              )}
+
+              {currentStep === 4 && (
+                <>
+                  {/* Step 4 Header */}
+                  <div className="mb-8">
+                    <div className="flex items-center mb-4">
+                      <Badge variant="outline" className="mr-3">Step 4</Badge>
+                      <h2 className="text-3xl font-semibold">Order details</h2>
+                    </div>
+                    <p className="text-base text-gray-600">
+                      Choose a date and time you would like us to come. Scheduling is flexible. Cancel or reschedule for free up to 24 hours in advance.
+                    </p>
+                  </div>
+
+                  {/* When would you like us to come? */}
+                  <div className="mb-8">
+                    <h3 className="text-2xl font-semibold mb-4">When would you like us to come?</h3>
+                    <p className="text-base text-gray-600 mb-6">
+                      Choose a date and time you would like us to come. Scheduling is flexible. Cancel or reschedule for free up to 24 hours in advance.
+                    </p>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                      {/* Date Picker */}
+                      <div>
+                        <Label htmlFor="date" className="text-base font-medium mb-2 block">Date</Label>
+                        <Popover>
+                          <PopoverTrigger asChild>
+                            <Button
+                              variant="outline"
+                              className={cn(
+                                "w-full justify-start text-left font-normal",
+                                !selectedDate && "text-muted-foreground"
+                              )}
+                            >
+                              <CalendarIcon className="mr-2 h-4 w-4" />
+                              {selectedDate ? format(selectedDate, "PPP") : <span>Pick a date</span>}
+                            </Button>
+                          </PopoverTrigger>
+                          <PopoverContent className="w-auto p-0 bg-white z-50" align="start">
+                            <Calendar
+                              mode="single"
+                              selected={selectedDate}
+                              onSelect={setSelectedDate}
+                              initialFocus
+                              className="p-3 pointer-events-auto"
+                            />
+                          </PopoverContent>
+                        </Popover>
+                      </div>
+
+                      {/* Time Picker */}
+                      <div>
+                        <Label htmlFor="time" className="text-base font-medium mb-2 block">Time</Label>
+                        <Select value={selectedTime} onValueChange={setSelectedTime}>
+                          <SelectTrigger className="w-full">
+                            <SelectValue placeholder="Click to choose time" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white z-50">
+                            <SelectItem value="9:00am">9:00am</SelectItem>
+                            <SelectItem value="10:00am">10:00am</SelectItem>
+                            <SelectItem value="11:00am">11:00am</SelectItem>
+                            <SelectItem value="12:00pm">12:00pm</SelectItem>
+                            <SelectItem value="1:00pm">1:00pm</SelectItem>
+                            <SelectItem value="2:00pm">2:00pm</SelectItem>
+                            <SelectItem value="3:00pm">3:00pm</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+
+                    {/* Flexible checkbox */}
+                    <div className="flex items-center space-x-2 mb-6">
+                      <Checkbox 
+                        id="flexible" 
+                        checked={isFlexible}
+                        onCheckedChange={(checked) => setIsFlexible(checked as boolean)}
+                      />
+                      <Label htmlFor="flexible" className="text-sm">
+                        Is your preferred date and time flexible?
+                      </Label>
+                    </div>
+                  </div>
+
+                  {/* Contact Information */}
+                  <div className="mb-8">
+                    <h3 className="text-2xl font-semibold mb-4">Contact Information</h3>
+                    <p className="text-base text-gray-600 mb-6">
+                      This information will be used to contact to you and provide updates about your service.
+                    </p>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <Label htmlFor="firstName" className="text-base font-medium mb-2 block">First Name</Label>
+                        <Input
+                          id="firstName"
+                          placeholder="First Name"
+                          value={contactInfo.firstName}
+                          onChange={(e) => setContactInfo(prev => ({ ...prev, firstName: e.target.value }))}
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="lastName" className="text-base font-medium mb-2 block">Last Name</Label>
+                        <Input
+                          id="lastName"
+                          placeholder="Last Name"
+                          value={contactInfo.lastName}
+                          onChange={(e) => setContactInfo(prev => ({ ...prev, lastName: e.target.value }))}
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="email" className="text-base font-medium mb-2 block">Email</Label>
+                        <Input
+                          id="email"
+                          type="email"
+                          placeholder="Email"
+                          value={contactInfo.email}
+                          onChange={(e) => setContactInfo(prev => ({ ...prev, email: e.target.value }))}
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="mobile" className="text-base font-medium mb-2 block">Mobile</Label>
+                        <Input
+                          id="mobile"
+                          placeholder="Mobile"
+                          value={contactInfo.mobile}
+                          onChange={(e) => setContactInfo(prev => ({ ...prev, mobile: e.target.value }))}
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Address */}
+                  <div className="mb-8">
+                    <h3 className="text-2xl font-semibold mb-4">Address</h3>
+                    <p className="text-base text-gray-600 mb-6">Where would you like us to clean?</p>
+                    
+                    <div className="space-y-4">
+                      <div>
+                        <Label htmlFor="unit" className="text-base font-medium mb-2 block">Unit (optional)</Label>
+                        <Input
+                          id="unit"
+                          placeholder="Unit"
+                          value={address.unit}
+                          onChange={(e) => setAddress(prev => ({ ...prev, unit: e.target.value }))}
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="street" className="text-base font-medium mb-2 block">Street</Label>
+                        <Input
+                          id="street"
+                          placeholder="Street"
+                          value={address.street}
+                          onChange={(e) => setAddress(prev => ({ ...prev, street: e.target.value }))}
+                        />
+                      </div>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                          <Label htmlFor="postcode" className="text-base font-medium mb-2 block">Postcode</Label>
+                          <Input
+                            id="postcode"
+                            placeholder="Postcode"
+                            value={address.postcode}
+                            onChange={(e) => setAddress(prev => ({ ...prev, postcode: e.target.value }))}
+                          />
+                        </div>
+                        <div>
+                          <Label htmlFor="suburb" className="text-base font-medium mb-2 block">Suburb</Label>
+                          <Input
+                            id="suburb"
+                            placeholder="Suburb"
+                            value={address.suburb}
+                            onChange={(e) => setAddress(prev => ({ ...prev, suburb: e.target.value }))}
+                          />
+                        </div>
+                      </div>
+                      <div>
+                        <Label htmlFor="state" className="text-base font-medium mb-2 block">State</Label>
+                        <Input
+                          id="state"
+                          placeholder="State"
+                          value={address.state}
+                          onChange={(e) => setAddress(prev => ({ ...prev, state: e.target.value }))}
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Additional Information */}
+                  <div className="mb-8">
+                    <h3 className="text-2xl font-semibold mb-4">Additional information</h3>
+                    
+                    {/* How will the cleaners enter your home? */}
+                    <div className="mb-6">
+                      <h4 className="text-lg font-medium mb-3">How will the cleaners enter your home?</h4>
+                      <RadioGroup value={additionalInfo.entry} onValueChange={(value) => setAdditionalInfo(prev => ({ ...prev, entry: value }))}>
+                        <div className="flex items-center space-x-2">
+                          <RadioGroupItem value="home" id="home" />
+                          <Label htmlFor="home">I will be home to let the cleaners in</Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <RadioGroupItem value="key" id="key" />
+                          <Label htmlFor="key">I will leave a key (please leave instructions below)</Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <RadioGroupItem value="building" id="building" />
+                          <Label htmlFor="building">I will provide a building access code (please provide instructions below)</Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <RadioGroupItem value="other" id="other" />
+                          <Label htmlFor="other">Other (please provide instructions below)</Label>
+                        </div>
+                      </RadioGroup>
+                    </div>
+
+                    {/* Where can the cleaners park? */}
+                    <div className="mb-6">
+                      <h4 className="text-lg font-medium mb-3">Where can the cleaners park?</h4>
+                      <RadioGroup value={additionalInfo.parking} onValueChange={(value) => setAdditionalInfo(prev => ({ ...prev, parking: value }))}>
+                        <div className="flex items-center space-x-2">
+                          <RadioGroupItem value="driveway" id="driveway" />
+                          <Label htmlFor="driveway">In my driveway</Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <RadioGroupItem value="street" id="street" />
+                          <Label htmlFor="street">Free & unrestricted street parking</Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <RadioGroupItem value="visitor" id="visitor" />
+                          <Label htmlFor="visitor">Visitor parking available (please provide access info below)</Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <RadioGroupItem value="paid" id="paid" />
+                          <Label htmlFor="paid">Paid parking nearby (parking fee will be added to your charge; minimum $10)</Label>
+                        </div>
+                      </RadioGroup>
+                    </div>
+
+                    {/* Do you have pets? */}
+                    <div className="mb-6">
+                      <h4 className="text-lg font-medium mb-3">Do you have pets? (please provide information below)</h4>
+                      <RadioGroup value={additionalInfo.pets} onValueChange={(value) => setAdditionalInfo(prev => ({ ...prev, pets: value }))}>
+                        <div className="flex items-center space-x-2">
+                          <RadioGroupItem value="yes" id="pets-yes" />
+                          <Label htmlFor="pets-yes">Yes</Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <RadioGroupItem value="no" id="pets-no" />
+                          <Label htmlFor="pets-no">No</Label>
+                        </div>
+                      </RadioGroup>
+                    </div>
+
+                    {/* Bond clean question */}
+                    <div className="mb-6">
+                      <h4 className="text-lg font-medium mb-3">If the service is a bond clean (end of lease clean), will the property be furnished during the clean?</h4>
+                      <RadioGroup value={additionalInfo.bondClean} onValueChange={(value) => setAdditionalInfo(prev => ({ ...prev, bondClean: value }))}>
+                        <div className="flex items-center space-x-2">
+                          <RadioGroupItem value="not-bond" id="not-bond" />
+                          <Label htmlFor="not-bond">Not a Bond Clean (not applicable)</Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <RadioGroupItem value="empty" id="empty" />
+                          <Label htmlFor="empty">No, the property will be completely empty as required</Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <RadioGroupItem value="furnished" id="furnished" />
+                          <Label htmlFor="furnished">Yes furnished; I acknowledge that the cleaners will need to request more time following an inspection on the day of the service</Label>
+                        </div>
+                      </RadioGroup>
+                    </div>
+
+                    {/* Anything else we should know about? */}
+                    <div className="mb-6">
+                      <Label htmlFor="notes" className="text-lg font-medium mb-3 block">Anything else we should know about?</Label>
+                      <Textarea
+                        id="notes"
+                        placeholder="Keys, parking, rooms that need steam cleaning, pets, additional info, etc."
+                        value={additionalInfo.notes}
+                        onChange={(e) => setAdditionalInfo(prev => ({ ...prev, notes: e.target.value }))}
+                        className="min-h-[100px]"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Navigation Buttons */}
+                  <div className="flex gap-4">
+                    <Button 
+                      onClick={handleBack}
+                      variant="outline"
+                      className="flex-1 py-3"
+                    >
+                      Back
+                    </Button>
+                    <Button 
+                      onClick={() => console.log("Submit booking")}
                       className="flex-1 bg-yellow-400 hover:bg-yellow-500 text-black font-semibold py-3"
                     >
                       Next
