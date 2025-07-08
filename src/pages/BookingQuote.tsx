@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Sparkles, Clock, Home, Bed, ChefHat, ShowerHead, House, Sparkles as DeepCleanIcon, Star } from "lucide-react";
+import { Sparkles, Clock, Home, Bed, ChefHat, ShowerHead, House, Sparkles as DeepCleanIcon, Star, Brush } from "lucide-react";
 
 const BookingQuote = () => {
   const [selectedService, setSelectedService] = useState("");
@@ -18,7 +18,7 @@ const BookingQuote = () => {
     {
       id: "general",
       name: "General Clean",
-      icon: <Star className="w-8 h-8" />,
+      icon: <Brush className="w-8 h-8" />,
       description: "General Cleaning is best suited for weekly or fortnightly services."
     },
     {
@@ -408,7 +408,7 @@ const BookingQuote = () => {
             </Card>
 
             {/* Testimonials Section - Separate Card */}
-            <Card className="bg-white shadow-sm">
+            <Card className="bg-white shadow-sm sticky top-72">
               <CardContent className="p-6">
                 <Accordion type="single" collapsible className="w-full">
                   <AccordionItem value="testimonials" className="border-none">
