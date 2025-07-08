@@ -170,7 +170,7 @@ const BookingQuote = () => {
                          <img 
                            src={service.icon} 
                            alt={service.name} 
-                           className={`w-8 h-8 transition-all ${
+                           className={`w-16 h-16 transition-all ${
                              selectedService === service.name 
                                ? "brightness-0 invert" 
                                : ""
