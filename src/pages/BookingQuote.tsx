@@ -683,6 +683,25 @@ const BookingQuote = () => {
                         </div>
                       </div>
                     )}
+
+                    {/* Selected Extras */}
+                    {selectedExtras.length > 0 && (
+                      <div className="flex justify-between text-sm">
+                        <span>Extras</span>
+                        <div className="text-right">
+                          {selectedExtras.map((extraId) => {
+                            const extra = extrasOptions.find(e => e.id === extraId);
+                            const quantity = extraQuantities[extraId];
+                            return (
+                              <div key={extraId}>
+                                {extra?.name}
+                                {quantity && quantity > 1 && ` (${quantity})`}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
                   </div>
 
                   <div className="border-t border-white/20 pt-4 space-y-2">
