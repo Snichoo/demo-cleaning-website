@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Sparkles, Clock, Home, Bed, ChefHat, ShowerHead, House, Sparkles as DeepCleanIcon, Star, Brush, Info } from "lucide-react";
+import { Sparkles, Clock, Home, Bed, ChefHat, ShowerHead, House, Sparkles as DeepCleanIcon, Star, Brush, Info, Minus, Plus } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 const BookingQuote = () => {
@@ -17,6 +17,10 @@ const BookingQuote = () => {
   const [showTestimonials, setShowTestimonials] = useState(false);
   const [currentStep, setCurrentStep] = useState(1);
   const [selectedExtras, setSelectedExtras] = useState<string[]>([]);
+  const [extraQuantities, setExtraQuantities] = useState<Record<string, number>>({});
+
+  // Extras that require quantity selection
+  const quantityExtras = ["carpet-steam", "sliding-doors", "blinds", "large-balcony", "change-bedsheets"];
 
   const services = [
     {
@@ -125,11 +129,48 @@ const BookingQuote = () => {
   };
 
   const toggleExtra = (extraId: string) => {
-    setSelectedExtras(prev => 
-      prev.includes(extraId) 
-        ? prev.filter(id => id !== extraId)
-        : [...prev, extraId]
-    );
+    if (quantityExtras.includes(extraId)) {
+      // For quantity extras, set initial quantity to 1 if not selected, remove if selected
+      if (selectedExtras.includes(extraId)) {
+        setSelectedExtras(prev => prev.filter(id => id !== extraId));
+        setExtraQuantities(prev => {
+          const updated = { ...prev };
+          delete updated[extraId];
+          return updated;
+        });
+      } else {
+        setSelectedExtras(prev => [...prev, extraId]);
+        setExtraQuantities(prev => ({ ...prev, [extraId]: 1 }));
+      }
+    } else {
+      // For non-quantity extras, simple toggle
+      setSelectedExtras(prev => 
+        prev.includes(extraId) 
+          ? prev.filter(id => id !== extraId)
+          : [...prev, extraId]
+      );
+    }
+  };
+
+  const updateQuantity = (extraId: string, change: number) => {
+    setExtraQuantities(prev => {
+      const currentQuantity = prev[extraId] || 0;
+      const newQuantity = Math.max(0, currentQuantity + change);
+      
+      if (newQuantity === 0) {
+        // Remove from selected extras if quantity becomes 0
+        setSelectedExtras(prevSelected => prevSelected.filter(id => id !== extraId));
+        const updated = { ...prev };
+        delete updated[extraId];
+        return updated;
+      } else {
+        // Add to selected extras if not already there
+        if (!selectedExtras.includes(extraId)) {
+          setSelectedExtras(prevSelected => [...prevSelected, extraId]);
+        }
+        return { ...prev, [extraId]: newQuantity };
+      }
+    });
   };
 
   const testimonials = [
@@ -522,45 +563,80 @@ const BookingQuote = () => {
                     
                     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                       {extrasOptions.map((extra) => (
-                        <button
-                          key={extra.id}
-                          onClick={() => toggleExtra(extra.id)}
-                          className={`relative p-4 rounded-lg border-2 transition-all text-center ${
-                            selectedExtras.includes(extra.id)
-                              ? "border-primary bg-primary text-white"
-                              : "border-gray-200 hover:border-gray-300"
-                          }`}
-                        >
-                          <Tooltip>
-                            <TooltipTrigger 
-                              asChild
-                              onClick={(e) => e.stopPropagation()}
-                            >
-                              <button className="absolute top-2 right-2 p-1">
-                                <Info 
-                                  className={`w-4 h-4 ${
-                                    selectedExtras.includes(extra.id) ? 'text-white' : 'text-gray-400'
-                                  }`} 
-                                />
-                              </button>
-                            </TooltipTrigger>
-                            <TooltipContent>
-                              <p className="max-w-xs text-sm">{extra.description}</p>
-                            </TooltipContent>
-                          </Tooltip>
-                          <div className="flex flex-col items-center space-y-3">
-                            <img 
-                              src={extra.icon} 
-                              alt={extra.name} 
-                              className={`w-12 h-12 ${
-                                selectedExtras.includes(extra.id) 
-                                  ? 'brightness-0 invert' 
-                                  : ''
-                              }`}
-                            />
-                            <span className="text-sm font-medium leading-tight">{extra.name}</span>
-                          </div>
-                        </button>
+                        <div key={extra.id} className="flex flex-col">
+                          <button
+                            onClick={() => toggleExtra(extra.id)}
+                            className={`relative p-4 rounded-lg border-2 transition-all text-center ${
+                              selectedExtras.includes(extra.id)
+                                ? "border-primary bg-primary text-white"
+                                : "border-gray-200 hover:border-gray-300"
+                            }`}
+                          >
+                            <Tooltip>
+                              <TooltipTrigger 
+                                asChild
+                                onClick={(e) => e.stopPropagation()}
+                              >
+                                <button className="absolute top-2 right-2 p-1">
+                                  <Info 
+                                    className={`w-4 h-4 ${
+                                      selectedExtras.includes(extra.id) ? 'text-white' : 'text-gray-400'
+                                    }`} 
+                                  />
+                                </button>
+                              </TooltipTrigger>
+                              <TooltipContent>
+                                <p className="max-w-xs text-sm">{extra.description}</p>
+                              </TooltipContent>
+                            </Tooltip>
+                            <div className="flex flex-col items-center space-y-3">
+                              <img 
+                                src={extra.icon} 
+                                alt={extra.name} 
+                                className={`w-12 h-12 ${
+                                  selectedExtras.includes(extra.id) 
+                                    ? 'brightness-0 invert' 
+                                    : ''
+                                }`}
+                              />
+                              <span className="text-sm font-medium leading-tight">{extra.name}</span>
+                            </div>
+                          </button>
+                          
+                          {/* Quantity Selector - Shows when extra is selected and requires quantity */}
+                          {selectedExtras.includes(extra.id) && quantityExtras.includes(extra.id) && (
+                            <div className="mt-2 bg-primary rounded-lg p-3 text-white">
+                              <div className="flex items-center justify-center space-x-3">
+                                <button
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    updateQuantity(extra.id, -1);
+                                  }}
+                                  className="w-8 h-8 bg-white/20 rounded flex items-center justify-center hover:bg-white/30 transition-colors"
+                                >
+                                  <Minus className="w-4 h-4" />
+                                </button>
+                                
+                                <div className="bg-white/20 px-4 py-2 rounded min-w-[40px] text-center font-medium">
+                                  {extraQuantities[extra.id] || 0}
+                                </div>
+                                
+                                <button
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    updateQuantity(extra.id, 1);
+                                  }}
+                                  className="w-8 h-8 bg-white/20 rounded flex items-center justify-center hover:bg-white/30 transition-colors"
+                                >
+                                  <Plus className="w-4 h-4" />
+                                </button>
+                              </div>
+                              <div className="text-center text-xs mt-2 opacity-90">
+                                {extra.name}
+                              </div>
+                            </div>
+                          )}
+                        </div>
                       ))}
                     </div>
                   </div>
