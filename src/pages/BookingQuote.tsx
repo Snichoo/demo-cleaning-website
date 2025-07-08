@@ -20,6 +20,170 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import Header from "@/components/Header";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { loadStripe } from "@stripe/stripe-js";
+import { Elements, CardElement, useStripe, useElements } from "@stripe/react-stripe-js";
+
+const stripePromise = loadStripe("pk_test_your_actual_publishable_key_here");
+
+// PaymentForm component to handle card input
+const PaymentForm = ({ bookingData, onSuccess, onError }: {
+  bookingData: any;
+  onSuccess: () => void;
+  onError: (error: string) => void;
+}) => {
+  const stripe = useStripe();
+  const elements = useElements();
+  const [isProcessing, setIsProcessing] = useState(false);
+
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
+
+    if (!stripe || !elements) {
+      return;
+    }
+
+    setIsProcessing(true);
+
+    const cardElement = elements.getElement(CardElement);
+
+    if (!cardElement) {
+      onError("Card element not found");
+      setIsProcessing(false);
+      return;
+    }
+
+    try {
+      // Create payment method
+      const { error, paymentMethod } = await stripe.createPaymentMethod({
+        type: 'card',
+        card: cardElement,
+        billing_details: {
+          name: `${bookingData.first_name} ${bookingData.last_name}`,
+          email: bookingData.email,
+        },
+      });
+
+      if (error) {
+        onError(error.message || "Payment failed");
+        setIsProcessing(false);
+        return;
+      }
+
+      // Decide between one-time payment or subscription
+      const isRecurring = bookingData.frequency !== "One Time";
+      const functionName = isRecurring ? 'create-subscription' : 'create-payment';
+
+      const { data, error: invokeError } = await supabase.functions.invoke(functionName, {
+        body: { 
+          bookingData,
+          paymentMethodId: paymentMethod.id
+        }
+      });
+
+      if (invokeError) {
+        throw invokeError;
+      }
+
+      if (data?.clientSecret) {
+        // Confirm payment
+        const { error: confirmError } = await stripe.confirmCardPayment(data.clientSecret);
+        
+        if (confirmError) {
+          onError(confirmError.message || "Payment confirmation failed");
+        } else {
+          onSuccess();
+        }
+      } else {
+        throw new Error('No client secret received');
+      }
+
+    } catch (error) {
+      console.error('Payment error:', error);
+      onError("There was an error processing your payment. Please try again.");
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-6">
+      <div>
+        <Label className="text-base font-semibold mb-4 block">Your card information</Label>
+        <p className="text-sm text-gray-600 mb-4">
+          Enter your card information below. We'll place a <strong>hold on your card 2 days before</strong> the service 
+          request to the quoted amount, but you will only be <strong>charged the day after the service</strong> has been 
+          completed.
+        </p>
+
+        <div className="border rounded-lg p-4 bg-white">
+          <div className="flex items-center gap-2 mb-4">
+            <div className="flex items-center gap-1 px-3 py-2 border rounded text-sm">
+              <CreditCard className="w-4 h-4 text-blue-600" />
+              <span>Card</span>
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            <div>
+              <Label htmlFor="card-element" className="text-sm font-medium">Card number</Label>
+              <div className="mt-1 border rounded-md p-3 min-h-[48px] flex items-center">
+                <CardElement
+                  id="card-element"
+                  options={{
+                    style: {
+                      base: {
+                        fontSize: '16px',
+                        color: '#424770',
+                        '::placeholder': {
+                          color: '#aab7c4',
+                        },
+                      },
+                    },
+                  }}
+                />
+              </div>
+              <div className="flex justify-end mt-2 gap-1">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Visa_Logo.png" alt="Visa" className="h-6" />
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard" className="h-6" />
+                <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/American_Express_logo_%282018%29.svg" alt="American Express" className="h-6" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2 mt-4">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Stripe_Logo%2C_revised_2016.svg" alt="Powered by Stripe" className="h-6" />
+          <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Visa_Logo.png" alt="Visa" className="h-4" />
+          <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard" className="h-4" />
+        </div>
+
+        <p className="text-xs text-gray-500 mt-4">
+          By clicking the Book Now button you are agreeing to our{" "}
+          <Link to="/terms" className="text-blue-600 hover:underline">Terms of Service</Link> and{" "}
+          <Link to="/privacy" className="text-blue-600 hover:underline">Privacy Policy</Link>
+        </p>
+      </div>
+
+      <div className="flex gap-4">
+        <Button 
+          type="button" 
+          variant="outline" 
+          onClick={() => window.history.back()}
+          className="flex-1"
+        >
+          Back
+        </Button>
+        <Button 
+          type="submit" 
+          disabled={!stripe || isProcessing}
+          className="flex-1 bg-yellow-400 hover:bg-yellow-500 text-black font-semibold"
+        >
+          {isProcessing ? "Processing..." : "Book Now"}
+        </Button>
+      </div>
+    </form>
+  );
+};
 
 const BookingQuote = () => {
   const navigate = useNavigate();
@@ -1339,116 +1503,63 @@ const BookingQuote = () => {
                       <Badge variant="outline" className="mr-3">Step 5</Badge>
                       <h2 className="text-3xl font-semibold">Payment Details</h2>
                     </div>
-                    <p className="text-base text-gray-600">
-                      Complete your booking by proceeding to secure payment. You will be redirected to Stripe for payment processing.
-                    </p>
                   </div>
 
-                  {/* Payment Summary */}
-                  <div className="mb-8">
-                    <Card className="border-2 border-primary/20">
-                      <CardContent className="p-6">
-                        <h3 className="text-2xl font-semibold mb-4 flex items-center gap-2">
-                          <CreditCard className="w-6 h-6" />
-                          Payment Summary
-                        </h3>
-                        
-                        <div className="space-y-4">
-                          <div className="flex justify-between items-center py-2 border-b">
-                            <span className="text-gray-600">Service:</span>
-                            <span className="font-medium">{selectedService}</span>
-                          </div>
-                          
-                          <div className="flex justify-between items-center py-2 border-b">
-                            <span className="text-gray-600">Frequency:</span>
-                            <span className="font-medium">{selectedFrequency}</span>
-                          </div>
-
-                          <div className="flex justify-between items-center py-2 border-b">
-                            <span className="text-gray-600">Base Price:</span>
-                            <span>${pricing.basePrice.toFixed(2)}</span>
-                          </div>
-
-                          {pricing.extrasPrice > 0 && (
-                            <div className="flex justify-between items-center py-2 border-b">
-                              <span className="text-gray-600">Extras:</span>
-                              <span>${pricing.extrasPrice.toFixed(2)}</span>
-                            </div>
-                          )}
-
-                          {pricing.discountAmount > 0 && (
-                            <div className="flex justify-between items-center py-2 border-b text-green-600">
-                              <span>Discount ({pricing.discountPercentage}% off):</span>
-                              <span>-${pricing.discountAmount.toFixed(2)}</span>
-                            </div>
-                          )}
-
-                          <div className="flex justify-between items-center py-2 border-b">
-                            <span className="text-gray-600">Subtotal:</span>
-                            <span>${pricing.subtotal.toFixed(2)}</span>
-                          </div>
-
-                          <div className="flex justify-between items-center py-2 border-b">
-                            <span className="text-gray-600">GST (10%):</span>
-                            <span>${pricing.gst.toFixed(2)}</span>
-                          </div>
-
-                          <div className="flex justify-between items-center py-3 text-xl font-bold border-t-2 border-primary">
-                            <span>Total:</span>
-                            <span className="text-primary">${pricing.total.toFixed(2)}</span>
-                          </div>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </div>
-
-                  {/* Payment Notice */}
-                  <div className="mb-8">
-                    <div className="bg-blue-50 border-l-4 border-blue-400 p-4 mb-4">
-                      <div className="flex items-start">
-                        <Lock className="w-5 h-5 text-blue-400 mt-0.5 mr-3 flex-shrink-0" />
-                        <div>
-                          <h4 className="font-semibold text-blue-800">Secure Payment Processing</h4>
-                          <p className="text-blue-700 text-sm mt-1">
-                            Your payment will be processed securely through Stripe. 
-                            {selectedFrequency === "One Time" 
-                              ? " We'll place a hold on your card 2 days before the service, but you'll only be charged after the service is completed."
-                              : " For recurring services, you'll be charged according to your selected frequency."
-                            }
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Navigation Buttons */}
-                  <div className="flex gap-4">
-                    <Button 
-                      onClick={handleBack}
-                      variant="outline"
-                      className="flex-1 py-3"
-                      disabled={isProcessingPayment}
-                    >
-                      Back
-                    </Button>
-                    <Button 
-                      onClick={handlePayment}
-                      className="flex-1 bg-yellow-400 hover:bg-yellow-500 text-black font-semibold py-3 flex items-center justify-center gap-2"
-                      disabled={isProcessingPayment}
-                    >
-                      {isProcessingPayment ? (
-                        <>
-                          <div className="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin"></div>
-                          Processing...
-                        </>
-                      ) : (
-                        <>
-                          <CreditCard className="w-5 h-5" />
-                          Proceed to Payment
-                        </>
-                      )}
-                    </Button>
-                  </div>
+                  <Elements stripe={stripePromise}>
+                    <PaymentForm
+                      bookingData={{
+                        service_type: selectedService,
+                        bedrooms: selectedBedrooms,
+                        bathrooms: selectedBathrooms,
+                        laundries: selectedLaundries,
+                        storeys: selectedStoreys,
+                        extras: selectedExtras.map(extraId => {
+                          const extra = extrasOptions.find(e => e.id === extraId);
+                          return {
+                            id: extraId,
+                            name: extra?.name,
+                            quantity: extraQuantities[extraId] || 1
+                          };
+                        }),
+                        frequency: selectedFrequency,
+                        subtotal_cents: Math.round(pricing.subtotal * 100),
+                        gst_cents: Math.round(pricing.gst * 100),
+                        total_cents: pricing.totalCents,
+                        discount_percentage: pricing.discountPercentage,
+                        preferred_date: selectedDate?.toISOString().split('T')[0],
+                        preferred_time: selectedTime,
+                        is_flexible: isFlexible,
+                        first_name: contactInfo.firstName,
+                        last_name: contactInfo.lastName,
+                        email: contactInfo.email,
+                        mobile: contactInfo.mobile,
+                        unit_number: address.unit,
+                        street_address: address.street,
+                        suburb: address.suburb,
+                        postcode: address.postcode,
+                        state: address.state,
+                        entry_method: additionalInfo.entry,
+                        parking_info: additionalInfo.parking,
+                        pets_info: additionalInfo.pets,
+                        bond_clean_info: additionalInfo.bondClean,
+                        special_notes: additionalInfo.notes
+                      }}
+                      onSuccess={() => {
+                        toast({
+                          title: "Payment Successful!",
+                          description: "Your booking has been confirmed.",
+                        });
+                        navigate('/payment-success');
+                      }}
+                      onError={(error) => {
+                        toast({
+                          title: "Payment Error",
+                          description: error,
+                          variant: "destructive",
+                        });
+                      }}
+                    />
+                  </Elements>
                 </>
               )}
             </div>
