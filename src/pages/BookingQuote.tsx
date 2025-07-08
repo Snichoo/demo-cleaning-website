@@ -1017,12 +1017,21 @@ const BookingQuote = () => {
                       </div>
                       <div>
                         <Label htmlFor="state" className="text-base font-medium mb-2 block">State</Label>
-                        <Input
-                          id="state"
-                          placeholder="State"
-                          value={address.state}
-                          onChange={(e) => setAddress(prev => ({ ...prev, state: e.target.value }))}
-                        />
+                        <Select value={address.state} onValueChange={(value) => setAddress(prev => ({ ...prev, state: value }))}>
+                          <SelectTrigger className="w-full">
+                            <SelectValue placeholder="Select state" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white z-50">
+                            <SelectItem value="NSW">New South Wales</SelectItem>
+                            <SelectItem value="VIC">Victoria</SelectItem>
+                            <SelectItem value="QLD">Queensland</SelectItem>
+                            <SelectItem value="WA">Western Australia</SelectItem>
+                            <SelectItem value="SA">South Australia</SelectItem>
+                            <SelectItem value="TAS">Tasmania</SelectItem>
+                            <SelectItem value="ACT">Australian Capital Territory</SelectItem>
+                            <SelectItem value="NT">Northern Territory</SelectItem>
+                          </SelectContent>
+                        </Select>
                       </div>
                     </div>
                   </div>
