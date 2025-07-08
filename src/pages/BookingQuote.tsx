@@ -22,7 +22,7 @@ import Header from "@/components/Header";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { loadStripe } from "@stripe/stripe-js";
-import { Elements, CardNumberElement, CardExpiryElement, CardCvcElement, useStripe, useElements } from "@stripe/react-stripe-js";
+import { Elements, PaymentElement, useStripe, useElements } from "@stripe/react-stripe-js";
 
 const stripePromise = loadStripe("pk_test_51PojuWP7mx4NgsI0MjxkXNdO9WeKHiMuMWBgdw8qNXqyoxHd8WioQoq2ihXmYRJxENk30ABnEWTZGv4V7ij13vgU00H3i8W1na");
 
@@ -104,22 +104,23 @@ const PaymentForm = ({ bookingData, onSuccess, onError }: {
 
     setIsProcessing(true);
 
-    const cardNumber = elements.getElement("cardNumber");
-
-    if (!cardNumber) {
-      onError("Card element not found");
-      setIsProcessing(false);
-      return;
-    }
-
     try {
+      // Submit the payment element to create payment method
+      const { error: submitError } = await elements.submit();
+      if (submitError) {
+        onError(submitError.message || "Payment failed");
+        setIsProcessing(false);
+        return;
+      }
+
       // Create payment method
       const { error, paymentMethod } = await stripe.createPaymentMethod({
-        type: 'card',
-        card: cardNumber,
-        billing_details: {
-          name: `${bookingData.first_name} ${bookingData.last_name}`,
-          email: bookingData.email,
+        elements,
+        params: {
+          billing_details: {
+            name: `${bookingData.first_name} ${bookingData.last_name}`,
+            email: bookingData.email,
+          },
         },
       });
 
@@ -196,70 +197,11 @@ const PaymentForm = ({ bookingData, onSuccess, onError }: {
 
         {/* Card Form */}
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Card number
-            </label>
-            <div className="border border-gray-300 rounded-md p-3 bg-white">
-              <CardNumberElement 
-                options={{
-                  style: {
-                    base: {
-                      fontSize: '16px',
-                      color: '#424770',
-                      '::placeholder': {
-                        color: '#aab7c4',
-                      },
-                    },
-                  },
-                }}
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Expiry date
-              </label>
-              <div className="border border-gray-300 rounded-md p-3 bg-white">
-                <CardExpiryElement 
-                  options={{
-                    style: {
-                      base: {
-                        fontSize: '16px',
-                        color: '#424770',
-                        '::placeholder': {
-                          color: '#aab7c4',
-                        },
-                      },
-                    },
-                  }}
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                CVC
-              </label>
-              <div className="border border-gray-300 rounded-md p-3 bg-white">
-                <CardCvcElement 
-                  options={{
-                    style: {
-                      base: {
-                        fontSize: '16px',
-                        color: '#424770',
-                        '::placeholder': {
-                          color: '#aab7c4',
-                        },
-                      },
-                    },
-                  }}
-                />
-              </div>
-            </div>
-          </div>
+          <PaymentElement 
+            options={{
+              layout: "tabs"
+            }}
+          />
 
           <div className="flex gap-3 mt-6">
             <button 
@@ -1607,7 +1549,17 @@ const BookingQuote = () => {
                     </div>
                   </div>
 
-                  <Elements stripe={stripePromise}>
+                  <Elements 
+                    stripe={stripePromise}
+                    options={{
+                      mode: selectedFrequency !== "One Time" ? 'setup' : 'payment',
+                      amount: pricing.totalCents,
+                      currency: 'aud',
+                      appearance: {
+                        theme: 'stripe'
+                      }
+                    }}
+                  >
                     <PaymentForm
                       bookingData={{
                         service_type: selectedService,
