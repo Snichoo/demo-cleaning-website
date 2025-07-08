@@ -49,61 +49,61 @@ const BookingQuote = () => {
     { 
       id: "deep-initial", 
       name: "Deep/Initial Clean", 
-      icon: "🧽",
+      icon: "/lovable-uploads/4726f548-05ad-433c-95fc-4aa9d2d7bc8b.png",
       description: "Extra time for your cleaners to tackle built-up dust, grime, or mould. See FAQ/checklist for details."
     },
     { 
       id: "carpet-steam", 
       name: "Carpet Steam Cleaning (per room/area)", 
-      icon: "🧹",
+      icon: "/lovable-uploads/4dc7e5fd-c47b-4742-bdbe-ea5315ed566a.png",
       description: "Priced per room/area, please select the total number of areas that need the carpets steam cleaned including stairs, hallway, walk-in robe, living/dining, etc. For areas larger than 10 square meters, please add 2 'areas'."
     },
     { 
       id: "inside-windows", 
       name: "Inside Windows", 
-      icon: "🪟",
+      icon: "/lovable-uploads/27360c90-5161-4d0f-a91a-51b322c50a31.png",
       description: "1 hour of glass cleaning (window interiors only) includes window sills and tracks. If more time is required, then our cleaners will let you know on the day."
     },
     { 
       id: "sliding-doors", 
       name: "Sliding Glass Doors (per set)", 
-      icon: "🚪",
+      icon: "/lovable-uploads/5d746d37-4048-47d7-a05d-b5d04e9c86c6.png",
       description: "Cleaning for interiors and exteriors of glass doors (including tracks). Please select the correct number of sets of glass doors we need to clean."
     },
     { 
       id: "blinds", 
       name: "Blinds (per piece/fixture)", 
-      icon: "🪟",
+      icon: "/lovable-uploads/99788c32-4c37-42c0-abcf-268eee38195f.png",
       description: "Wet-wiping of Venetians, shutters, or other blinds - please select the correct number of blinds we need to clean."
     },
     { 
       id: "inside-oven", 
       name: "Inside the Oven", 
-      icon: "🔥",
+      icon: "/lovable-uploads/423350d3-6551-4baf-96d8-c0e8823fc17a.png",
       description: "Professional cleaning of the oven interior, including oven trays and racks."
     },
     { 
       id: "rangehood", 
       name: "Rangehood", 
-      icon: "💨",
+      icon: "/lovable-uploads/864c7375-a99a-4d36-bdaf-5c0413a14bee.png",
       description: "Cleaning of the rangehood above your stove, including the rangehood filters."
     },
     { 
       id: "small-balcony", 
       name: "Small Balcony/Deck/Patio (up to 12m sq.)", 
-      icon: "🏡",
+      icon: "/lovable-uploads/42a2ba34-c494-485a-a10c-866cdd631131.png",
       description: "Dust, remove cobwebs, sweep & mop balcony, deck, or patio. Wipe down table and chairs, and wipe down rails."
     },
     { 
       id: "large-balcony", 
       name: "Large Balcony/Deck/Patio (>12m sq.)", 
-      icon: "🏠",
+      icon: "/lovable-uploads/42a2ba34-c494-485a-a10c-866cdd631131.png",
       description: "Dust, remove cobwebs, sweep & mop balcony, deck, or patio. Wipe down table and chairs, and wipe down rails."
     },
     { 
       id: "change-bedsheets", 
       name: "Change Bedsheets", 
-      icon: "🛏️",
+      icon: "/lovable-uploads/ac6f1a79-771d-4d79-b33a-5784419d88b3.png",
       description: "Select how many beds need their sheets changed."
     }
   ];
@@ -532,19 +532,32 @@ const BookingQuote = () => {
                           }`}
                         >
                           <Tooltip>
-                            <TooltipTrigger asChild>
-                              <Info 
-                                className={`absolute top-2 right-2 w-4 h-4 ${
-                                  selectedExtras.includes(extra.id) ? 'text-white' : 'text-gray-400'
-                                }`} 
-                              />
+                            <TooltipTrigger 
+                              asChild
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              <button className="absolute top-2 right-2 p-1">
+                                <Info 
+                                  className={`w-4 h-4 ${
+                                    selectedExtras.includes(extra.id) ? 'text-white' : 'text-gray-400'
+                                  }`} 
+                                />
+                              </button>
                             </TooltipTrigger>
                             <TooltipContent>
                               <p className="max-w-xs text-sm">{extra.description}</p>
                             </TooltipContent>
                           </Tooltip>
                           <div className="flex flex-col items-center space-y-3">
-                            <div className="text-3xl">{extra.icon}</div>
+                            <img 
+                              src={extra.icon} 
+                              alt={extra.name} 
+                              className={`w-12 h-12 ${
+                                selectedExtras.includes(extra.id) 
+                                  ? 'brightness-0 invert' 
+                                  : ''
+                              }`}
+                            />
                             <span className="text-sm font-medium leading-tight">{extra.name}</span>
                           </div>
                         </button>
