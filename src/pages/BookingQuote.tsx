@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useState, useMemo } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -13,13 +13,17 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { format } from "date-fns";
-import { CalendarIcon } from "lucide-react";
+import { CalendarIcon, CreditCard, Lock } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Sparkles, Clock, Home, Bed, ChefHat, ShowerHead, House, Sparkles as DeepCleanIcon, Star, Brush, Info, Minus, Plus, Crown, Circle } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import Header from "@/components/Header";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
 
 const BookingQuote = () => {
+  const navigate = useNavigate();
+  const { toast } = useToast();
   const [selectedService, setSelectedService] = useState("");
   const [selectedBedrooms, setSelectedBedrooms] = useState<number | null>(null);
   const [selectedStoreys, setSelectedStoreys] = useState<number | null>(null);
@@ -54,6 +58,76 @@ const BookingQuote = () => {
     bondClean: "",
     notes: ""
   });
+  const [isProcessingPayment, setIsProcessingPayment] = useState(false);
+
+  // Pricing calculation logic
+  const pricing = useMemo(() => {
+    let basePrice = 0;
+    
+    // Base pricing based on service type and home size
+    if (selectedService && selectedBedrooms) {
+      const servicePricing = {
+        "General Clean": { base: 120, perBedroom: 30, perBathroom: 25 },
+        "Deep Clean": { base: 180, perBedroom: 45, perBathroom: 35 },
+        "End of Lease/Bond Clean": { base: 220, perBedroom: 55, perBathroom: 45 },
+        "Hourly Clean": { base: 50, perBedroom: 15, perBathroom: 10 }
+      };
+      
+      const prices = servicePricing[selectedService as keyof typeof servicePricing];
+      if (prices) {
+        basePrice = prices.base + 
+          (selectedBedrooms * prices.perBedroom) + 
+          ((selectedBathrooms || 0) * prices.perBathroom) +
+          ((selectedStoreys || 1) > 1 ? 30 : 0) + // Multi-story surcharge
+          ((selectedLaundries || 0) > 0 ? 20 : 0); // Laundry surcharge
+      }
+    }
+
+    // Add extras pricing
+    let extrasPrice = 0;
+    const extrasPricing = {
+      "deep-initial": 80,
+      "carpet-steam": 60,
+      "inside-windows": 45,
+      "sliding-doors": 25,
+      "blinds": 15,
+      "inside-oven": 35,
+      "rangehood": 25,
+      "small-balcony": 30,
+      "large-balcony": 45,
+      "change-bedsheets": 10
+    };
+
+    selectedExtras.forEach(extraId => {
+      const baseExtraPrice = extrasPricing[extraId as keyof typeof extrasPricing] || 0;
+      const quantity = extraQuantities[extraId] || 1;
+      extrasPrice += baseExtraPrice * quantity;
+    });
+
+    const totalBeforeDiscount = basePrice + extrasPrice;
+    
+    // Apply frequency discounts
+    let discountPercentage = 0;
+    if (selectedFrequency === "Weekly") discountPercentage = 20;
+    else if (selectedFrequency === "Fortnightly") discountPercentage = 15;
+    else if (selectedFrequency === "Monthly") discountPercentage = 10;
+
+    const discountAmount = (totalBeforeDiscount * discountPercentage) / 100;
+    const subtotal = totalBeforeDiscount - discountAmount;
+    const gst = subtotal * 0.1;
+    const total = subtotal + gst;
+
+    return {
+      basePrice,
+      extrasPrice,
+      subtotal: Math.round(subtotal * 100) / 100,
+      gst: Math.round(gst * 100) / 100,
+      total: Math.round(total * 100) / 100,
+      totalCents: Math.round(total * 100),
+      discountPercentage,
+      discountAmount: Math.round(discountAmount * 100) / 100
+    };
+  }, [selectedService, selectedBedrooms, selectedBathrooms, selectedStoreys, selectedLaundries, selectedExtras, extraQuantities, selectedFrequency]);
 
   // Extras that require quantity selection
   const quantityExtras = ["carpet-steam", "sliding-doors", "blinds", "large-balcony", "change-bedsheets"];
@@ -158,7 +232,27 @@ const BookingQuote = () => {
     } else if (currentStep === 2) {
       setCurrentStep(3);
     } else if (currentStep === 3) {
+      if (!selectedFrequency) {
+        toast({
+          title: "Please select a frequency",
+          description: "Choose how often you'd like the cleaning service.",
+          variant: "destructive",
+        });
+        return;
+      }
       setCurrentStep(4);
+    } else if (currentStep === 4) {
+      // Validate required fields
+      if (!selectedDate || !selectedTime || !contactInfo.firstName || !contactInfo.lastName || 
+          !contactInfo.email || !address.street || !address.suburb || !address.postcode || !address.state) {
+        toast({
+          title: "Please fill in all required fields",
+          description: "Complete all the booking details before proceeding to payment.",
+          variant: "destructive",
+        });
+        return;
+      }
+      setCurrentStep(5);
     }
   };
 
@@ -169,6 +263,83 @@ const BookingQuote = () => {
       setCurrentStep(2);
     } else if (currentStep === 4) {
       setCurrentStep(3);
+    } else if (currentStep === 5) {
+      setCurrentStep(4);
+    }
+  };
+
+  const handlePayment = async () => {
+    if (isProcessingPayment) return;
+    
+    setIsProcessingPayment(true);
+
+    try {
+      const bookingData = {
+        service_type: selectedService,
+        bedrooms: selectedBedrooms,
+        bathrooms: selectedBathrooms,
+        laundries: selectedLaundries,
+        storeys: selectedStoreys,
+        extras: selectedExtras.map(extraId => {
+          const extra = extrasOptions.find(e => e.id === extraId);
+          return {
+            id: extraId,
+            name: extra?.name,
+            quantity: extraQuantities[extraId] || 1
+          };
+        }),
+        frequency: selectedFrequency,
+        subtotal_cents: Math.round(pricing.subtotal * 100),
+        gst_cents: Math.round(pricing.gst * 100),
+        total_cents: pricing.totalCents,
+        discount_percentage: pricing.discountPercentage,
+        preferred_date: selectedDate?.toISOString().split('T')[0],
+        preferred_time: selectedTime,
+        is_flexible: isFlexible,
+        first_name: contactInfo.firstName,
+        last_name: contactInfo.lastName,
+        email: contactInfo.email,
+        mobile: contactInfo.mobile,
+        unit_number: address.unit,
+        street_address: address.street,
+        suburb: address.suburb,
+        postcode: address.postcode,
+        state: address.state,
+        entry_method: additionalInfo.entry,
+        parking_info: additionalInfo.parking,
+        pets_info: additionalInfo.pets,
+        bond_clean_info: additionalInfo.bondClean,
+        special_notes: additionalInfo.notes
+      };
+
+      // Decide between one-time payment or subscription
+      const isRecurring = selectedFrequency !== "One Time";
+      const functionName = isRecurring ? 'create-subscription' : 'create-payment';
+
+      const { data, error } = await supabase.functions.invoke(functionName, {
+        body: { bookingData }
+      });
+
+      if (error) {
+        throw error;
+      }
+
+      if (data?.url) {
+        // Open Stripe checkout in a new tab
+        window.open(data.url, '_blank');
+      } else {
+        throw new Error('No checkout URL received');
+      }
+
+    } catch (error) {
+      console.error('Payment error:', error);
+      toast({
+        title: "Payment Error",
+        description: "There was an error processing your payment. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsProcessingPayment(false);
     }
   };
 
@@ -264,35 +435,43 @@ const BookingQuote = () => {
               </div>
 
               {/* Progress Steps */}
-              <div className="flex items-center mb-8">
-                <div className="flex items-center">
+              <div className="flex items-center mb-8 overflow-x-auto">
+                <div className="flex items-center min-w-max">
                   <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold ${
                     currentStep >= 1 ? "bg-primary text-white" : "bg-gray-300 text-gray-600"
                   }`}>
                     1
                   </div>
-                  <div className="w-16 h-0.5 bg-gray-300 mx-2"></div>
+                  <div className="w-12 h-0.5 bg-gray-300 mx-2"></div>
                 </div>
-                <div className="flex items-center">
+                <div className="flex items-center min-w-max">
                   <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold ${
                     currentStep >= 2 ? "bg-primary text-white" : "bg-gray-300 text-gray-600"
                   }`}>
                     2
                   </div>
-                  <div className="w-16 h-0.5 bg-gray-300 mx-2"></div>
+                  <div className="w-12 h-0.5 bg-gray-300 mx-2"></div>
                 </div>
-                <div className="flex items-center">
+                <div className="flex items-center min-w-max">
                   <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold ${
                     currentStep >= 3 ? "bg-primary text-white" : "bg-gray-300 text-gray-600"
                   }`}>
                     3
                   </div>
-                  <div className="w-16 h-0.5 bg-gray-300 mx-2"></div>
+                  <div className="w-12 h-0.5 bg-gray-300 mx-2"></div>
+                </div>
+                <div className="flex items-center min-w-max">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold ${
+                    currentStep >= 4 ? "bg-primary text-white" : "bg-gray-300 text-gray-600"
+                  }`}>
+                    4
+                  </div>
+                  <div className="w-12 h-0.5 bg-gray-300 mx-2"></div>
                 </div>
                 <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold ${
-                  currentStep >= 4 ? "bg-primary text-white" : "bg-gray-300 text-gray-600"
+                  currentStep >= 5 ? "bg-primary text-white" : "bg-gray-300 text-gray-600"
                 }`}>
-                  4
+                  5
                 </div>
               </div>
 
@@ -1143,10 +1322,131 @@ const BookingQuote = () => {
                       Back
                     </Button>
                     <Button 
-                      onClick={() => console.log("Submit booking")}
+                      onClick={handleNext}
                       className="flex-1 bg-yellow-400 hover:bg-yellow-500 text-black font-semibold py-3"
                     >
                       Next
+                    </Button>
+                  </div>
+                </>
+              )}
+
+              {currentStep === 5 && (
+                <>
+                  {/* Step 5 Header */}
+                  <div className="mb-8">
+                    <div className="flex items-center mb-4">
+                      <Badge variant="outline" className="mr-3">Step 5</Badge>
+                      <h2 className="text-3xl font-semibold">Payment Details</h2>
+                    </div>
+                    <p className="text-base text-gray-600">
+                      Complete your booking by proceeding to secure payment. You will be redirected to Stripe for payment processing.
+                    </p>
+                  </div>
+
+                  {/* Payment Summary */}
+                  <div className="mb-8">
+                    <Card className="border-2 border-primary/20">
+                      <CardContent className="p-6">
+                        <h3 className="text-2xl font-semibold mb-4 flex items-center gap-2">
+                          <CreditCard className="w-6 h-6" />
+                          Payment Summary
+                        </h3>
+                        
+                        <div className="space-y-4">
+                          <div className="flex justify-between items-center py-2 border-b">
+                            <span className="text-gray-600">Service:</span>
+                            <span className="font-medium">{selectedService}</span>
+                          </div>
+                          
+                          <div className="flex justify-between items-center py-2 border-b">
+                            <span className="text-gray-600">Frequency:</span>
+                            <span className="font-medium">{selectedFrequency}</span>
+                          </div>
+
+                          <div className="flex justify-between items-center py-2 border-b">
+                            <span className="text-gray-600">Base Price:</span>
+                            <span>${pricing.basePrice.toFixed(2)}</span>
+                          </div>
+
+                          {pricing.extrasPrice > 0 && (
+                            <div className="flex justify-between items-center py-2 border-b">
+                              <span className="text-gray-600">Extras:</span>
+                              <span>${pricing.extrasPrice.toFixed(2)}</span>
+                            </div>
+                          )}
+
+                          {pricing.discountAmount > 0 && (
+                            <div className="flex justify-between items-center py-2 border-b text-green-600">
+                              <span>Discount ({pricing.discountPercentage}% off):</span>
+                              <span>-${pricing.discountAmount.toFixed(2)}</span>
+                            </div>
+                          )}
+
+                          <div className="flex justify-between items-center py-2 border-b">
+                            <span className="text-gray-600">Subtotal:</span>
+                            <span>${pricing.subtotal.toFixed(2)}</span>
+                          </div>
+
+                          <div className="flex justify-between items-center py-2 border-b">
+                            <span className="text-gray-600">GST (10%):</span>
+                            <span>${pricing.gst.toFixed(2)}</span>
+                          </div>
+
+                          <div className="flex justify-between items-center py-3 text-xl font-bold border-t-2 border-primary">
+                            <span>Total:</span>
+                            <span className="text-primary">${pricing.total.toFixed(2)}</span>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  {/* Payment Notice */}
+                  <div className="mb-8">
+                    <div className="bg-blue-50 border-l-4 border-blue-400 p-4 mb-4">
+                      <div className="flex items-start">
+                        <Lock className="w-5 h-5 text-blue-400 mt-0.5 mr-3 flex-shrink-0" />
+                        <div>
+                          <h4 className="font-semibold text-blue-800">Secure Payment Processing</h4>
+                          <p className="text-blue-700 text-sm mt-1">
+                            Your payment will be processed securely through Stripe. 
+                            {selectedFrequency === "One Time" 
+                              ? " We'll place a hold on your card 2 days before the service, but you'll only be charged after the service is completed."
+                              : " For recurring services, you'll be charged according to your selected frequency."
+                            }
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Navigation Buttons */}
+                  <div className="flex gap-4">
+                    <Button 
+                      onClick={handleBack}
+                      variant="outline"
+                      className="flex-1 py-3"
+                      disabled={isProcessingPayment}
+                    >
+                      Back
+                    </Button>
+                    <Button 
+                      onClick={handlePayment}
+                      className="flex-1 bg-yellow-400 hover:bg-yellow-500 text-black font-semibold py-3 flex items-center justify-center gap-2"
+                      disabled={isProcessingPayment}
+                    >
+                      {isProcessingPayment ? (
+                        <>
+                          <div className="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin"></div>
+                          Processing...
+                        </>
+                      ) : (
+                        <>
+                          <CreditCard className="w-5 h-5" />
+                          Proceed to Payment
+                        </>
+                      )}
                     </Button>
                   </div>
                 </>
@@ -1216,15 +1516,21 @@ const BookingQuote = () => {
                   <div className="border-t border-white/20 pt-4 space-y-2">
                     <div className="flex justify-between text-sm">
                       <span>Subtotal</span>
-                      <span>$ 443.64</span>
+                      <span>$ {pricing.subtotal.toFixed(2)}</span>
                     </div>
                     <div className="flex justify-between text-sm">
                       <span>GST</span>
-                      <span>$ 44.36</span>
+                      <span>$ {pricing.gst.toFixed(2)}</span>
                     </div>
+                    {pricing.discountAmount > 0 && (
+                      <div className="flex justify-between text-sm text-yellow-300">
+                        <span>Discount ({pricing.discountPercentage}% off)</span>
+                        <span>-$ {pricing.discountAmount.toFixed(2)}</span>
+                      </div>
+                    )}
                     <div className="flex justify-between font-bold text-lg border-t border-white/20 pt-2">
                       <span>Total Price</span>
-                      <span>$ 488</span>
+                      <span>$ {pricing.total.toFixed(2)}</span>
                     </div>
                   </div>
                 </CardContent>

@@ -14,7 +14,126 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      bookings: {
+        Row: {
+          bathrooms: number | null
+          bedrooms: number | null
+          bond_clean_info: string | null
+          created_at: string
+          discount_percentage: number | null
+          email: string
+          entry_method: string | null
+          extras: Json | null
+          first_name: string
+          frequency: string
+          gst_cents: number
+          id: string
+          is_flexible: boolean | null
+          last_name: string
+          laundries: number | null
+          mobile: string | null
+          parking_info: string | null
+          payment_status: string | null
+          payment_type: string | null
+          pets_info: string | null
+          postcode: string
+          preferred_date: string | null
+          preferred_time: string | null
+          service_type: string
+          special_notes: string | null
+          state: string
+          storeys: number | null
+          street_address: string
+          stripe_customer_id: string | null
+          stripe_session_id: string | null
+          stripe_subscription_id: string | null
+          subtotal_cents: number
+          suburb: string
+          total_cents: number
+          unit_number: string | null
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          bathrooms?: number | null
+          bedrooms?: number | null
+          bond_clean_info?: string | null
+          created_at?: string
+          discount_percentage?: number | null
+          email: string
+          entry_method?: string | null
+          extras?: Json | null
+          first_name: string
+          frequency: string
+          gst_cents: number
+          id?: string
+          is_flexible?: boolean | null
+          last_name: string
+          laundries?: number | null
+          mobile?: string | null
+          parking_info?: string | null
+          payment_status?: string | null
+          payment_type?: string | null
+          pets_info?: string | null
+          postcode: string
+          preferred_date?: string | null
+          preferred_time?: string | null
+          service_type: string
+          special_notes?: string | null
+          state: string
+          storeys?: number | null
+          street_address: string
+          stripe_customer_id?: string | null
+          stripe_session_id?: string | null
+          stripe_subscription_id?: string | null
+          subtotal_cents: number
+          suburb: string
+          total_cents: number
+          unit_number?: string | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          bathrooms?: number | null
+          bedrooms?: number | null
+          bond_clean_info?: string | null
+          created_at?: string
+          discount_percentage?: number | null
+          email?: string
+          entry_method?: string | null
+          extras?: Json | null
+          first_name?: string
+          frequency?: string
+          gst_cents?: number
+          id?: string
+          is_flexible?: boolean | null
+          last_name?: string
+          laundries?: number | null
+          mobile?: string | null
+          parking_info?: string | null
+          payment_status?: string | null
+          payment_type?: string | null
+          pets_info?: string | null
+          postcode?: string
+          preferred_date?: string | null
+          preferred_time?: string | null
+          service_type?: string
+          special_notes?: string | null
+          state?: string
+          storeys?: number | null
+          street_address?: string
+          stripe_customer_id?: string | null
+          stripe_session_id?: string | null
+          stripe_subscription_id?: string | null
+          subtotal_cents?: number
+          suburb?: string
+          total_cents?: number
+          unit_number?: string | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
