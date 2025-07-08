@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Sparkles, Clock, Home, Bed, ChefHat, ShowerHead, House, Sparkles as DeepCleanIcon } from "lucide-react";
+import { Sparkles, Clock, Home, Bed, ChefHat, ShowerHead, House, Sparkles as DeepCleanIcon, Star } from "lucide-react";
 
 const BookingQuote = () => {
   const [selectedService, setSelectedService] = useState("");
@@ -11,12 +11,14 @@ const BookingQuote = () => {
   const [selectedStoreys, setSelectedStoreys] = useState<number | null>(null);
   const [selectedBathrooms, setSelectedBathrooms] = useState<number | null>(null);
   const [selectedLaundries, setSelectedLaundries] = useState<number | null>(null);
+  const [showValidationErrors, setShowValidationErrors] = useState(false);
+  const [showTestimonials, setShowTestimonials] = useState(false);
 
   const services = [
     {
       id: "general",
       name: "General Clean",
-      icon: <House className="w-8 h-8" />,
+      icon: <Star className="w-8 h-8" />,
       description: "General Cleaning is best suited for weekly or fortnightly services."
     },
     {
@@ -36,6 +38,36 @@ const BookingQuote = () => {
       name: "Hourly Clean",
       icon: <Clock className="w-8 h-8" />,
       description: "Hourly Cleaning is best for partial cleaning services where the whole property does not need to be cleaned."
+    }
+  ];
+
+  const handleNext = () => {
+    if (!selectedService || !selectedBedrooms || !selectedBathrooms || selectedLaundries === null || !selectedStoreys) {
+      setShowValidationErrors(true);
+      return;
+    }
+    // Continue to next step
+    console.log("Form is valid, continue to next step");
+  };
+
+  const testimonials = [
+    {
+      name: "Clare W.",
+      suburb: "Enmore",
+      rating: 5,
+      text: "Friendly, reliable, & affordable. Have used Simply Spotless 5 times and have been extremely satisfied with the attention to detail and professionalism of their cleaners. Highly recommend."
+    },
+    {
+      name: "Matt K.", 
+      suburb: "Coogee",
+      rating: 5,
+      text: "Fantastic! I used Simply Spotless for my last end of lease clean and had an awesome experience then too. In the last month I tried 2 other cleaning services and was massively disappointed with both of them. I should have just paid the extra 10 bucks and used Simply Spotless from the beginning."
+    },
+    {
+      name: "Allison S.",
+      suburb: "Turramurra", 
+      rating: 5,
+      text: "This is a small but excellent company. Love the email updates and system the company uses to keep their customers informed. Dean the manager is highly professional and a pleasure to work with, Rose and her cleaning team did a *fantastic* job."
     }
   ];
 
@@ -104,6 +136,9 @@ const BookingQuote = () => {
               {/* Service Selection */}
               <div className="mb-8">
                 <h3 className="text-xl font-semibold mb-4">What kind of clean do you need?</h3>
+                {showValidationErrors && !selectedService && (
+                  <div className="text-red-500 text-sm mb-2">Please select a service type</div>
+                )}
                 
                 <div className="text-sm text-gray-600 space-y-1 mb-4">
                   <p>General Cleaning is best suited for weekly or fortnightly services.</p>
@@ -119,10 +154,15 @@ const BookingQuote = () => {
                   {services.map((service) => (
                     <button
                       key={service.id}
-                      onClick={() => setSelectedService(service.name)}
+                      onClick={() => {
+                        setSelectedService(service.name);
+                        setShowValidationErrors(false);
+                      }}
                       className={`p-4 rounded-lg border-2 transition-all ${
                         selectedService === service.name
                           ? "border-primary bg-primary text-white"
+                          : showValidationErrors && !selectedService
+                          ? "border-red-500 hover:border-red-400"
                           : "border-gray-200 hover:border-gray-300"
                       }`}
                     >
@@ -142,6 +182,9 @@ const BookingQuote = () => {
               {selectedService && (
                 <div className="mb-8">
                   <h3 className="text-xl font-semibold mb-4">How big is your home?</h3>
+                  {showValidationErrors && (!selectedBedrooms || !selectedBathrooms || selectedLaundries === null || !selectedStoreys) && (
+                    <div className="text-red-500 text-sm mb-2">Please select all home size options</div>
+                  )}
                   <p className="text-sm text-gray-600 mb-4">
                     We use this information to estimate the overall size of your property.
                   </p>
@@ -159,10 +202,15 @@ const BookingQuote = () => {
                         {[1, 2, 3, 4, 5, 6].map((num) => (
                           <button
                             key={num}
-                            onClick={() => setSelectedBedrooms(num)}
+                            onClick={() => {
+                              setSelectedBedrooms(num);
+                              setShowValidationErrors(false);
+                            }}
                             className={`w-10 h-10 rounded border-2 font-medium transition-all ${
                               selectedBedrooms === num
                                 ? "border-primary bg-primary text-white"
+                                : showValidationErrors && !selectedBedrooms
+                                ? "border-red-500 hover:border-red-400"
                                 : "border-gray-300 hover:border-gray-400"
                             }`}
                           >
@@ -179,10 +227,15 @@ const BookingQuote = () => {
                         {[1, 2, 3].map((num) => (
                           <button
                             key={num}
-                            onClick={() => setSelectedStoreys(num)}
+                            onClick={() => {
+                              setSelectedStoreys(num);
+                              setShowValidationErrors(false);
+                            }}
                             className={`w-10 h-10 rounded border-2 font-medium transition-all ${
                               selectedStoreys === num
                                 ? "border-primary bg-primary text-white"
+                                : showValidationErrors && !selectedStoreys
+                                ? "border-red-500 hover:border-red-400"
                                 : "border-gray-300 hover:border-gray-400"
                             }`}
                           >
@@ -199,10 +252,15 @@ const BookingQuote = () => {
                         {[1, 2, 3, 4, 5, 6].map((num) => (
                           <button
                             key={num}
-                            onClick={() => setSelectedBathrooms(num)}
+                            onClick={() => {
+                              setSelectedBathrooms(num);
+                              setShowValidationErrors(false);
+                            }}
                             className={`w-10 h-10 rounded border-2 font-medium transition-all ${
                               selectedBathrooms === num
                                 ? "border-primary bg-primary text-white"
+                                : showValidationErrors && !selectedBathrooms
+                                ? "border-red-500 hover:border-red-400"
                                 : "border-gray-300 hover:border-gray-400"
                             }`}
                           >
@@ -219,10 +277,15 @@ const BookingQuote = () => {
                         {[0, 1, 2].map((num) => (
                           <button
                             key={num}
-                            onClick={() => setSelectedLaundries(num)}
+                            onClick={() => {
+                              setSelectedLaundries(num);
+                              setShowValidationErrors(false);
+                            }}
                             className={`w-10 h-10 rounded border-2 font-medium transition-all ${
                               selectedLaundries === num
                                 ? "border-primary bg-primary text-white"
+                                : showValidationErrors && selectedLaundries === null
+                                ? "border-red-500 hover:border-red-400"
                                 : "border-gray-300 hover:border-gray-400"
                             }`}
                           >
@@ -292,14 +355,18 @@ const BookingQuote = () => {
               )}
 
               {/* Next Button */}
-              <Button className="w-full bg-yellow-400 hover:bg-yellow-500 text-black font-semibold text-lg py-3">
+              <Button 
+                onClick={handleNext}
+                className="w-full bg-yellow-400 hover:bg-yellow-500 text-black font-semibold text-lg py-3"
+              >
                 Next
               </Button>
             </div>
           </div>
 
-          {/* Quote Summary Sidebar */}
-          <div className="lg:col-span-1">
+          {/* Quote Summary and Testimonials Sidebar */}
+          <div className="lg:col-span-1 space-y-6">
+            {/* Quote Summary */}
             <Card className="bg-primary text-white sticky top-8">
               <CardContent className="p-6">
                 <h3 className="text-xl font-bold mb-4">Quote Summary</h3>
@@ -310,13 +377,13 @@ const BookingQuote = () => {
                     <span className="font-medium">{selectedService || "Not selected"}</span>
                   </div>
                   
-                  {selectedService && (selectedBedrooms || selectedBathrooms || selectedLaundries || selectedStoreys) && (
+                  {selectedService && (selectedBedrooms || selectedBathrooms || selectedLaundries !== null || selectedStoreys) && (
                     <div className="flex justify-between text-sm">
                       <span>Home size</span>
                       <div className="text-right">
                         {selectedBedrooms && <div>{selectedBedrooms} Bedroom Home</div>}
                         {selectedBathrooms && <div>{selectedBathrooms} Bathrooms</div>}
-                        {selectedLaundries && <div>{selectedLaundries} Laundry room/cupboard</div>}
+                        {selectedLaundries !== null && <div>{selectedLaundries} Laundry room/cupboard</div>}
                         {selectedStoreys && <div>{selectedStoreys} Storey/Levels</div>}
                       </div>
                     </div>
@@ -337,12 +404,42 @@ const BookingQuote = () => {
                     <span>$ 488</span>
                   </div>
                 </div>
+              </CardContent>
+            </Card>
 
-                <div className="mt-6 pt-4 border-t border-white/20">
-                  <a href="#" className="text-sm text-white/80 hover:text-white">
-                    See Testimonials ▽
-                  </a>
-                </div>
+            {/* Testimonials Section - Separate Card */}
+            <Card className="bg-white shadow-sm">
+              <CardContent className="p-6">
+                <Accordion type="single" collapsible className="w-full">
+                  <AccordionItem value="testimonials" className="border-none">
+                    <AccordionTrigger 
+                      onClick={() => setShowTestimonials(!showTestimonials)}
+                      className="text-primary hover:no-underline text-base font-semibold py-2"
+                    >
+                      See Testimonials
+                    </AccordionTrigger>
+                    <AccordionContent>
+                      <div className="space-y-4 pt-2">
+                        {testimonials.map((testimonial, index) => (
+                          <div key={index} className="border-b border-gray-100 last:border-b-0 pb-4 last:pb-0">
+                            <div className="flex items-center justify-between mb-2">
+                              <div>
+                                <h4 className="font-semibold text-gray-900">{testimonial.name}</h4>
+                                <p className="text-sm text-gray-600">{testimonial.suburb}</p>
+                              </div>
+                              <div className="flex text-yellow-400">
+                                {[...Array(testimonial.rating)].map((_, i) => (
+                                  <Star key={i} className="w-4 h-4 fill-current" />
+                                ))}
+                              </div>
+                            </div>
+                            <p className="text-sm text-gray-700 leading-relaxed">{testimonial.text}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </AccordionContent>
+                  </AccordionItem>
+                </Accordion>
               </CardContent>
             </Card>
           </div>
