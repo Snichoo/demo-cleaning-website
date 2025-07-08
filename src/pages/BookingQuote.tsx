@@ -89,7 +89,7 @@ const BookingQuote = () => {
             <div className="bg-white rounded-lg shadow-sm p-8">
               {/* Header */}
               <div className="mb-8">
-                <h1 className="text-3xl font-bold text-gray-900 mb-4">
+                <h1 className="text-4xl font-bold text-gray-900 mb-4">
                   Create a quote & complete your booking
                 </h1>
                 <p className="text-gray-600 mb-2">
@@ -129,24 +129,24 @@ const BookingQuote = () => {
               <div className="mb-8">
                 <div className="flex items-center mb-4">
                   <Badge variant="outline" className="mr-3">Step 1</Badge>
-                  <h2 className="text-2xl font-semibold">General information</h2>
+                  <h2 className="text-3xl font-semibold">General information</h2>
                 </div>
               </div>
 
               {/* Service Selection */}
               <div className="mb-8">
-                <h3 className="text-xl font-semibold mb-4">What kind of clean do you need?</h3>
+                <h3 className="text-2xl font-semibold mb-4">What kind of clean do you need?</h3>
                 {showValidationErrors && !selectedService && (
                   <div className="text-red-500 text-sm mb-2">Please select a service type</div>
                 )}
                 
-                <div className="text-sm text-gray-600 space-y-1 mb-4">
+                <div className="text-base text-gray-600 space-y-1 mb-4">
                   <p>General Cleaning is best suited for weekly or fortnightly services.</p>
                   <p>Deep Cleaning is more thorough.</p>
                   <p>End of Lease/Bond Cleaning is designed for people moving out of or into a property.</p>
                   <p>Hourly Cleaning is best for partial cleaning services where the whole property does not need to be cleaned.</p>
                 </div>
-                <p className="text-sm text-primary mb-4">
+                <p className="text-base text-primary mb-4">
                   Click to see our <a href="#" className="hover:underline">Cleaning Checklists</a>
                 </p>
                 
@@ -187,14 +187,14 @@ const BookingQuote = () => {
               {/* Home Size - Only show after service selection */}
               {selectedService && (
                 <div className="mb-8">
-                  <h3 className="text-xl font-semibold mb-4">How big is your home?</h3>
+                  <h3 className="text-2xl font-semibold mb-4">How big is your home?</h3>
                   {showValidationErrors && (!selectedBedrooms || !selectedBathrooms || selectedLaundries === null || !selectedStoreys) && (
                     <div className="text-red-500 text-sm mb-2">Please select all home size options</div>
                   )}
-                  <p className="text-sm text-gray-600 mb-4">
+                  <p className="text-base text-gray-600 mb-4">
                     We use this information to estimate the overall size of your property.
                   </p>
-                  <div className="text-sm text-gray-600 mb-4 space-y-1">
+                  <div className="text-base text-gray-600 mb-4 space-y-1">
                     <p>If you have a <strong>studio/office/sunroom</strong>, please add an additional 'bedroom'.</p>
                     <p>If you have a separate toilet/powder room, please add an additional 'bathroom' for the sake of simplicity.</p>
                     <p>This will ensure your quote is accurate.</p>
