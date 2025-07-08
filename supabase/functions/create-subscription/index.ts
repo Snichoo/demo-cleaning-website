@@ -31,10 +31,14 @@ serve(async (req) => {
     logStep("Stripe key verified");
 
     const requestBody = await req.json();
-    const { bookingData } = requestBody;
+    const { bookingData, paymentMethodId } = requestBody;
     
     if (!bookingData) {
       throw new Error("Booking data is required");
+    }
+
+    if (!paymentMethodId) {
+      throw new Error("Payment method is required");
     }
 
     logStep("Received booking data", { 
@@ -66,24 +70,11 @@ serve(async (req) => {
       logStep("Created new customer", { customerId });
     }
 
-    // Create booking record first
-    const { data: booking, error: bookingError } = await supabaseClient
-      .from("bookings")
-      .insert({
-        ...bookingData,
-        stripe_customer_id: customerId,
-        payment_type: 'subscription',
-        payment_status: 'pending'
-      })
-      .select()
-      .single();
-
-    if (bookingError) {
-      logStep("ERROR creating booking", { error: bookingError });
-      throw new Error(`Failed to create booking: ${bookingError.message}`);
-    }
-
-    logStep("Booking created", { bookingId: booking.id });
+    // Attach payment method to customer
+    await stripe.paymentMethods.attach(paymentMethodId, {
+      customer: customerId,
+    });
+    logStep("Payment method attached to customer");
 
     // Determine billing interval based on frequency
     let interval: 'week' | 'month' = 'month';
@@ -106,46 +97,63 @@ serve(async (req) => {
         throw new Error(`Invalid frequency for subscription: ${bookingData.frequency}`);
     }
 
-    // Create Stripe checkout session for subscription
-    const session = await stripe.checkout.sessions.create({
+    // Create product and price for subscription
+    const product = await stripe.products.create({
+      name: `${bookingData.service_type} - ${bookingData.frequency}`,
+      description: `Recurring cleaning service for ${bookingData.suburb}, ${bookingData.state}`
+    });
+
+    const price = await stripe.prices.create({
+      product: product.id,
+      unit_amount: bookingData.total_cents,
+      currency: "aud",
+      recurring: {
+        interval,
+        interval_count: intervalCount,
+      },
+    });
+
+    // Create subscription
+    const subscription = await stripe.subscriptions.create({
       customer: customerId,
-      line_items: [
-        {
-          price_data: {
-            currency: "aud",
-            product_data: { 
-              name: `${bookingData.service_type} - ${bookingData.frequency}`,
-              description: `Recurring cleaning service for ${bookingData.suburb}, ${bookingData.state}`
-            },
-            unit_amount: bookingData.total_cents,
-            recurring: {
-              interval,
-              interval_count: intervalCount,
-            },
-          },
-          quantity: 1,
-        },
-      ],
-      mode: "subscription",
-      success_url: `${req.headers.get("origin")}/payment-success?booking_id=${booking.id}`,
-      cancel_url: `${req.headers.get("origin")}/booking?step=4`,
+      items: [{ price: price.id }],
+      default_payment_method: paymentMethodId,
+      expand: ['latest_invoice.payment_intent'],
       metadata: {
-        booking_id: booking.id,
         payment_type: 'subscription'
       }
     });
 
-    // Update booking with session ID
-    await supabaseClient
+    logStep("Subscription created", { subscriptionId: subscription.id, status: subscription.status });
+
+    // Create booking record
+    const { data: booking, error: bookingError } = await supabaseClient
       .from("bookings")
-      .update({ stripe_session_id: session.id })
-      .eq("id", booking.id);
+      .insert({
+        ...bookingData,
+        stripe_customer_id: customerId,
+        stripe_subscription_id: subscription.id,
+        payment_type: 'subscription',
+        payment_status: subscription.status === "active" ? "paid" : "pending"
+      })
+      .select()
+      .single();
 
-    logStep("Checkout session created", { sessionId: session.id, url: session.url });
+    if (bookingError) {
+      logStep("ERROR creating booking", { error: bookingError });
+      throw new Error(`Failed to create booking: ${bookingError.message}`);
+    }
 
-    return new Response(JSON.stringify({ 
-      url: session.url,
-      booking_id: booking.id 
+    logStep("Booking created", { bookingId: booking.id });
+
+    const latestInvoice = subscription.latest_invoice as any;
+    const paymentIntent = latestInvoice?.payment_intent;
+
+    return new Response(JSON.stringify({
+      clientSecret: paymentIntent?.client_secret,
+      booking_id: booking.id,
+      subscription_id: subscription.id,
+      status: subscription.status
     }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
       status: 200,

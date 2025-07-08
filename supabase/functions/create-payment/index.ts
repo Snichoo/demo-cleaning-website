@@ -31,10 +31,14 @@ serve(async (req) => {
     logStep("Stripe key verified");
 
     const requestBody = await req.json();
-    const { bookingData } = requestBody;
+    const { bookingData, paymentMethodId } = requestBody;
     
     if (!bookingData) {
       throw new Error("Booking data is required");
+    }
+
+    if (!paymentMethodId) {
+      throw new Error("Payment method is required");
     }
 
     logStep("Received booking data", { totalCents: bookingData.total_cents, email: bookingData.email });
@@ -62,14 +66,36 @@ serve(async (req) => {
       logStep("Created new customer", { customerId });
     }
 
-    // Create booking record first
+    // Attach payment method to customer
+    await stripe.paymentMethods.attach(paymentMethodId, {
+      customer: customerId,
+    });
+    logStep("Payment method attached to customer");
+
+    // Create payment intent
+    const paymentIntent = await stripe.paymentIntents.create({
+      amount: bookingData.total_cents,
+      currency: "aud",
+      customer: customerId,
+      payment_method: paymentMethodId,
+      confirmation_method: "manual",
+      confirm: true,
+      return_url: `${req.headers.get("origin")}/payment-success`,
+      metadata: {
+        payment_type: 'one_time'
+      }
+    });
+
+    logStep("Payment intent created", { paymentIntentId: paymentIntent.id, status: paymentIntent.status });
+
+    // Create booking record
     const { data: booking, error: bookingError } = await supabaseClient
       .from("bookings")
       .insert({
         ...bookingData,
         stripe_customer_id: customerId,
         payment_type: 'one_time',
-        payment_status: 'pending'
+        payment_status: paymentIntent.status === "succeeded" ? "paid" : "pending"
       })
       .select()
       .single();
@@ -81,42 +107,10 @@ serve(async (req) => {
 
     logStep("Booking created", { bookingId: booking.id });
 
-    // Create Stripe checkout session for one-time payment
-    const session = await stripe.checkout.sessions.create({
-      customer: customerId,
-      line_items: [
-        {
-          price_data: {
-            currency: "aud",
-            product_data: { 
-              name: `${bookingData.service_type} - ${bookingData.bedrooms} Bedroom Home`,
-              description: `Cleaning service for ${bookingData.suburb}, ${bookingData.state}`
-            },
-            unit_amount: bookingData.total_cents,
-          },
-          quantity: 1,
-        },
-      ],
-      mode: "payment",
-      success_url: `${req.headers.get("origin")}/payment-success?booking_id=${booking.id}`,
-      cancel_url: `${req.headers.get("origin")}/booking?step=4`,
-      metadata: {
-        booking_id: booking.id,
-        payment_type: 'one_time'
-      }
-    });
-
-    // Update booking with session ID
-    await supabaseClient
-      .from("bookings")
-      .update({ stripe_session_id: session.id })
-      .eq("id", booking.id);
-
-    logStep("Checkout session created", { sessionId: session.id, url: session.url });
-
-    return new Response(JSON.stringify({ 
-      url: session.url,
-      booking_id: booking.id 
+    return new Response(JSON.stringify({
+      clientSecret: paymentIntent.client_secret,
+      booking_id: booking.id,
+      status: paymentIntent.status
     }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
       status: 200,
