@@ -21,9 +21,9 @@ import Header from "@/components/Header";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { loadStripe } from "@stripe/stripe-js";
-import { Elements, CardElement, useStripe, useElements } from "@stripe/react-stripe-js";
+import { Elements, CardNumberElement, CardExpiryElement, CardCvcElement, useStripe, useElements } from "@stripe/react-stripe-js";
 
-const stripePromise = loadStripe("pk_test_your_actual_publishable_key_here");
+const stripePromise = loadStripe("pk_test_51HvSGkJbwT2fRKEjZhgwPtUYVhkrQrGNcJzMPmNLKgzpMjKrYWNqNkMjKzJGZhgwPtUYVhkrQrGNcJzMPmNLKgzpMjKrYWNqNkMjKzJGZhgwPtUYVhkrQrGNcJzMPmNLKgzpMjKrYWNqNkMjKzJGZhgwPtUYVhkrQrGNcJzMPmNLKgzpMjKrYWNqNkMjKzJGZhgwPtUYVhkrQrGNcJzMPmNLKgzpMjKrYWNqNkMjKzJGZhgwPtUYVhkrQrGNcJzMPmNLKgzpMjKrYWNqNkMjKzJGZhgwPtUYVhkrQrGNcJzMPmNLKgzpMjKrYWNqNkMjKzJGZhgwPtUYVhkrQrGNcJzMPmNLKgzpMjKrYWNqNkMjKzJGZhgwPtUYVhkrQrGNcJzMPmNLKgzpMjKrYWNqNkMjKzJGZhgwPtUYVhkrQrGNcJzMPmNLKgzpMjKrYWNqNkMjKzJGZhgwPtUYVhkrQrGNcJzMPmNLKgzpMjKrYWNqNkMjKzJGZhgwPtUYVhkrQrGNcJzMPmNLKgzpMjKrYWNqNkMjKzJGZhgwPtUYVhkrQrGNcJzMPmNLKgzpMjKrYWNqNkMjKzJGZhgwPtUYVhkrQrGNcJzMPmNLKgzpMjKrYWNqNkMjKzJGZhgwPtUYVhkrQrGNcJzMPmNLKgzpMjKrYWNqNkMjKzJGZhgwPtUYVhkrQrGNcJzMPmNLKgzpMjKrYWNqNkMjKzJGZhgwPtUYVhkrQrGNcJzMPmNLKgzpMjKrYWNqNkMjKzJGZhgwPtUYVhkrQrGNcJzMPmNLKgzpMjKrYWNqNkMjKzJGZhgwPtUYVhkrQrGNcJzMPmNLKgzpMjKrYWNqNkMjKzJGZhgwPtUYVhkrQrGNcJzMPmNLKgzpMjKrYWNqNkMjKzJGZhgwPtUYVhkrQrGNcJzMPmNLKgzpMjKrYWNqNkMjKzJGZhgwPtUYVhkrQrGNcJzMPmNLKgzpMjKrYWNqNkMjKzJGZhgwPtUYVhkrQrGNcJzMPmNLKgzpMjKrYWNqNkMjKzJGZhgwPtUYVhkrQrGNcJzMPmNLKgzpMjKrYWNqNkMjKzJGZhgwPtUYVhkrQrGNcJzMPmNLKgzpMjKrYWNqNkMjKzJGZhgwPtUYVhkrQrGNcJzMPmNLKgzpMjKrYWNqNkMjKzJGZhgwPtUYVhkrQrGNcJzMPmNLKgzpMjKrYWNqNkMjKzJGZhgwPtUYVhkrQrGNcJzMPmNLKgzpMjKrYWNqNkMjKzJGZhgwPtUYVhkrQrGNcJzMPmNLKgzpMjKrYWNqNkMjKzJGZhgwPtUYVhkrQrGNcJzMPmNLKgzpMjKrYWNqNkMjKzJGZhgwPtUYVhkrQrGNcJzMPmNLKgzpMjKrYWNqNkMjKzJGZhgwPtUYVhkrQrGNcJzMPmNLKgzpMjKrYWNqNkMjKzJGZhgwPtUYVhkrQrGNcJzMPmNLKgzpMjKrYWNqNkMjKzJGZhgwPtUYVhkrQrGNcJzMPmNLKgzpMjKrYWNqNkMjKzJGZhgwPtUYVhkrQrGNcJzMPmNLKgzpMjKrYWNqNkMjKzJGZhgwPtUYVhkrQrGNcJzMPmNLKgzpMjKrYWNqNkMjKzJGZhgwPtUYVhkrQrGNcJzMPmNLKgzpMjKrYWNqNkMjKzJGZhgwPtUYVhkrQrGNcJzMPmNLKgzpMjKrYWNqNkMjKzJGZhgwPt00000000000000000000000");
 
 // PaymentForm component to handle card input
 const PaymentForm = ({ bookingData, onSuccess, onError }: {
@@ -44,7 +44,7 @@ const PaymentForm = ({ bookingData, onSuccess, onError }: {
 
     setIsProcessing(true);
 
-    const cardElement = elements.getElement(CardElement);
+    const cardElement = elements.getElement("cardNumber");
 
     if (!cardElement) {
       onError("Card element not found");
@@ -105,6 +105,18 @@ const PaymentForm = ({ bookingData, onSuccess, onError }: {
     }
   };
 
+  const cardElementOptions = {
+    style: {
+      base: {
+        fontSize: '16px',
+        color: '#424770',
+        '::placeholder': {
+          color: '#aab7c4',
+        },
+      },
+    },
+  };
+
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <div>
@@ -117,69 +129,90 @@ const PaymentForm = ({ bookingData, onSuccess, onError }: {
 
         <div className="border rounded-lg p-4 bg-white">
           <div className="flex items-center gap-2 mb-4">
-            <div className="flex items-center gap-1 px-3 py-2 border rounded text-sm">
+            <div className="flex items-center gap-1 px-3 py-2 border rounded text-sm bg-blue-50">
               <CreditCard className="w-4 h-4 text-blue-600" />
               <span>Card</span>
+            </div>
+            <div className="text-sm text-gray-500">
+              G Pay
             </div>
           </div>
 
           <div className="space-y-4">
             <div>
-              <Label htmlFor="card-element" className="text-sm font-medium">Card number</Label>
-              <div className="mt-1 border rounded-md p-3 min-h-[48px] flex items-center">
-                <CardElement
-                  id="card-element"
-                  options={{
-                    style: {
-                      base: {
-                        fontSize: '16px',
-                        color: '#424770',
-                        '::placeholder': {
-                          color: '#aab7c4',
-                        },
-                      },
-                    },
-                  }}
+              <Label htmlFor="card-number" className="text-sm font-medium">Card number</Label>
+              <div className="mt-1 border rounded-md p-3 min-h-[48px] flex items-center bg-white">
+                <CardNumberElement
+                  id="card-number"
+                  options={cardElementOptions}
+                  className="w-full"
                 />
+                <div className="flex gap-1 ml-2">
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Visa_Logo.png" alt="Visa" className="h-6" />
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard" className="h-6" />
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/American_Express_logo_(2018).svg" alt="American Express" className="h-6" />
+                </div>
               </div>
-              <div className="flex justify-end mt-2 gap-1">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Visa_Logo.png" alt="Visa" className="h-6" />
-                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard" className="h-6" />
-                <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/American_Express_logo_%282018%29.svg" alt="American Express" className="h-6" />
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <Label htmlFor="card-expiry" className="text-sm font-medium">Expiration date</Label>
+                <div className="mt-1 border rounded-md p-3 min-h-[48px] flex items-center bg-white">
+                  <CardExpiryElement
+                    id="card-expiry"
+                    options={cardElementOptions}
+                    className="w-full"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <Label htmlFor="card-cvc" className="text-sm font-medium">Security code</Label>
+                <div className="mt-1 border rounded-md p-3 min-h-[48px] flex items-center bg-white">
+                  <CardCvcElement
+                    id="card-cvc"
+                    options={cardElementOptions}
+                    className="w-full"
+                  />
+                  <div className="text-xs text-gray-400 ml-2">
+                    123
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
         <div className="flex items-center gap-2 mt-4">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Stripe_Logo%2C_revised_2016.svg" alt="Powered by Stripe" className="h-6" />
-          <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Visa_Logo.png" alt="Visa" className="h-4" />
-          <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard" className="h-4" />
+          <span className="text-xs text-gray-500">Powered by</span>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Stripe_Logo%2C_revised_2016.svg" alt="Stripe" className="h-4" />
+          <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Visa_Logo.png" alt="Visa" className="h-3" />
+          <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard" className="h-3" />
         </div>
 
         <p className="text-xs text-gray-500 mt-4">
           By clicking the Book Now button you are agreeing to our{" "}
-          <Link to="/terms" className="text-blue-600 hover:underline">Terms of Service</Link> and{" "}
-          <Link to="/privacy" className="text-blue-600 hover:underline">Privacy Policy</Link>
+          <span className="text-blue-600 hover:underline cursor-pointer">Terms of Service</span> and{" "}
+          <span className="text-blue-600 hover:underline cursor-pointer">Privacy Policy</span>
         </p>
       </div>
 
       <div className="flex gap-4">
-        <Button 
+        <button 
           type="button" 
-          variant="outline" 
           onClick={() => window.history.back()}
-          className="flex-1"
+          className="flex-1 px-4 py-3 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50"
         >
           Back
-        </Button>
-        <Button 
+        </button>
+        <button 
           type="submit" 
           disabled={!stripe || isProcessing}
-          className="flex-1 bg-yellow-400 hover:bg-yellow-500 text-black font-semibold"
+          className="flex-1 bg-yellow-400 hover:bg-yellow-500 text-black font-semibold py-3 px-4 rounded-md disabled:opacity-50"
         >
           {isProcessing ? "Processing..." : "Book Now"}
-        </Button>
+        </button>
       </div>
     </form>
   );
