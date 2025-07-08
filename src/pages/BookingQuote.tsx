@@ -374,45 +374,47 @@ const BookingQuote = () => {
           {/* Quote Summary and Testimonials Sidebar */}
           <div className="lg:col-span-1 space-y-6">
             {/* Quote Summary */}
-            <Card className="bg-primary text-white sticky top-8">
-              <CardContent className="p-6">
-                <h3 className="text-xl font-bold mb-4">Quote Summary</h3>
-                
-                <div className="space-y-3 mb-4">
-                  <div className="flex justify-between text-sm">
-                    <span>Service</span>
-                    <span className="font-medium">{selectedService || "Not selected"}</span>
-                  </div>
+            <div className="sticky top-8">
+              <Card className="bg-primary text-white">
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-bold mb-4">Quote Summary</h3>
                   
-                  {selectedService && (selectedBedrooms || selectedBathrooms || selectedLaundries !== null || selectedStoreys) && (
+                  <div className="space-y-3 mb-4">
                     <div className="flex justify-between text-sm">
-                      <span>Home size</span>
-                      <div className="text-right">
-                        {selectedBedrooms && <div>{selectedBedrooms} Bedroom Home</div>}
-                        {selectedBathrooms && <div>{selectedBathrooms} Bathrooms</div>}
-                        {selectedLaundries !== null && <div>{selectedLaundries} Laundry room/cupboard</div>}
-                        {selectedStoreys && <div>{selectedStoreys} Storey/Levels</div>}
-                      </div>
+                      <span>Service</span>
+                      <span className="font-medium">{selectedService || "Not selected"}</span>
                     </div>
-                  )}
-                </div>
+                    
+                    {selectedService && (selectedBedrooms || selectedBathrooms || selectedLaundries !== null || selectedStoreys) && (
+                      <div className="flex justify-between text-sm">
+                        <span>Home size</span>
+                        <div className="text-right">
+                          {selectedBedrooms && <div>{selectedBedrooms} Bedroom Home</div>}
+                          {selectedBathrooms && <div>{selectedBathrooms} Bathrooms</div>}
+                          {selectedLaundries !== null && <div>{selectedLaundries} Laundry room/cupboard</div>}
+                          {selectedStoreys && <div>{selectedStoreys} Storey/Levels</div>}
+                        </div>
+                      </div>
+                    )}
+                  </div>
 
-                <div className="border-t border-white/20 pt-4 space-y-2">
-                  <div className="flex justify-between text-sm">
-                    <span>Subtotal</span>
-                    <span>$ 443.64</span>
+                  <div className="border-t border-white/20 pt-4 space-y-2">
+                    <div className="flex justify-between text-sm">
+                      <span>Subtotal</span>
+                      <span>$ 443.64</span>
+                    </div>
+                    <div className="flex justify-between text-sm">
+                      <span>GST</span>
+                      <span>$ 44.36</span>
+                    </div>
+                    <div className="flex justify-between font-bold text-lg border-t border-white/20 pt-2">
+                      <span>Total Price</span>
+                      <span>$ 488</span>
+                    </div>
                   </div>
-                  <div className="flex justify-between text-sm">
-                    <span>GST</span>
-                    <span>$ 44.36</span>
-                  </div>
-                  <div className="flex justify-between font-bold text-lg border-t border-white/20 pt-2">
-                    <span>Total Price</span>
-                    <span>$ 488</span>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+                </CardContent>
+              </Card>
+            </div>
 
             {/* Testimonials Section - Separate Card */}
             <Card className="bg-white shadow-sm">
