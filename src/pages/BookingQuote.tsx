@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import React from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -34,6 +35,65 @@ const PaymentForm = ({ bookingData, onSuccess, onError }: {
   const stripe = useStripe();
   const elements = useElements();
   const [isProcessing, setIsProcessing] = useState(false);
+  const [paymentRequest, setPaymentRequest] = useState<any>(null);
+
+  // Initialize Google Pay / Apple Pay
+  React.useEffect(() => {
+    if (stripe) {
+      const pr = stripe.paymentRequest({
+        country: 'AU',
+        currency: 'aud',
+        total: {
+          label: 'Cleaning Service',
+          amount: bookingData.total_cents,
+        },
+        requestPayerName: true,
+        requestPayerEmail: true,
+      });
+
+      // Check if Google Pay is available
+      pr.canMakePayment().then(result => {
+        if (result) {
+          setPaymentRequest(pr);
+        }
+      });
+
+      pr.on('paymentmethod', async (ev) => {
+        try {
+          // Process payment with Google Pay
+          const isRecurring = bookingData.frequency !== "One Time";
+          const functionName = isRecurring ? 'create-subscription' : 'create-payment';
+
+          const { data, error: invokeError } = await supabase.functions.invoke(functionName, {
+            body: { 
+              bookingData,
+              paymentMethodId: ev.paymentMethod.id
+            }
+          });
+
+          if (invokeError) {
+            ev.complete('fail');
+            throw invokeError;
+          }
+
+          if (data?.clientSecret) {
+            const { error: confirmError } = await stripe.confirmCardPayment(data.clientSecret);
+            
+            if (confirmError) {
+              ev.complete('fail');
+              onError(confirmError.message || "Payment failed");
+            } else {
+              ev.complete('success');
+              onSuccess();
+            }
+          }
+        } catch (error) {
+          ev.complete('fail');
+          onError("Payment failed. Please try again.");
+        }
+      });
+    }
+  }, [stripe, bookingData]);
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -44,9 +104,9 @@ const PaymentForm = ({ bookingData, onSuccess, onError }: {
 
     setIsProcessing(true);
 
-    const cardElement = elements.getElement("cardNumber");
+    const cardNumber = elements.getElement("cardNumber");
 
-    if (!cardElement) {
+    if (!cardNumber) {
       onError("Card element not found");
       setIsProcessing(false);
       return;
@@ -56,7 +116,7 @@ const PaymentForm = ({ bookingData, onSuccess, onError }: {
       // Create payment method
       const { error, paymentMethod } = await stripe.createPaymentMethod({
         type: 'card',
-        card: cardElement,
+        card: cardNumber,
         billing_details: {
           name: `${bookingData.first_name} ${bookingData.last_name}`,
           email: bookingData.email,
@@ -69,7 +129,7 @@ const PaymentForm = ({ bookingData, onSuccess, onError }: {
         return;
       }
 
-      // Decide between one-time payment or subscription
+      // Process payment
       const isRecurring = bookingData.frequency !== "One Time";
       const functionName = isRecurring ? 'create-subscription' : 'create-payment';
 
@@ -85,7 +145,6 @@ const PaymentForm = ({ bookingData, onSuccess, onError }: {
       }
 
       if (data?.clientSecret) {
-        // Confirm payment
         const { error: confirmError } = await stripe.confirmCardPayment(data.clientSecret);
         
         if (confirmError) {
@@ -105,116 +164,126 @@ const PaymentForm = ({ bookingData, onSuccess, onError }: {
     }
   };
 
-  const cardElementOptions = {
-    style: {
-      base: {
-        fontSize: '16px',
-        color: '#424770',
-        '::placeholder': {
-          color: '#aab7c4',
-        },
-      },
-    },
-  };
-
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
-      <div>
-        <Label className="text-base font-semibold mb-4 block">Your card information</Label>
-        <p className="text-sm text-gray-600 mb-4">
-          Enter your card information below. We'll place a <strong>hold on your card 2 days before</strong> the service 
-          request to the quoted amount, but you will only be <strong>charged the day after the service</strong> has been 
-          completed.
-        </p>
-
-        <div className="border rounded-lg p-4 bg-white">
-          <div className="flex items-center gap-2 mb-4">
-            <div className="flex items-center gap-1 px-3 py-2 border rounded text-sm bg-blue-50">
-              <CreditCard className="w-4 h-4 text-blue-600" />
-              <span>Card</span>
+    <div className="max-w-md mx-auto">
+      <div className="bg-white p-6 rounded-lg border">
+        <h3 className="text-lg font-medium mb-4">Payment Information</h3>
+        
+        {/* Google Pay Button */}
+        {paymentRequest && (
+          <div className="mb-4">
+            <div 
+              className="w-full bg-black text-white py-3 px-4 rounded-md flex items-center justify-center gap-2 cursor-pointer hover:bg-gray-800 transition-colors"
+              onClick={() => paymentRequest.show()}
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.426 8.5c-.896 0-1.574.4-2.101 1.1L8.929 8.4C9.87 7.2 11.278 6.5 12.726 6.5c2.2 0 3.7 1.5 3.7 3.6v.4h-1.6c-.1-1.4-.9-2-2.4-2zm-.7 7.5c-1.4 0-2.4-.9-2.4-2.2s1-2.2 2.4-2.2c1.4 0 2.4.9 2.4 2.2s-1 2.2-2.4 2.2z"/>
+              </svg>
+              <span>Google Pay</span>
             </div>
-            <div className="text-sm text-gray-500">
-              G Pay
+          </div>
+        )}
+
+        {/* Divider */}
+        <div className="relative my-4">
+          <div className="absolute inset-0 flex items-center">
+            <div className="w-full border-t border-gray-300" />
+          </div>
+          <div className="relative flex justify-center text-sm">
+            <span className="px-2 bg-white text-gray-500">or pay with card</span>
+          </div>
+        </div>
+
+        {/* Card Form */}
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Card number
+            </label>
+            <div className="border border-gray-300 rounded-md p-3 bg-white">
+              <CardNumberElement 
+                options={{
+                  style: {
+                    base: {
+                      fontSize: '16px',
+                      color: '#424770',
+                      '::placeholder': {
+                        color: '#aab7c4',
+                      },
+                    },
+                  },
+                }}
+              />
             </div>
           </div>
 
-          <div className="space-y-4">
+          <div className="grid grid-cols-2 gap-4">
             <div>
-              <Label htmlFor="card-number" className="text-sm font-medium">Card number</Label>
-              <div className="mt-1 border rounded-md p-3 min-h-[48px] flex items-center bg-white">
-                <CardNumberElement
-                  id="card-number"
-                  options={cardElementOptions}
-                  className="w-full"
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Expiry date
+              </label>
+              <div className="border border-gray-300 rounded-md p-3 bg-white">
+                <CardExpiryElement 
+                  options={{
+                    style: {
+                      base: {
+                        fontSize: '16px',
+                        color: '#424770',
+                        '::placeholder': {
+                          color: '#aab7c4',
+                        },
+                      },
+                    },
+                  }}
                 />
-                <div className="flex gap-1 ml-2">
-                  <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Visa_Logo.png" alt="Visa" className="h-6" />
-                  <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard" className="h-6" />
-                  <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/American_Express_logo_(2018).svg" alt="American Express" className="h-6" />
-                </div>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <Label htmlFor="card-expiry" className="text-sm font-medium">Expiration date</Label>
-                <div className="mt-1 border rounded-md p-3 min-h-[48px] flex items-center bg-white">
-                  <CardExpiryElement
-                    id="card-expiry"
-                    options={cardElementOptions}
-                    className="w-full"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <Label htmlFor="card-cvc" className="text-sm font-medium">Security code</Label>
-                <div className="mt-1 border rounded-md p-3 min-h-[48px] flex items-center bg-white">
-                  <CardCvcElement
-                    id="card-cvc"
-                    options={cardElementOptions}
-                    className="w-full"
-                  />
-                  <div className="text-xs text-gray-400 ml-2">
-                    123
-                  </div>
-                </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                CVC
+              </label>
+              <div className="border border-gray-300 rounded-md p-3 bg-white">
+                <CardCvcElement 
+                  options={{
+                    style: {
+                      base: {
+                        fontSize: '16px',
+                        color: '#424770',
+                        '::placeholder': {
+                          color: '#aab7c4',
+                        },
+                      },
+                    },
+                  }}
+                />
               </div>
             </div>
           </div>
-        </div>
 
-        <div className="flex items-center gap-2 mt-4">
-          <span className="text-xs text-gray-500">Powered by</span>
-          <img src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Stripe_Logo%2C_revised_2016.svg" alt="Stripe" className="h-4" />
-          <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Visa_Logo.png" alt="Visa" className="h-3" />
-          <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard" className="h-3" />
-        </div>
+          <div className="flex gap-3 mt-6">
+            <button 
+              type="button" 
+              onClick={() => window.history.back()}
+              className="flex-1 px-4 py-2 border border-gray-300 rounded-md text-gray-700 bg-white hover:bg-gray-50 font-medium"
+            >
+              Back
+            </button>
+            <button 
+              type="submit" 
+              disabled={!stripe || isProcessing}
+              className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-md disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {isProcessing ? "Processing..." : `Pay $${(bookingData.total_cents / 100).toFixed(2)}`}
+            </button>
+          </div>
+        </form>
 
-        <p className="text-xs text-gray-500 mt-4">
-          By clicking the Book Now button you are agreeing to our{" "}
-          <span className="text-blue-600 hover:underline cursor-pointer">Terms of Service</span> and{" "}
-          <span className="text-blue-600 hover:underline cursor-pointer">Privacy Policy</span>
+        <p className="text-xs text-gray-500 mt-4 text-center">
+          Your payment information is secure and encrypted.
         </p>
       </div>
-
-      <div className="flex gap-4">
-        <button 
-          type="button" 
-          onClick={() => window.history.back()}
-          className="flex-1 px-4 py-3 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50"
-        >
-          Back
-        </button>
-        <button 
-          type="submit" 
-          disabled={!stripe || isProcessing}
-          className="flex-1 bg-yellow-400 hover:bg-yellow-500 text-black font-semibold py-3 px-4 rounded-md disabled:opacity-50"
-        >
-          {isProcessing ? "Processing..." : "Book Now"}
-        </button>
-      </div>
-    </form>
+    </div>
   );
 };
 
