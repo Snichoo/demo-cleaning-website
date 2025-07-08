@@ -883,28 +883,43 @@ const BookingQuote = () => {
                             <SelectValue placeholder="Click to choose time" />
                           </SelectTrigger>
                           <SelectContent className="bg-white z-50">
+                            <SelectItem value="8:00am">8:00am</SelectItem>
+                            <SelectItem value="8:30am">8:30am</SelectItem>
                             <SelectItem value="9:00am">9:00am</SelectItem>
+                            <SelectItem value="9:30am">9:30am</SelectItem>
                             <SelectItem value="10:00am">10:00am</SelectItem>
+                            <SelectItem value="10:30am">10:30am</SelectItem>
                             <SelectItem value="11:00am">11:00am</SelectItem>
+                            <SelectItem value="11:30am">11:30am</SelectItem>
                             <SelectItem value="12:00pm">12:00pm</SelectItem>
+                            <SelectItem value="12:30pm">12:30pm</SelectItem>
                             <SelectItem value="1:00pm">1:00pm</SelectItem>
+                            <SelectItem value="1:30pm">1:30pm</SelectItem>
                             <SelectItem value="2:00pm">2:00pm</SelectItem>
+                            <SelectItem value="2:30pm">2:30pm</SelectItem>
                             <SelectItem value="3:00pm">3:00pm</SelectItem>
+                            <SelectItem value="3:30pm">3:30pm</SelectItem>
+                            <SelectItem value="4:00pm">4:00pm</SelectItem>
+                            <SelectItem value="4:30pm">4:30pm</SelectItem>
                           </SelectContent>
                         </Select>
                       </div>
                     </div>
 
-                    {/* Flexible checkbox */}
-                    <div className="flex items-center space-x-2 mb-6">
-                      <Checkbox 
-                        id="flexible" 
-                        checked={isFlexible}
-                        onCheckedChange={(checked) => setIsFlexible(checked as boolean)}
-                      />
-                      <Label htmlFor="flexible" className="text-sm">
-                        Is your preferred date and time flexible?
-                      </Label>
+                    {/* Flexible dropdown */}
+                    <div className="mb-6">
+                      <Label htmlFor="flexible" className="text-base font-medium mb-2 block">Is your preferred date and time flexible?</Label>
+                      <Select value={isFlexible ? "yes" : "no"} onValueChange={(value) => setIsFlexible(value !== "no")}>
+                        <SelectTrigger className="w-full">
+                          <SelectValue placeholder="Choose option" />
+                        </SelectTrigger>
+                        <SelectContent className="bg-white z-50">
+                          <SelectItem value="yes-day-time">Yes, day and time.</SelectItem>
+                          <SelectItem value="yes-day-only">Yes, day only.</SelectItem>
+                          <SelectItem value="yes-time-only">Yes, time only.</SelectItem>
+                          <SelectItem value="no">No</SelectItem>
+                        </SelectContent>
+                      </Select>
                     </div>
                   </div>
 
@@ -1050,6 +1065,10 @@ const BookingQuote = () => {
                         <div className="flex items-center space-x-2">
                           <RadioGroupItem value="street" id="street" />
                           <Label htmlFor="street">Free & unrestricted street parking</Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <RadioGroupItem value="timed" id="timed" />
+                          <Label htmlFor="timed">Free but timed/metered parking (you may be charged for the time required to move the car at the end of the timed period)</Label>
                         </div>
                         <div className="flex items-center space-x-2">
                           <RadioGroupItem value="visitor" id="visitor" />
