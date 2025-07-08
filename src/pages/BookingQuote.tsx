@@ -1553,7 +1553,7 @@ const BookingQuote = () => {
                     stripe={stripePromise}
                     options={{
                       mode: selectedFrequency !== "One Time" ? 'setup' : 'payment',
-                      amount: pricing.totalCents,
+                      ...(selectedFrequency === "One Time" && { amount: pricing.totalCents }),
                       currency: 'aud',
                       appearance: {
                         theme: 'stripe'
