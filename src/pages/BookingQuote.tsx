@@ -123,6 +123,7 @@ const PaymentForm = ({ bookingData, onSuccess, onError, onBack }: {
             email: bookingData.email,
             address: {
               line1: bookingData.street_address,
+              line2: bookingData.unit_number || '',
               city: bookingData.suburb,
               postal_code: bookingData.postcode,
               state: bookingData.state,
