@@ -27,10 +27,11 @@ import { Elements, PaymentElement, useStripe, useElements } from "@stripe/react-
 const stripePromise = loadStripe("pk_test_51PojuWP7mx4NgsI0MjxkXNdO9WeKHiMuMWBgdw8qNXqyoxHd8WioQoq2ihXmYRJxENk30ABnEWTZGv4V7ij13vgU00H3i8W1na");
 
 // PaymentForm component to handle card input
-const PaymentForm = ({ bookingData, onSuccess, onError }: {
+const PaymentForm = ({ bookingData, onSuccess, onError, onBack }: {
   bookingData: any;
   onSuccess: () => void;
   onError: (error: string) => void;
+  onBack: () => void;
 }) => {
   const stripe = useStripe();
   const elements = useElements();
@@ -168,26 +169,6 @@ const PaymentForm = ({ bookingData, onSuccess, onError }: {
   return (
     <div className="max-w-2xl mx-auto">
       <div className="bg-white p-8 rounded-lg border">
-        {/* Coupon/Gift Voucher Code Section */}
-        <div className="mb-8">
-          <h3 className="text-lg font-semibold mb-2">Coupon/Gift Voucher Code</h3>
-          <p className="text-sm text-gray-600 mb-4">Got a coupon, special offer, or gift voucher code? Enter it here</p>
-          
-          <div className="flex gap-2">
-            <input
-              type="text"
-              placeholder="Insert code"
-              className="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            />
-            <button
-              type="button"
-              className="px-4 py-2 bg-gray-100 text-gray-700 rounded-md hover:bg-gray-200 font-medium"
-            >
-              Apply
-            </button>
-          </div>
-        </div>
-
         {/* Your card information Section */}
         <div className="mb-6">
           <h3 className="text-lg font-semibold mb-2">Your card information</h3>
@@ -213,6 +194,10 @@ const PaymentForm = ({ bookingData, onSuccess, onError }: {
                   billingDetails: {
                     address: 'never'
                   }
+                },
+                wallets: {
+                  googlePay: 'auto',
+                  applePay: 'never'
                 }
               }}
             />
@@ -228,7 +213,7 @@ const PaymentForm = ({ bookingData, onSuccess, onError }: {
           <div className="flex gap-3 mt-6">
             <button 
               type="button" 
-              onClick={() => window.history.back()}
+              onClick={onBack}
               className="flex-1 px-4 py-3 border border-gray-300 rounded-md text-gray-700 bg-white hover:bg-gray-50 font-medium"
             >
               Back
@@ -261,6 +246,18 @@ const BookingQuote = () => {
   const [selectedExtras, setSelectedExtras] = useState<string[]>([]);
   const [extraQuantities, setExtraQuantities] = useState<Record<string, number>>({});
   const [selectedFrequency, setSelectedFrequency] = useState("");
+  const [selectedFrequencyError, setSelectedFrequencyError] = useState(false);
+  const [step4ValidationErrors, setStep4ValidationErrors] = useState({
+    date: false,
+    time: false,
+    firstName: false,
+    lastName: false,
+    email: false,
+    street: false,
+    suburb: false,
+    postcode: false,
+    state: false
+  });
   const [selectedDate, setSelectedDate] = useState<Date>();
   const [selectedTime, setSelectedTime] = useState("");
   const [isFlexible, setIsFlexible] = useState(false);
@@ -459,6 +456,7 @@ const BookingQuote = () => {
       setCurrentStep(3);
     } else if (currentStep === 3) {
       if (!selectedFrequency) {
+        setSelectedFrequencyError(true);
         toast({
           title: "Please select a frequency",
           description: "Choose how often you'd like the cleaning service.",
@@ -466,11 +464,25 @@ const BookingQuote = () => {
         });
         return;
       }
+      setSelectedFrequencyError(false);
       setCurrentStep(4);
     } else if (currentStep === 4) {
-      // Validate required fields
-      if (!selectedDate || !selectedTime || !contactInfo.firstName || !contactInfo.lastName || 
-          !contactInfo.email || !address.street || !address.suburb || !address.postcode || !address.state) {
+      // Validate required fields and set errors
+      const errors = {
+        date: !selectedDate,
+        time: !selectedTime,
+        firstName: !contactInfo.firstName,
+        lastName: !contactInfo.lastName,
+        email: !contactInfo.email,
+        street: !address.street,
+        suburb: !address.suburb,
+        postcode: !address.postcode,
+        state: !address.state
+      };
+      
+      setStep4ValidationErrors(errors);
+      
+      if (Object.values(errors).some(error => error)) {
         toast({
           title: "Please fill in all required fields",
           description: "Complete all the booking details before proceeding to payment.",
@@ -1138,11 +1150,16 @@ const BookingQuote = () => {
                       ].map((frequency) => (
                         <button
                           key={frequency.id}
-                          onClick={() => setSelectedFrequency(frequency.name)}
+                          onClick={() => {
+                            setSelectedFrequency(frequency.name);
+                            setSelectedFrequencyError(false);
+                          }}
                           className={`w-full p-4 rounded-lg border-2 transition-all flex justify-between items-center ${
                             selectedFrequency === frequency.name
                               ? "border-primary bg-primary/5"
-                              : "border-gray-200 hover:border-gray-300"
+                              : selectedFrequencyError 
+                                ? "border-red-300 bg-red-50"
+                                : "border-gray-200 hover:border-gray-300"
                           }`}
                         >
                           <span className="font-medium">{frequency.name}</span>
@@ -1180,11 +1197,16 @@ const BookingQuote = () => {
                     <h3 className="text-2xl font-semibold mb-4">Once-off service</h3>
                     
                     <button
-                      onClick={() => setSelectedFrequency("One Time")}
+                      onClick={() => {
+                        setSelectedFrequency("One Time");
+                        setSelectedFrequencyError(false);
+                      }}
                       className={`w-full p-4 rounded-lg border-2 transition-all ${
                         selectedFrequency === "One Time"
                           ? "border-primary bg-primary text-white"
-                          : "border-gray-200 hover:border-gray-300"
+                          : selectedFrequencyError 
+                            ? "border-red-300 bg-red-50"
+                            : "border-gray-200 hover:border-gray-300"
                       }`}
                     >
                       <div className="flex items-center">
@@ -1578,59 +1600,60 @@ const BookingQuote = () => {
                       }
                     }}
                   >
-                    <PaymentForm
-                      bookingData={{
-                        service_type: selectedService,
-                        bedrooms: selectedBedrooms,
-                        bathrooms: selectedBathrooms,
-                        laundries: selectedLaundries,
-                        storeys: selectedStoreys,
-                        extras: selectedExtras.map(extraId => {
-                          const extra = extrasOptions.find(e => e.id === extraId);
-                          return {
-                            id: extraId,
-                            name: extra?.name,
-                            quantity: extraQuantities[extraId] || 1
-                          };
-                        }),
-                        frequency: selectedFrequency,
-                        subtotal_cents: Math.round(pricing.subtotal * 100),
-                        gst_cents: Math.round(pricing.gst * 100),
-                        total_cents: pricing.totalCents,
-                        discount_percentage: pricing.discountPercentage,
-                        preferred_date: selectedDate?.toISOString().split('T')[0],
-                        preferred_time: selectedTime,
-                        is_flexible: isFlexible,
-                        first_name: contactInfo.firstName,
-                        last_name: contactInfo.lastName,
-                        email: contactInfo.email,
-                        mobile: contactInfo.mobile,
-                        unit_number: address.unit,
-                        street_address: address.street,
-                        suburb: address.suburb,
-                        postcode: address.postcode,
-                        state: address.state,
-                        entry_method: additionalInfo.entry,
-                        parking_info: additionalInfo.parking,
-                        pets_info: additionalInfo.pets,
-                        bond_clean_info: additionalInfo.bondClean,
-                        special_notes: additionalInfo.notes
-                      }}
-                      onSuccess={() => {
-                        toast({
-                          title: "Payment Successful!",
-                          description: "Your booking has been confirmed.",
-                        });
-                        navigate('/payment-success');
-                      }}
-                      onError={(error) => {
-                        toast({
-                          title: "Payment Error",
-                          description: error,
-                          variant: "destructive",
-                        });
-                      }}
-                    />
+                     <PaymentForm
+                       bookingData={{
+                         service_type: selectedService,
+                         bedrooms: selectedBedrooms,
+                         bathrooms: selectedBathrooms,
+                         laundries: selectedLaundries,
+                         storeys: selectedStoreys,
+                         extras: selectedExtras.map(extraId => {
+                           const extra = extrasOptions.find(e => e.id === extraId);
+                           return {
+                             id: extraId,
+                             name: extra?.name,
+                             quantity: extraQuantities[extraId] || 1
+                           };
+                         }),
+                         frequency: selectedFrequency,
+                         subtotal_cents: Math.round(pricing.subtotal * 100),
+                         gst_cents: Math.round(pricing.gst * 100),
+                         total_cents: pricing.totalCents,
+                         discount_percentage: pricing.discountPercentage,
+                         preferred_date: selectedDate?.toISOString().split('T')[0],
+                         preferred_time: selectedTime,
+                         is_flexible: isFlexible,
+                         first_name: contactInfo.firstName,
+                         last_name: contactInfo.lastName,
+                         email: contactInfo.email,
+                         mobile: contactInfo.mobile,
+                         unit_number: address.unit,
+                         street_address: address.street,
+                         suburb: address.suburb,
+                         postcode: address.postcode,
+                         state: address.state,
+                         entry_method: additionalInfo.entry,
+                         parking_info: additionalInfo.parking,
+                         pets_info: additionalInfo.pets,
+                         bond_clean_info: additionalInfo.bondClean,
+                         special_notes: additionalInfo.notes
+                       }}
+                       onSuccess={() => {
+                         toast({
+                           title: "Payment Successful!",
+                           description: "Your booking has been confirmed.",
+                         });
+                         navigate('/payment-success');
+                       }}
+                       onError={(error) => {
+                         toast({
+                           title: "Payment Error",
+                           description: error,
+                           variant: "destructive",
+                         });
+                       }}
+                       onBack={() => setCurrentStep(4)}
+                     />
                   </Elements>
                 </>
               )}
