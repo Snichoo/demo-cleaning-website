@@ -18,6 +18,7 @@ const BookingQuote = () => {
   const [currentStep, setCurrentStep] = useState(1);
   const [selectedExtras, setSelectedExtras] = useState<string[]>([]);
   const [extraQuantities, setExtraQuantities] = useState<Record<string, number>>({});
+  const [selectedFrequency, setSelectedFrequency] = useState("");
 
   // Extras that require quantity selection
   const quantityExtras = ["carpet-steam", "sliding-doors", "blinds", "large-balcony", "change-bedsheets"];
@@ -119,12 +120,16 @@ const BookingQuote = () => {
         return;
       }
       setCurrentStep(2);
+    } else if (currentStep === 2) {
+      setCurrentStep(3);
     }
   };
 
   const handleBack = () => {
     if (currentStep === 2) {
       setCurrentStep(1);
+    } else if (currentStep === 3) {
+      setCurrentStep(2);
     }
   };
 
@@ -243,7 +248,9 @@ const BookingQuote = () => {
                   <div className="w-16 h-0.5 bg-gray-300 mx-2"></div>
                 </div>
                 <div className="flex items-center">
-                  <div className="w-8 h-8 bg-gray-300 text-gray-600 rounded-full flex items-center justify-center text-sm font-semibold">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold ${
+                    currentStep >= 3 ? "bg-primary text-white" : "bg-gray-300 text-gray-600"
+                  }`}>
                     3
                   </div>
                   <div className="w-16 h-0.5 bg-gray-300 mx-2"></div>
@@ -647,7 +654,128 @@ const BookingQuote = () => {
                       Back
                     </Button>
                     <Button 
-                      onClick={() => console.log("Continue to step 3")}
+                      onClick={handleNext}
+                      className="flex-1 bg-yellow-400 hover:bg-yellow-500 text-black font-semibold py-3"
+                    >
+                      Next
+                    </Button>
+                  </div>
+                </>
+              )}
+
+              {currentStep === 3 && (
+                <>
+                  {/* Step 3 Header */}
+                  <div className="mb-8">
+                    <div className="flex items-center mb-4">
+                      <Badge variant="outline" className="mr-3">Step 3</Badge>
+                      <h2 className="text-3xl font-semibold">How often?</h2>
+                    </div>
+                    <p className="text-base text-gray-600 mb-2">
+                      Loyal customers get discounts on every clean (minimum 3 cleans required).
+                    </p>
+                    <p className="text-base text-gray-600">
+                      Scheduling is flexible. Cancel or reschedule any time.
+                    </p>
+                  </div>
+
+                  {/* Recurring Service */}
+                  <div className="mb-8">
+                    <div className="flex items-center mb-4">
+                      <h3 className="text-2xl font-semibold">Recurring service</h3>
+                      <Badge className="ml-3 bg-yellow-400 text-black">👑 Most popular</Badge>
+                    </div>
+                    
+                    <div className="space-y-3 mb-6">
+                      {[
+                        { id: "weekly", name: "Weekly", discount: "20% off" },
+                        { id: "fortnightly", name: "Fortnightly", discount: "15% off" },
+                        { id: "monthly", name: "Monthly", discount: "10% off" }
+                      ].map((frequency) => (
+                        <button
+                          key={frequency.id}
+                          onClick={() => setSelectedFrequency(frequency.name)}
+                          className={`w-full p-4 rounded-lg border-2 transition-all flex justify-between items-center ${
+                            selectedFrequency === frequency.name
+                              ? "border-primary bg-primary/5"
+                              : "border-gray-200 hover:border-gray-300"
+                          }`}
+                        >
+                          <span className="font-medium">{frequency.name}</span>
+                          <Badge className="bg-yellow-400 text-black">{frequency.discount}</Badge>
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="bg-gray-50 p-4 rounded-lg text-sm text-gray-600 space-y-2">
+                      <div className="flex items-start">
+                        <span className="text-green-500 mr-2">✓</span>
+                        <span>The same cleaner/s each time</span>
+                      </div>
+                      <div className="flex items-start">
+                        <span className="text-green-500 mr-2">✓</span>
+                        <span>Cleaning products & equipment supplied by our cleaners</span>
+                      </div>
+                      <div className="flex items-start">
+                        <span className="text-green-500 mr-2">✓</span>
+                        <span>Automated feedback system for constant improvement</span>
+                      </div>
+                      <div className="flex items-start">
+                        <span className="text-green-500 mr-2">✓</span>
+                        <span>Cancel for free up to 24hrs before each clean</span>
+                      </div>
+                      <div className="flex items-start">
+                        <span className="text-green-500 mr-2">✓</span>
+                        <span>Add extras whenever you need them</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Once-off Service */}
+                  <div className="mb-8">
+                    <h3 className="text-2xl font-semibold mb-4">Once-off service</h3>
+                    
+                    <button
+                      onClick={() => setSelectedFrequency("One Time")}
+                      className={`w-full p-4 rounded-lg border-2 transition-all ${
+                        selectedFrequency === "One Time"
+                          ? "border-primary bg-primary text-white"
+                          : "border-gray-200 hover:border-gray-300"
+                      }`}
+                    >
+                      <div className="flex items-center">
+                        <span className={`mr-2 ${selectedFrequency === "One Time" ? 'text-white' : 'text-primary'}`}>⚪</span>
+                        <span className="font-medium">One Time</span>
+                      </div>
+                    </button>
+
+                    <div className="bg-gray-50 p-4 rounded-lg text-sm text-gray-600 space-y-2 mt-4">
+                      <div className="flex items-start">
+                        <span className="text-green-500 mr-2">✓</span>
+                        <span>Try us before subscribing</span>
+                      </div>
+                      <div className="flex items-start">
+                        <span className="text-green-500 mr-2">✓</span>
+                        <span>One clean only</span>
+                      </div>
+                      <div className="flex items-start">
+                        <span className="text-green-500 mr-2">✓</span>
+                        <span>Cleaning products & equipment supplied by our cleaners</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Navigation Buttons */}
+                  <div className="flex gap-4">
+                    <Button 
+                      onClick={handleBack}
+                      variant="outline"
+                      className="flex-1 py-3"
+                    >
+                      Back
+                    </Button>
+                    <Button 
+                      onClick={() => console.log("Continue to step 4")}
                       className="flex-1 bg-yellow-400 hover:bg-yellow-500 text-black font-semibold py-3"
                     >
                       Next
