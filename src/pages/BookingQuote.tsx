@@ -1271,40 +1271,50 @@ const BookingQuote = () => {
                     
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                       {/* Date Picker */}
-                      <div>
-                        <Label htmlFor="date" className="text-base font-medium mb-2 block">Date</Label>
-                        <Popover>
-                          <PopoverTrigger asChild>
-                            <Button
-                              variant="outline"
-                              className={cn(
-                                "w-full justify-start text-left font-normal",
-                                !selectedDate && "text-muted-foreground"
-                              )}
-                            >
-                              <CalendarIcon className="mr-2 h-4 w-4" />
-                              {selectedDate ? format(selectedDate, "PPP") : <span>Pick a date</span>}
-                            </Button>
-                          </PopoverTrigger>
-                          <PopoverContent className="w-auto p-0 bg-white z-50" align="start">
-                            <Calendar
-                              mode="single"
-                              selected={selectedDate}
-                              onSelect={setSelectedDate}
-                              initialFocus
-                              className="p-3 pointer-events-auto"
-                            />
-                          </PopoverContent>
-                        </Popover>
-                      </div>
+                        <div>
+                          <Label htmlFor="date" className="text-base font-medium mb-2 block">Date</Label>
+                          <Popover>
+                            <PopoverTrigger asChild>
+                              <Button
+                                variant="outline"
+                                className={cn(
+                                  "w-full justify-start text-left font-normal",
+                                  !selectedDate && "text-muted-foreground",
+                                  step4ValidationErrors.date && "border-red-300 bg-red-50"
+                                )}
+                              >
+                                <CalendarIcon className="mr-2 h-4 w-4" />
+                                {selectedDate ? format(selectedDate, "PPP") : <span>Pick a date</span>}
+                              </Button>
+                            </PopoverTrigger>
+                            <PopoverContent className="w-auto p-0 bg-white z-50" align="start">
+                              <Calendar
+                                mode="single"
+                                selected={selectedDate}
+                                onSelect={(date) => {
+                                  setSelectedDate(date);
+                                  setStep4ValidationErrors(prev => ({ ...prev, date: false }));
+                                }}
+                                initialFocus
+                                className="p-3 pointer-events-auto"
+                              />
+                            </PopoverContent>
+                          </Popover>
+                        </div>
 
-                      {/* Time Picker */}
-                      <div>
-                        <Label htmlFor="time" className="text-base font-medium mb-2 block">Time</Label>
-                        <Select value={selectedTime} onValueChange={setSelectedTime}>
-                          <SelectTrigger className="w-full">
-                            <SelectValue placeholder="Click to choose time" />
-                          </SelectTrigger>
+                        {/* Time Picker */}
+                        <div>
+                          <Label htmlFor="time" className="text-base font-medium mb-2 block">Time</Label>
+                          <Select value={selectedTime} onValueChange={(value) => {
+                            setSelectedTime(value);
+                            setStep4ValidationErrors(prev => ({ ...prev, time: false }));
+                          }}>
+                            <SelectTrigger className={cn(
+                              "w-full",
+                              step4ValidationErrors.time && "border-red-300 bg-red-50"
+                            )}>
+                              <SelectValue placeholder="Click to choose time" />
+                            </SelectTrigger>
                           <SelectContent className="bg-white z-50">
                             <SelectItem value="8:00am">8:00am</SelectItem>
                             <SelectItem value="8:30am">8:30am</SelectItem>
@@ -1360,7 +1370,11 @@ const BookingQuote = () => {
                           id="firstName"
                           placeholder="First Name"
                           value={contactInfo.firstName}
-                          onChange={(e) => setContactInfo(prev => ({ ...prev, firstName: e.target.value }))}
+                          onChange={(e) => {
+                            setContactInfo(prev => ({ ...prev, firstName: e.target.value }));
+                            setStep4ValidationErrors(prev => ({ ...prev, firstName: false }));
+                          }}
+                          className={cn(step4ValidationErrors.firstName && "border-red-300 bg-red-50")}
                         />
                       </div>
                       <div>
@@ -1369,7 +1383,11 @@ const BookingQuote = () => {
                           id="lastName"
                           placeholder="Last Name"
                           value={contactInfo.lastName}
-                          onChange={(e) => setContactInfo(prev => ({ ...prev, lastName: e.target.value }))}
+                          onChange={(e) => {
+                            setContactInfo(prev => ({ ...prev, lastName: e.target.value }));
+                            setStep4ValidationErrors(prev => ({ ...prev, lastName: false }));
+                          }}
+                          className={cn(step4ValidationErrors.lastName && "border-red-300 bg-red-50")}
                         />
                       </div>
                       <div>
@@ -1379,7 +1397,11 @@ const BookingQuote = () => {
                           type="email"
                           placeholder="Email"
                           value={contactInfo.email}
-                          onChange={(e) => setContactInfo(prev => ({ ...prev, email: e.target.value }))}
+                          onChange={(e) => {
+                            setContactInfo(prev => ({ ...prev, email: e.target.value }));
+                            setStep4ValidationErrors(prev => ({ ...prev, email: false }));
+                          }}
+                          className={cn(step4ValidationErrors.email && "border-red-300 bg-red-50")}
                         />
                       </div>
                       <div>
@@ -1409,41 +1431,59 @@ const BookingQuote = () => {
                           onChange={(e) => setAddress(prev => ({ ...prev, unit: e.target.value }))}
                         />
                       </div>
-                      <div>
-                        <Label htmlFor="street" className="text-base font-medium mb-2 block">Street</Label>
-                        <Input
-                          id="street"
-                          placeholder="Street"
-                          value={address.street}
-                          onChange={(e) => setAddress(prev => ({ ...prev, street: e.target.value }))}
-                        />
-                      </div>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div>
-                          <Label htmlFor="postcode" className="text-base font-medium mb-2 block">Postcode</Label>
-                          <Input
-                            id="postcode"
-                            placeholder="Postcode"
-                            value={address.postcode}
-                            onChange={(e) => setAddress(prev => ({ ...prev, postcode: e.target.value }))}
-                          />
-                        </div>
-                        <div>
-                          <Label htmlFor="suburb" className="text-base font-medium mb-2 block">Suburb</Label>
-                          <Input
-                            id="suburb"
-                            placeholder="Suburb"
-                            value={address.suburb}
-                            onChange={(e) => setAddress(prev => ({ ...prev, suburb: e.target.value }))}
-                          />
-                        </div>
-                      </div>
-                      <div>
-                        <Label htmlFor="state" className="text-base font-medium mb-2 block">State</Label>
-                        <Select value={address.state} onValueChange={(value) => setAddress(prev => ({ ...prev, state: value }))}>
-                          <SelectTrigger className="w-full">
-                            <SelectValue placeholder="Select state" />
-                          </SelectTrigger>
+                       <div>
+                         <Label htmlFor="street" className="text-base font-medium mb-2 block">Street</Label>
+                         <Input
+                           id="street"
+                           placeholder="Street"
+                           value={address.street}
+                           onChange={(e) => {
+                             setAddress(prev => ({ ...prev, street: e.target.value }));
+                             setStep4ValidationErrors(prev => ({ ...prev, street: false }));
+                           }}
+                           className={cn(step4ValidationErrors.street && "border-red-300 bg-red-50")}
+                         />
+                       </div>
+                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                         <div>
+                           <Label htmlFor="postcode" className="text-base font-medium mb-2 block">Postcode</Label>
+                           <Input
+                             id="postcode"
+                             placeholder="Postcode"
+                             value={address.postcode}
+                             onChange={(e) => {
+                               setAddress(prev => ({ ...prev, postcode: e.target.value }));
+                               setStep4ValidationErrors(prev => ({ ...prev, postcode: false }));
+                             }}
+                             className={cn(step4ValidationErrors.postcode && "border-red-300 bg-red-50")}
+                           />
+                         </div>
+                         <div>
+                           <Label htmlFor="suburb" className="text-base font-medium mb-2 block">Suburb</Label>
+                           <Input
+                             id="suburb"
+                             placeholder="Suburb"
+                             value={address.suburb}
+                             onChange={(e) => {
+                               setAddress(prev => ({ ...prev, suburb: e.target.value }));
+                               setStep4ValidationErrors(prev => ({ ...prev, suburb: false }));
+                             }}
+                             className={cn(step4ValidationErrors.suburb && "border-red-300 bg-red-50")}
+                           />
+                         </div>
+                       </div>
+                       <div>
+                         <Label htmlFor="state" className="text-base font-medium mb-2 block">State</Label>
+                         <Select value={address.state} onValueChange={(value) => {
+                           setAddress(prev => ({ ...prev, state: value }));
+                           setStep4ValidationErrors(prev => ({ ...prev, state: false }));
+                         }}>
+                           <SelectTrigger className={cn(
+                             "w-full",
+                             step4ValidationErrors.state && "border-red-300 bg-red-50"
+                           )}>
+                             <SelectValue placeholder="Select state" />
+                           </SelectTrigger>
                           <SelectContent className="bg-white z-50">
                             <SelectItem value="NSW">New South Wales</SelectItem>
                             <SelectItem value="VIC">Victoria</SelectItem>
