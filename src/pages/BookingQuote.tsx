@@ -166,64 +166,82 @@ const PaymentForm = ({ bookingData, onSuccess, onError }: {
   };
 
   return (
-    <div className="max-w-md mx-auto">
-      <div className="bg-white p-6 rounded-lg border">
-        <h3 className="text-lg font-medium mb-4">Payment Information</h3>
-        
-        {/* Google Pay Button */}
-        {paymentRequest && (
-          <div className="mb-4">
-            <div 
-              className="w-full bg-black text-white py-3 px-4 rounded-md flex items-center justify-center gap-2 cursor-pointer hover:bg-gray-800 transition-colors"
-              onClick={() => paymentRequest.show()}
+    <div className="max-w-2xl mx-auto">
+      <div className="bg-white p-8 rounded-lg border">
+        {/* Coupon/Gift Voucher Code Section */}
+        <div className="mb-8">
+          <h3 className="text-lg font-semibold mb-2">Coupon/Gift Voucher Code</h3>
+          <p className="text-sm text-gray-600 mb-4">Got a coupon, special offer, or gift voucher code? Enter it here</p>
+          
+          <div className="flex gap-2">
+            <input
+              type="text"
+              placeholder="Insert code"
+              className="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            />
+            <button
+              type="button"
+              className="px-4 py-2 bg-gray-100 text-gray-700 rounded-md hover:bg-gray-200 font-medium"
             >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12.426 8.5c-.896 0-1.574.4-2.101 1.1L8.929 8.4C9.87 7.2 11.278 6.5 12.726 6.5c2.2 0 3.7 1.5 3.7 3.6v.4h-1.6c-.1-1.4-.9-2-2.4-2zm-.7 7.5c-1.4 0-2.4-.9-2.4-2.2s1-2.2 2.4-2.2c1.4 0 2.4.9 2.4 2.2s-1 2.2-2.4 2.2z"/>
-              </svg>
-              <span>Google Pay</span>
-            </div>
-          </div>
-        )}
-
-        {/* Divider */}
-        <div className="relative my-4">
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-gray-300" />
-          </div>
-          <div className="relative flex justify-center text-sm">
-            <span className="px-2 bg-white text-gray-500">or pay with card</span>
+              Apply
+            </button>
           </div>
         </div>
 
+        {/* Your card information Section */}
+        <div className="mb-6">
+          <h3 className="text-lg font-semibold mb-2">Your card information</h3>
+          <p className="text-sm text-gray-600 mb-4">
+            Enter your card information below. We'll place a <strong>hold on your card 2 days before</strong> the service 
+            (equal to the quoted amount), but you will only be <strong>charged the day after the service has been completed</strong>
+          </p>
+        </div>
+
         {/* Card Form */}
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <PaymentElement 
-            options={{
-              layout: "tabs"
-            }}
-          />
+        <form onSubmit={handleSubmit} className="space-y-6">
+          <div className="w-full">
+            <PaymentElement 
+              options={{
+                layout: "tabs",
+                defaultValues: {
+                  billingDetails: {
+                    name: `${bookingData.first_name} ${bookingData.last_name}`,
+                    email: bookingData.email,
+                  }
+                },
+                fields: {
+                  billingDetails: {
+                    address: 'never'
+                  }
+                }
+              }}
+            />
+          </div>
+
+          {/* Terms and Privacy Policy */}
+          <p className="text-sm text-gray-600 text-center">
+            By clicking the Book Now button you are agreeing to our{" "}
+            <a href="#" className="text-blue-600 hover:underline">Terms of Service</a> and{" "}
+            <a href="#" className="text-blue-600 hover:underline">Privacy Policy</a>
+          </p>
 
           <div className="flex gap-3 mt-6">
             <button 
               type="button" 
               onClick={() => window.history.back()}
-              className="flex-1 px-4 py-2 border border-gray-300 rounded-md text-gray-700 bg-white hover:bg-gray-50 font-medium"
+              className="flex-1 px-4 py-3 border border-gray-300 rounded-md text-gray-700 bg-white hover:bg-gray-50 font-medium"
             >
               Back
             </button>
             <button 
               type="submit" 
               disabled={!stripe || isProcessing}
-              className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-md disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex-1 bg-yellow-500 hover:bg-yellow-600 text-black font-medium py-3 px-4 rounded-md disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {isProcessing ? "Processing..." : `Pay $${(bookingData.total_cents / 100).toFixed(2)}`}
+              {isProcessing ? "Processing..." : "Book Now"}
             </button>
           </div>
         </form>
-
-        <p className="text-xs text-gray-500 mt-4 text-center">
-          Your payment information is secure and encrypted.
-        </p>
       </div>
     </div>
   );
