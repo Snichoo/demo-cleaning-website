@@ -1,17 +1,13 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
+import Header from "@/components/Header";
 
 const FAQ = () => {
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <header className="bg-white shadow-sm">
-        <div className="container mx-auto px-4 py-4">
-          <div className="text-2xl font-bold text-primary">
-            ⭐ TidyStar Cleaning
-          </div>
-        </div>
-      </header>
+      <div className="bg-white shadow-sm">
+        <Header />
+      </div>
 
       <div className="container mx-auto px-4 py-8">
         <div className="max-w-7xl mx-auto">

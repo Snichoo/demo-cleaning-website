@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/accordion";
 import { Star, Check, X, Plus } from "lucide-react";
 import { useState } from "react";
+import Header from "@/components/Header";
 
 // Import images
 import heroImage from "/lovable-uploads/f95aaec9-9081-472d-8441-55ad3aa6ff51.png";
@@ -124,18 +125,7 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="container mx-auto px-4 py-6 flex justify-between items-center">
-        <div className="text-2xl font-bold text-primary">
-          ⭐ TidyStar Cleaning
-        </div>
-        <nav className="hidden md:flex space-x-8">
-          <a href="#services" className="text-lg text-foreground hover:text-primary transition-colors">Services</a>
-          <a href="#about" className="text-lg text-foreground hover:text-primary transition-colors">About</a>
-          <a href="#areas" className="text-lg text-foreground hover:text-primary transition-colors">Areas</a>
-          <Button variant="default" className="text-lg" onClick={() => window.location.href = '/booking'}>Book Now</Button>
-        </nav>
-      </header>
+      <Header />
 
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-br from-primary via-primary/90 to-accent">

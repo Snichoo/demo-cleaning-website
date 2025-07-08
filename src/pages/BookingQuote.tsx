@@ -17,6 +17,7 @@ import { CalendarIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Sparkles, Clock, Home, Bed, ChefHat, ShowerHead, House, Sparkles as DeepCleanIcon, Star, Brush, Info, Minus, Plus, Crown, Circle } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import Header from "@/components/Header";
 
 const BookingQuote = () => {
   const [selectedService, setSelectedService] = useState("");
@@ -240,14 +241,9 @@ const BookingQuote = () => {
   return (
     <TooltipProvider>
       <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <header className="bg-white shadow-sm">
-        <div className="container mx-auto px-4 py-4">
-          <div className="text-2xl font-bold text-primary">
-            ⭐ TidyStar Cleaning
-          </div>
-        </div>
-      </header>
+      <div className="bg-white shadow-sm">
+        <Header />
+      </div>
 
       <div className="container mx-auto px-4 py-8">
         <div className="grid lg:grid-cols-3 gap-8">
