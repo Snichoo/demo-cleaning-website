@@ -415,7 +415,7 @@ const BookingQuote = () => {
             </Card>
 
             {/* Testimonials Section - Separate Card */}
-            <Card className="bg-white shadow-sm sticky top-72">
+            <Card className="bg-white shadow-sm">
               <CardContent className="p-6">
                 <Accordion type="single" collapsible className="w-full">
                   <AccordionItem value="testimonials" className="border-none">
