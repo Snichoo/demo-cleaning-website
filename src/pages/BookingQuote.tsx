@@ -736,8 +736,8 @@ const BookingQuote = () => {
                       <p>End of Lease/Bond Cleaning is designed for people moving out of or into a property.</p>
                       <p>Hourly Cleaning is best for partial cleaning services where the whole property does not need to be cleaned.</p>
                     </div>
-                    <p className="text-base text-primary mb-4">
-                      Click to see our <Link to="/faq" className="hover:underline">Cleaning Checklists</Link>
+                    <p className="text-base text-gray-600 mb-4">
+                      Click to see our <Link to="/faq" className="text-primary hover:underline">Cleaning Checklists</Link>
                     </p>
                     
                     <div className="grid grid-cols-2 gap-4">
@@ -1629,12 +1629,13 @@ const BookingQuote = () => {
                     </div>
                   </div>
 
-                  <Elements 
+                   <Elements 
                     stripe={stripePromise}
                     options={{
                       mode: selectedFrequency !== "One Time" ? 'setup' : 'payment',
                       ...(selectedFrequency === "One Time" && { amount: pricing.totalCents }),
                       currency: 'aud',
+                      paymentMethodCreation: 'manual',
                       appearance: {
                         theme: 'stripe'
                       }
