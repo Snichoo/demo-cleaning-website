@@ -4,7 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Sparkles, Clock, Home, Bed, ChefHat, ShowerHead, House, Sparkles as DeepCleanIcon, Star, Brush } from "lucide-react";
+import { Sparkles, Clock, Home, Bed, ChefHat, ShowerHead, House, Sparkles as DeepCleanIcon, Star, Brush, Info } from "lucide-react";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 const BookingQuote = () => {
   const [selectedService, setSelectedService] = useState("");
@@ -45,16 +46,66 @@ const BookingQuote = () => {
   ];
 
   const extrasOptions = [
-    { id: "deep-initial", name: "Deep/Initial Clean", icon: "🧽" },
-    { id: "carpet-steam", name: "Carpet Steam Cleaning (per room/area)", icon: "🧹" },
-    { id: "inside-windows", name: "Inside Windows", icon: "🪟" },
-    { id: "sliding-doors", name: "Sliding Glass Doors (per set)", icon: "🚪" },
-    { id: "blinds", name: "Blinds (per piece/fixture)", icon: "🪟" },
-    { id: "inside-oven", name: "Inside the Oven", icon: "🔥" },
-    { id: "rangehood", name: "Rangehood", icon: "💨" },
-    { id: "small-balcony", name: "Small Balcony/Deck/Patio (up to 12m sq.)", icon: "🏡" },
-    { id: "large-balcony", name: "Large Balcony/Deck/Patio (>12m sq.)", icon: "🏠" },
-    { id: "change-bedsheets", name: "Change Bedsheets", icon: "🛏️" }
+    { 
+      id: "deep-initial", 
+      name: "Deep/Initial Clean", 
+      icon: "🧽",
+      description: "Extra time for your cleaners to tackle built-up dust, grime, or mould. See FAQ/checklist for details."
+    },
+    { 
+      id: "carpet-steam", 
+      name: "Carpet Steam Cleaning (per room/area)", 
+      icon: "🧹",
+      description: "Priced per room/area, please select the total number of areas that need the carpets steam cleaned including stairs, hallway, walk-in robe, living/dining, etc. For areas larger than 10 square meters, please add 2 'areas'."
+    },
+    { 
+      id: "inside-windows", 
+      name: "Inside Windows", 
+      icon: "🪟",
+      description: "1 hour of glass cleaning (window interiors only) includes window sills and tracks. If more time is required, then our cleaners will let you know on the day."
+    },
+    { 
+      id: "sliding-doors", 
+      name: "Sliding Glass Doors (per set)", 
+      icon: "🚪",
+      description: "Cleaning for interiors and exteriors of glass doors (including tracks). Please select the correct number of sets of glass doors we need to clean."
+    },
+    { 
+      id: "blinds", 
+      name: "Blinds (per piece/fixture)", 
+      icon: "🪟",
+      description: "Wet-wiping of Venetians, shutters, or other blinds - please select the correct number of blinds we need to clean."
+    },
+    { 
+      id: "inside-oven", 
+      name: "Inside the Oven", 
+      icon: "🔥",
+      description: "Professional cleaning of the oven interior, including oven trays and racks."
+    },
+    { 
+      id: "rangehood", 
+      name: "Rangehood", 
+      icon: "💨",
+      description: "Cleaning of the rangehood above your stove, including the rangehood filters."
+    },
+    { 
+      id: "small-balcony", 
+      name: "Small Balcony/Deck/Patio (up to 12m sq.)", 
+      icon: "🏡",
+      description: "Dust, remove cobwebs, sweep & mop balcony, deck, or patio. Wipe down table and chairs, and wipe down rails."
+    },
+    { 
+      id: "large-balcony", 
+      name: "Large Balcony/Deck/Patio (>12m sq.)", 
+      icon: "🏠",
+      description: "Dust, remove cobwebs, sweep & mop balcony, deck, or patio. Wipe down table and chairs, and wipe down rails."
+    },
+    { 
+      id: "change-bedsheets", 
+      name: "Change Bedsheets", 
+      icon: "🛏️",
+      description: "Select how many beds need their sheets changed."
+    }
   ];
 
   const handleNext = () => {
@@ -103,7 +154,8 @@ const BookingQuote = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <TooltipProvider>
+      <div className="min-h-screen bg-gray-50">
       {/* Header */}
       <header className="bg-white shadow-sm">
         <div className="container mx-auto px-4 py-4">
@@ -473,12 +525,24 @@ const BookingQuote = () => {
                         <button
                           key={extra.id}
                           onClick={() => toggleExtra(extra.id)}
-                          className={`p-4 rounded-lg border-2 transition-all text-center ${
+                          className={`relative p-4 rounded-lg border-2 transition-all text-center ${
                             selectedExtras.includes(extra.id)
                               ? "border-primary bg-primary text-white"
                               : "border-gray-200 hover:border-gray-300"
                           }`}
                         >
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <Info 
+                                className={`absolute top-2 right-2 w-4 h-4 ${
+                                  selectedExtras.includes(extra.id) ? 'text-white' : 'text-gray-400'
+                                }`} 
+                              />
+                            </TooltipTrigger>
+                            <TooltipContent>
+                              <p className="max-w-xs text-sm">{extra.description}</p>
+                            </TooltipContent>
+                          </Tooltip>
                           <div className="flex flex-col items-center space-y-3">
                             <div className="text-3xl">{extra.icon}</div>
                             <span className="text-sm font-medium leading-tight">{extra.name}</span>
@@ -553,11 +617,12 @@ const BookingQuote = () => {
                 </CardContent>
               </Card>
             </div>
+          </div>
 
           </div>
         </div>
       </div>
-    </div>
+    </TooltipProvider>
   );
 };
 
