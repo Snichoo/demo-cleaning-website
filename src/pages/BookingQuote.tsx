@@ -121,6 +121,13 @@ const PaymentForm = ({ bookingData, onSuccess, onError, onBack }: {
           billing_details: {
             name: `${bookingData.first_name} ${bookingData.last_name}`,
             email: bookingData.email,
+            address: {
+              line1: bookingData.street_address,
+              city: bookingData.suburb,
+              postal_code: bookingData.postcode,
+              state: bookingData.state,
+              country: 'AU', // Australia
+            },
           },
         },
       });
