@@ -245,7 +245,7 @@ const Index = () => {
             {/* Right side - Reviews carousel */}
             <div className="flex-1">
               <div className="relative overflow-hidden">
-                <div className="flex animate-slide-infinite gap-3 sm:gap-4">
+                <div className="flex animate-slide-infinite gap-3 sm:gap-4 pointer-events-none select-none" style={{ touchAction: 'none' }}>
                   {/* First set of reviews */}
                   {reviews.map((review, index) => (
                     <div key={index} className="flex-shrink-0 w-64 sm:w-72">
@@ -286,14 +286,54 @@ const Index = () => {
                       </Card>
                     </div>
                   ))}
-                  {/* Duplicate set for infinite loop */}
+                  {/* Second set for seamless loop */}
                   {reviews.map((review, index) => (
                     <div key={`duplicate-${index}`} className="flex-shrink-0 w-64 sm:w-72">
                       <Card className="p-3 sm:p-4 h-full shadow-sm border border-gray-200">
                         <CardContent className="p-0">
                           <div className="flex items-start justify-between mb-2 sm:mb-3">
-                            <div className="flex items-center space-x-3">
-                              <div className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-semibold text-sm`} style={index === 0 ? {} : { backgroundColor: review.avatarBg }}>
+                            <div className="flex items-center space-x-2 sm:space-x-3">
+                              <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-white font-semibold text-xs sm:text-sm`} style={index === 0 ? {} : { backgroundColor: review.avatarBg }}>
+                                {index === 0 ? (
+                                  <img src={review.profileImage} alt={review.name} className="w-full h-full object-cover rounded-full" />
+                                ) : (
+                                  review.avatar
+                                )}
+                              </div>
+                              <div>
+                                <h4 className="font-medium text-sm text-foreground">{review.name}</h4>
+                                <p className="text-xs text-muted-foreground">{review.date}</p>
+                              </div>
+                            </div>
+                            <img src={googleGLogo} alt="Google" className="w-5 h-5" />
+                          </div>
+                          
+                          <div className="flex items-center space-x-2 mb-3">
+                            <div className="flex text-yellow-400">
+                              {[...Array(5)].map((_, i) => (
+                                <Star key={i} className="w-3 h-3 fill-current" />
+                              ))}
+                            </div>
+                            {review.verified && (
+                              <div className="w-4 h-4">
+                                <img src="/lovable-uploads/7aa446f0-344a-439f-bddf-7de62eff9f75.png" alt="Verified" className="w-full h-full" />
+                              </div>
+                            )}
+                          </div>
+                          
+                          <p className="text-sm text-foreground leading-relaxed">{review.text}</p>
+                        </CardContent>
+                      </Card>
+                    </div>
+                  ))}
+                  {/* Third set for extra buffer */}
+                  {reviews.map((review, index) => (
+                    <div key={`duplicate-2-${index}`} className="flex-shrink-0 w-64 sm:w-72">
+                      <Card className="p-3 sm:p-4 h-full shadow-sm border border-gray-200">
+                        <CardContent className="p-0">
+                          <div className="flex items-start justify-between mb-2 sm:mb-3">
+                            <div className="flex items-center space-x-2 sm:space-x-3">
+                              <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-white font-semibold text-xs sm:text-sm`} style={index === 0 ? {} : { backgroundColor: review.avatarBg }}>
                                 {index === 0 ? (
                                   <img src={review.profileImage} alt={review.name} className="w-full h-full object-cover rounded-full" />
                                 ) : (
