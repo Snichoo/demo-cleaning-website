@@ -833,7 +833,7 @@ const BookingQuote = () => {
       </div>
 
       {/* Fixed Order Summary for Mobile */}
-      <div className="lg:hidden fixed top-[60px] sm:top-[72px] left-0 right-0 z-40 bg-primary text-white shadow-lg">
+      <div className="lg:hidden fixed top-[60px] sm:top-[80px] md:top-[88px] left-0 right-0 z-40 bg-primary text-white shadow-lg">
         <div 
           className="px-4 py-3 cursor-pointer"
           onClick={() => setShowMobileDetails(!showMobileDetails)}
