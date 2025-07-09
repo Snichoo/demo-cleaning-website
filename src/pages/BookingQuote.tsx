@@ -1183,15 +1183,28 @@ const BookingQuote = () => {
                       <Badge variant="outline" className="mr-3">Step 2</Badge>
                       <h2 className="text-3xl font-semibold">Customise your service</h2>
                     </div>
-                    <p className="text-base text-gray-600 mb-2">
-                      Select the optional extras you wish to add to your booking.
-                    </p>
-                    <p className="text-base text-gray-600 mb-2">
-                      For homes not cleaned for 30 days and for first visits we <span className="font-bold text-primary">HIGHLY</span> recommend adding the "Deep/Initial Clean", it will need to be applied to the initial service and not all subsequent services.
-                    </p>
-                    <p className="text-base text-primary mb-4">
-                      Click to see our <Link to="/faq" className="hover:underline">Checklist & Optional Extras</Link>
-                    </p>
+                    {selectedService === "Deep Clean" ? (
+                      <>
+                        <p className="text-base text-gray-600 mb-4">
+                          Customise your service by adding optional extras to your booking.
+                        </p>
+                        <p className="text-base text-gray-600 mb-4">
+                          <span className="text-gray-600">Click to see our</span> <Link to="/faq" className="text-primary hover:underline">Checklist & Optional Extras</Link>
+                        </p>
+                      </>
+                    ) : (
+                      <>
+                        <p className="text-base text-gray-600 mb-2">
+                          Select the optional extras you wish to add to your booking.
+                        </p>
+                        <p className="text-base text-gray-600 mb-2">
+                          For homes not cleaned for 30 days and for first visits we <span className="font-bold text-primary">HIGHLY</span> recommend adding the "Deep/Initial Clean", it will need to be applied to the initial service and not all subsequent services.
+                        </p>
+                        <p className="text-base text-gray-600 mb-4">
+                          <span className="text-gray-600">Click to see our</span> <Link to="/faq" className="text-primary hover:underline">Checklist & Optional Extras</Link>
+                        </p>
+                      </>
+                    )}
                   </div>
 
                   {/* Optional Extras */}
