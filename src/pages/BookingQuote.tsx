@@ -578,7 +578,7 @@ const BookingQuote = () => {
     { 
       id: "flea-treatment", 
       name: "End of Lease Flea Treatment", 
-      icon: "/lovable-uploads/484eba2c-37b8-4e4d-9986-92b1ff95fa6d.png",
+      icon: "/lovable-uploads/4f37f118-6180-45f8-a06b-27b9cb6f7e70.png",
       description: "Professional flea treatment service for end of lease cleaning requirements.",
       services: ["End of Lease/Bond Clean"]
     },
