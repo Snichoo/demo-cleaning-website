@@ -507,13 +507,7 @@ const Index = () => {
         <div className="space-y-16">
           {/* Step 1 */}
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-            <div className="lg:order-1">
-              <img 
-                src="/lovable-uploads/51bfd66f-03c3-4e8c-843d-42671edaea75.png"
-                alt="Select cleaning service type and home information"
-              />
-            </div>
-            <div className="lg:order-2 space-y-4">
+            <div className="lg:order-1 space-y-4">
               <div className="flex items-center space-x-4">
                 <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center text-white font-bold text-xl flex-shrink-0">
                   1
@@ -540,16 +534,16 @@ const Index = () => {
                 </AccordionItem>
               </Accordion>
             </div>
+            <div className="lg:order-2">
+              <img 
+                src="/lovable-uploads/51bfd66f-03c3-4e8c-843d-42671edaea75.png"
+                alt="Select cleaning service type and home information"
+              />
+            </div>
           </div>
 
           {/* Step 2 */}
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-            <div className="lg:order-2">
-              <img 
-                src="/lovable-uploads/baa4bec1-bd5b-4678-984d-00ff13269a2c.png"
-                alt="Add extras to customise your cleaning service"
-              />
-            </div>
             <div className="lg:order-1 space-y-4">
               <div className="flex items-center space-x-4">
                 <div className="w-12 h-12 bg-gradient-to-br from-green-500 to-green-600 rounded-full flex items-center justify-center text-white font-bold text-xl flex-shrink-0">
@@ -580,17 +574,17 @@ const Index = () => {
                 </AccordionItem>
               </Accordion>
             </div>
+            <div className="lg:order-2">
+              <img 
+                src="/lovable-uploads/baa4bec1-bd5b-4678-984d-00ff13269a2c.png"
+                alt="Add extras to customise your cleaning service"
+              />
+            </div>
           </div>
 
           {/* Step 3 */}
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-            <div className="lg:order-1">
-              <img 
-                src="/lovable-uploads/cc97b284-dba5-4965-bf06-529d64828341.png"
-                alt="Choose the frequency of your service"
-              />
-            </div>
-            <div className="lg:order-2 space-y-4">
+            <div className="lg:order-1 space-y-4">
               <div className="flex items-center space-x-4">
                 <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full flex items-center justify-center text-white font-bold text-xl flex-shrink-0">
                   3
@@ -613,6 +607,12 @@ const Index = () => {
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>
+            </div>
+            <div className="lg:order-2">
+              <img 
+                src="/lovable-uploads/cc97b284-dba5-4965-bf06-529d64828341.png"
+                alt="Choose the frequency of your service"
+              />
             </div>
           </div>
         </div>
