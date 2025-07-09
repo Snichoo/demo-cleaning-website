@@ -354,13 +354,18 @@ const BookingQuote = () => {
     const extrasPricing = {
       "deep-initial": 80,
       "carpet-steam": 60,
+      "wall-washing": 45,
       "inside-windows": 45,
       "sliding-doors": 25,
       "blinds": 15,
       "inside-oven": 35,
       "rangehood": 25,
+      "inside-fridge": 35,
+      "inside-dishwasher": 25,
+      "inside-cupboards": 40,
       "small-balcony": 30,
       "large-balcony": 45,
+      "garage-sweep": 35,
       "change-bedsheets": 10
     };
 
@@ -402,7 +407,7 @@ const BookingQuote = () => {
   }, [selectedService, selectedBedrooms, selectedBathrooms, selectedStoreys, selectedLaundries, selectedExtras, extraQuantities, selectedFrequency]);
 
   // Extras that require quantity selection
-  const quantityExtras = ["carpet-steam", "sliding-doors", "blinds", "large-balcony", "change-bedsheets"];
+  const quantityExtras = ["carpet-steam", "sliding-doors", "blinds", "large-balcony", "change-bedsheets", "garage-sweep"];
 
   const services = [
     {
@@ -431,68 +436,119 @@ const BookingQuote = () => {
     }
   ];
 
-  const extrasOptions = [
+  // Define extras options based on service type
+  const getAllExtrasOptions = () => [
     { 
       id: "deep-initial", 
       name: "Deep/Initial Clean", 
       icon: "/lovable-uploads/4726f548-05ad-433c-95fc-4aa9d2d7bc8b.png",
-      description: "Extra time for your cleaners to tackle built-up dust, grime, or mould. See FAQ/checklist for details."
+      description: "Extra time for your cleaners to tackle built-up dust, grime, or mould. See FAQ/checklist for details.",
+      services: ["General Clean"]
     },
     { 
       id: "carpet-steam", 
       name: "Carpet Steam Cleaning (per room/area)", 
       icon: "/lovable-uploads/4dc7e5fd-c47b-4742-bdbe-ea5315ed566a.png",
-      description: "Priced per room/area, please select the total number of areas that need the carpets steam cleaned including stairs, hallway, walk-in robe, living/dining, etc. For areas larger than 10 square meters, please add 2 'areas'."
+      description: "Priced per room/area, please select the total number of areas that need the carpets steam cleaned including stairs, hallway, walk-in robe, living/dining, etc. For areas larger than 10 square meters, please add 2 'areas'.",
+      services: ["General Clean", "Deep Clean"]
+    },
+    { 
+      id: "wall-washing", 
+      name: "Wall Washing (1 hour)", 
+      icon: "/lovable-uploads/4726f548-05ad-433c-95fc-4aa9d2d7bc8b.png",
+      description: "1 hour of wall washing service to clean marks, scuffs, and general dirt from walls.",
+      services: ["Deep Clean"]
     },
     { 
       id: "inside-windows", 
       name: "Inside Windows", 
       icon: "/lovable-uploads/27360c90-5161-4d0f-a91a-51b322c50a31.png",
-      description: "1 hour of glass cleaning (window interiors only) includes window sills and tracks. If more time is required, then our cleaners will let you know on the day."
+      description: "1 hour of glass cleaning (window interiors only) includes window sills and tracks. If more time is required, then our cleaners will let you know on the day.",
+      services: ["General Clean", "Deep Clean"]
     },
     { 
       id: "sliding-doors", 
       name: "Sliding Glass Doors (per set)", 
       icon: "/lovable-uploads/5d746d37-4048-47d7-a05d-b5d04e9c86c6.png",
-      description: "Cleaning for interiors and exteriors of glass doors (including tracks). Please select the correct number of sets of glass doors we need to clean."
+      description: "Cleaning for interiors and exteriors of glass doors (including tracks). Please select the correct number of sets of glass doors we need to clean.",
+      services: ["General Clean", "Deep Clean"]
     },
     { 
       id: "blinds", 
       name: "Blinds (per piece/fixture)", 
       icon: "/lovable-uploads/99788c32-4c37-42c0-abcf-268eee38195f.png",
-      description: "Wet-wiping of Venetians, shutters, or other blinds - please select the correct number of blinds we need to clean."
+      description: "Wet-wiping of Venetians, shutters, or other blinds - please select the correct number of blinds we need to clean.",
+      services: ["General Clean", "Deep Clean"]
     },
     { 
       id: "inside-oven", 
       name: "Inside the Oven", 
       icon: "/lovable-uploads/423350d3-6551-4baf-96d8-c0e8823fc17a.png",
-      description: "Professional cleaning of the oven interior, including oven trays and racks."
+      description: "Professional cleaning of the oven interior, including oven trays and racks.",
+      services: ["General Clean", "Deep Clean"]
     },
     { 
       id: "rangehood", 
       name: "Rangehood", 
       icon: "/lovable-uploads/864c7375-a99a-4d36-bdaf-5c0413a14bee.png",
-      description: "Cleaning of the rangehood above your stove, including the rangehood filters."
+      description: "Cleaning of the rangehood above your stove, including the rangehood filters.",
+      services: ["General Clean", "Deep Clean"]
+    },
+    { 
+      id: "inside-fridge", 
+      name: "Inside Fridge (must be empty)", 
+      icon: "/lovable-uploads/423350d3-6551-4baf-96d8-c0e8823fc17a.png",
+      description: "Professional cleaning of the inside of your refrigerator. Please ensure the fridge is completely empty before our arrival.",
+      services: ["Deep Clean"]
+    },
+    { 
+      id: "inside-dishwasher", 
+      name: "Inside Dishwasher", 
+      icon: "/lovable-uploads/423350d3-6551-4baf-96d8-c0e8823fc17a.png",
+      description: "Deep cleaning of the inside of your dishwasher, including filters and interior surfaces.",
+      services: ["Deep Clean"]
+    },
+    { 
+      id: "inside-cupboards", 
+      name: "Inside Cupboards (must be empty)", 
+      icon: "/lovable-uploads/423350d3-6551-4baf-96d8-c0e8823fc17a.png",
+      description: "Cleaning the inside of cupboards and cabinets. Please ensure all cupboards are completely empty before our arrival.",
+      services: ["Deep Clean"]
     },
     { 
       id: "small-balcony", 
       name: "Small Balcony/Deck/Patio (up to 12m sq.)", 
       icon: "/lovable-uploads/42a2ba34-c494-485a-a10c-866cdd631131.png",
-      description: "Dust, remove cobwebs, sweep & mop balcony, deck, or patio. Wipe down table and chairs, and wipe down rails."
+      description: "Dust, remove cobwebs, sweep & mop balcony, deck, or patio. Wipe down table and chairs, and wipe down rails.",
+      services: ["General Clean", "Deep Clean"]
     },
     { 
       id: "large-balcony", 
       name: "Large Balcony/Deck/Patio (>12m sq.)", 
       icon: "/lovable-uploads/42a2ba34-c494-485a-a10c-866cdd631131.png",
-      description: "Dust, remove cobwebs, sweep & mop balcony, deck, or patio. Wipe down table and chairs, and wipe down rails."
+      description: "Dust, remove cobwebs, sweep & mop balcony, deck, or patio. Wipe down table and chairs, and wipe down rails.",
+      services: ["General Clean", "Deep Clean"]
+    },
+    { 
+      id: "garage-sweep", 
+      name: "Garage Sweep & Tidy (per car spot)", 
+      icon: "/lovable-uploads/42a2ba34-c494-485a-a10c-866cdd631131.png",
+      description: "Sweep and tidy your garage area. Priced per car parking spot.",
+      services: ["Deep Clean"]
     },
     { 
       id: "change-bedsheets", 
       name: "Change Bedsheets", 
       icon: "/lovable-uploads/ac6f1a79-771d-4d79-b33a-5784419d88b3.png",
-      description: "Select how many beds need their sheets changed."
+      description: "Select how many beds need their sheets changed.",
+      services: ["General Clean", "Deep Clean"]
     }
   ];
+
+  // Filter extras based on selected service
+  const extrasOptions = getAllExtrasOptions().filter(extra => 
+    extra.services.includes(selectedService)
+  );
 
   const handleNext = () => {
     if (currentStep === 1) {
