@@ -2,9 +2,9 @@ import { Mail, Phone, MapPin } from "lucide-react";
 
 const Footer = () => {
   return (
-    <footer className="bg-gradient-to-br from-primary via-primary to-primary/90 text-primary-foreground">
-      <div className="container mx-auto px-4 py-16">
-        <div className="grid md:grid-cols-2 gap-8 mb-12">
+    <footer className="bg-slate-50 text-foreground border-t border-border">
+      <div className="container mx-auto px-4 py-8">
+        <div className="grid md:grid-cols-2 gap-6 mb-8">
           {/* Brand Column */}
           <div className="space-y-4">
             <div className="flex items-center gap-2 mb-4">
@@ -14,43 +14,43 @@ const Footer = () => {
                 className="h-16 md:h-20 lg:h-20 w-auto"
               />
             </div>
-            <p className="text-primary-foreground/90 leading-relaxed">
+            <p className="text-muted-foreground leading-relaxed">
               Sydney's most trusted cleaning service with 100% satisfaction guarantee. Professional, reliable, and affordable.
             </p>
           </div>
 
           {/* Contact Info */}
           <div>
-            <h4 className="text-lg font-semibold mb-6 text-primary-foreground">Contact Info</h4>
-            <ul className="space-y-4">
+            <h4 className="text-lg font-semibold mb-4 text-foreground">Contact Info</h4>
+            <ul className="space-y-3">
               <li className="flex items-center gap-3">
-                <Mail className="h-5 w-5 text-primary-foreground/80" />
+                <Mail className="h-5 w-5 text-muted-foreground" />
                 <div>
                   <a 
                     href="mailto:hello@tidystar.com.au" 
-                    className="text-primary-foreground/80 hover:text-primary-foreground transition-colors duration-300"
+                    className="text-muted-foreground hover:text-foreground transition-colors duration-300"
                   >
                     hello@tidystar.com.au
                   </a>
-                  <p className="text-sm text-primary-foreground/60">24/7 support</p>
+                  <p className="text-sm text-muted-foreground">24/7 support</p>
                 </div>
               </li>
               <li className="flex items-center gap-3">
-                <Phone className="h-5 w-5 text-primary-foreground/80" />
+                <Phone className="h-5 w-5 text-muted-foreground" />
                 <div>
                   <a 
                     href="tel:(02)3456789" 
-                    className="text-primary-foreground/80 hover:text-primary-foreground transition-colors duration-300 font-medium"
+                    className="text-muted-foreground hover:text-foreground transition-colors duration-300 font-medium"
                   >
                     (02) 3456 7890
                   </a>
-                  <p className="text-sm text-primary-foreground/60">7 days a week</p>
+                  <p className="text-sm text-muted-foreground">7 days a week</p>
                 </div>
               </li>
               <li className="flex items-center gap-3">
-                <MapPin className="h-5 w-5 text-primary-foreground/80" />
+                <MapPin className="h-5 w-5 text-muted-foreground" />
                 <div>
-                  <span className="text-primary-foreground/80">477 Pitt St, Haymarket, NSW</span>
+                  <span className="text-muted-foreground">477 Pitt St, Haymarket, NSW</span>
                 </div>
               </li>
             </ul>
@@ -58,9 +58,9 @@ const Footer = () => {
         </div>
         
         {/* Bottom Section */}
-        <div className="border-t border-primary-foreground/20 pt-8">
+        <div className="border-t border-border pt-6">
           <div className="flex flex-col md:flex-row justify-center items-center gap-4">
-            <p className="text-primary-foreground/80 text-center">
+            <p className="text-muted-foreground text-center">
               © 2025 TidyStar Cleaning. All rights reserved.
             </p>
           </div>
