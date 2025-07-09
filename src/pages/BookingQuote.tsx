@@ -2000,27 +2000,35 @@ const BookingQuote = () => {
 
                     {/* Selected Extras with individual pricing */}
                     {selectedExtras.length > 0 && (
-                      <div className="flex justify-between text-sm">
-                        <span>Extras</span>
-                        <div className="text-right">
-                          {selectedExtras.map((extraId) => {
-                            const extra = extrasOptions.find(e => e.id === extraId);
-                            const quantity = extraQuantities[extraId] || 1;
-                            const extraPrice = extrasPricing[extraId as keyof typeof extrasPricing] || 0;
-                            const totalExtraPrice = extraPrice * quantity;
-                            
-                            return (
-                              <div key={extraId} className="flex justify-between w-full">
-                                <span>
-                                  {quantity > 1 && `${quantity} `}{extra?.name}
-                                  {quantity > 1 && quantityExtras.includes(extraId) && " (per piece/fixture)" }
-                                </span>
-                                <span>$ {totalExtraPrice.toFixed(2)}</span>
-                              </div>
-                            );
-                          })}
+                      <>
+                        <div className="flex justify-between text-sm">
+                          <span>Extras</span>
+                          <span></span>
                         </div>
-                      </div>
+                        {selectedExtras.map((extraId) => {
+                          const extra = extrasOptions.find(e => e.id === extraId);
+                          const quantity = extraQuantities[extraId] || 1;
+                          const extraPrice = extrasPricing[extraId as keyof typeof extrasPricing] || 0;
+                          const totalExtraPrice = extraPrice * quantity;
+                          
+                          // Create a shorter display name
+                          let displayName = extra?.name || '';
+                          if (quantity > 1 && quantityExtras.includes(extraId)) {
+                            displayName = `${quantity} ${displayName}`;
+                          } else if (quantity > 1) {
+                            displayName = `${quantity} ${displayName}`;
+                          }
+                          
+                          return (
+                            <div key={extraId} className="flex justify-between text-sm pl-4">
+                              <span className="text-xs opacity-90 truncate max-w-[200px]">
+                                {displayName}
+                              </span>
+                              <span className="text-xs">$ {totalExtraPrice.toFixed(2)}</span>
+                            </div>
+                          );
+                        })}
+                      </>
                     )}
 
                     {/* Selected Frequency */}
