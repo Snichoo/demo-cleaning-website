@@ -455,7 +455,7 @@ const BookingQuote = () => {
     { 
       id: "wall-washing", 
       name: "Wall Washing (1 hour)", 
-      icon: "/lovable-uploads/4726f548-05ad-433c-95fc-4aa9d2d7bc8b.png",
+      icon: "/lovable-uploads/aa5c047c-4f24-454a-803c-ee109b47e4db.png",
       description: "1 hour of wall washing service to clean marks, scuffs, and general dirt from walls.",
       services: ["Deep Clean"]
     },
@@ -483,7 +483,7 @@ const BookingQuote = () => {
     { 
       id: "inside-oven", 
       name: "Inside the Oven", 
-      icon: "/lovable-uploads/423350d3-6551-4baf-96d8-c0e8823fc17a.png",
+      icon: "/lovable-uploads/275cef38-9b3b-40cf-a065-b4e015d5b6cc.png",
       description: "Professional cleaning of the oven interior, including oven trays and racks.",
       services: ["General Clean", "Deep Clean"]
     },
@@ -497,14 +497,14 @@ const BookingQuote = () => {
     { 
       id: "inside-fridge", 
       name: "Inside Fridge (must be empty)", 
-      icon: "/lovable-uploads/423350d3-6551-4baf-96d8-c0e8823fc17a.png",
+      icon: "/lovable-uploads/9bd8cc88-c9aa-4c53-9462-30cb42a67c73.png",
       description: "Professional cleaning of the inside of your refrigerator. Please ensure the fridge is completely empty before our arrival.",
       services: ["Deep Clean"]
     },
     { 
       id: "inside-dishwasher", 
       name: "Inside Dishwasher", 
-      icon: "/lovable-uploads/423350d3-6551-4baf-96d8-c0e8823fc17a.png",
+      icon: "/lovable-uploads/a1f17203-154b-4b93-98e3-f952b1b634ad.png",
       description: "Deep cleaning of the inside of your dishwasher, including filters and interior surfaces.",
       services: ["Deep Clean"]
     },
