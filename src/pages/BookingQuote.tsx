@@ -1277,21 +1277,21 @@ const BookingQuote = () => {
                     
                     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                       {extrasOptions.map((extra) => (
-                        <button
+                        <div
                           key={extra.id}
-                          onClick={() => toggleExtra(extra.id)}
-                          className={`relative p-4 rounded-lg border-2 transition-all text-center h-32 flex flex-col justify-center ${
+                          className={`relative p-4 rounded-lg border-2 transition-all text-center h-32 flex flex-col justify-center cursor-pointer ${
                             selectedExtras.includes(extra.id)
                               ? "border-primary bg-primary text-white"
                               : "border-gray-200 hover:border-gray-300"
                           }`}
+                          onClick={() => toggleExtra(extra.id)}
                         >
                           <Tooltip>
-                            <TooltipTrigger 
-                              asChild
-                              onClick={(e) => e.stopPropagation()}
-                            >
-                              <button className="absolute top-2 right-2 p-1">
+                            <TooltipTrigger asChild>
+                              <button 
+                                className="absolute top-2 right-2 p-1"
+                                onClick={(e) => e.stopPropagation()}
+                              >
                                 <Info 
                                   className={`w-4 h-4 ${
                                     selectedExtras.includes(extra.id) ? 'text-white' : 'text-gray-400'
@@ -1346,7 +1346,7 @@ const BookingQuote = () => {
                             )}
                             <span className="text-sm font-medium leading-tight">{extra.name}</span>
                           </div>
-                        </button>
+                        </div>
                       ))}
                     </div>
                   </div>
