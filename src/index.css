@@ -26,7 +26,7 @@ All colors MUST be HSL.
     --muted: 210 40% 96.1%;
     --muted-foreground: 215.4 16.3% 46.9%;
 
-    --accent: 142 76% 36%;
+    --accent: 215 25% 25%;
     --accent-foreground: 0 0% 98%;
 
     --destructive: 0 84.2% 60.2%;
@@ -39,7 +39,7 @@ All colors MUST be HSL.
     --radius: 0.75rem;
 
     /* Custom design tokens */
-    --hero-gradient: linear-gradient(135deg, hsl(45 91% 51% / 0.1), hsl(142 76% 36% / 0.1));
+    --hero-gradient: linear-gradient(135deg, hsl(45 91% 51% / 0.1), hsl(215 25% 25% / 0.1));
     --service-shadow: 0 4px 20px hsl(45 91% 51% / 0.1);
     --card-hover-shadow: 0 8px 30px hsl(45 91% 51% / 0.15);
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
