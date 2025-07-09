@@ -296,21 +296,56 @@ const BookingQuote = () => {
     let basePrice = 0;
     
     // Base pricing based on service type and home size
-    if (selectedService && selectedBedrooms) {
-      const servicePricing = {
-        "General Clean": { base: 120, perBedroom: 30, perBathroom: 25 },
-        "Deep Clean": { base: 180, perBedroom: 45, perBathroom: 35 },
-        "End of Lease/Bond Clean": { base: 220, perBedroom: 55, perBathroom: 45 },
-        "Hourly Clean": { base: 50, perBedroom: 15, perBathroom: 10 }
+    if (selectedService) {
+      // Base prices for each service type
+      const basePrices = {
+        "General Clean": 129,
+        "Deep Clean": 194,
+        "End of Lease/Bond Clean": 359,
+        "Hourly Clean": 198 // Base price for 3 hours minimum
       };
       
-      const prices = servicePricing[selectedService as keyof typeof servicePricing];
-      if (prices) {
-        basePrice = prices.base + 
-          (selectedBedrooms * prices.perBedroom) + 
-          ((selectedBathrooms || 0) * prices.perBathroom) +
-          ((selectedStoreys || 1) > 1 ? 30 : 0) + // Multi-story surcharge
-          ((selectedLaundries || 0) > 0 ? 20 : 0); // Laundry surcharge
+      basePrice = basePrices[selectedService as keyof typeof basePrices] || 0;
+      
+      // For Hourly Clean, calculate based on hours (minimum 3)
+      if (selectedService === "Hourly Clean") {
+        const selectedHours = selectedBedrooms || 3; // Using selectedBedrooms for hours in hourly service
+        const additionalHours = Math.max(0, selectedHours - 3);
+        basePrice = 198 + (additionalHours * 66); // 198 for first 3 hours, 66 per additional hour
+      } else if (selectedBedrooms) {
+        // Bedroom increments for non-hourly services
+        const bedroomIncrements = {
+          "General Clean": [0, 10, 35, 45, 20, 30], // 1br, 1→2, 2→3, 3→4, 4→5, 5→6
+          "Deep Clean": [0, 10, 35, 79, 50, 30],
+          "End of Lease/Bond Clean": [0, 40, 95, 95, 160, 50]
+        };
+        
+        const increments = bedroomIncrements[selectedService as keyof typeof bedroomIncrements];
+        if (increments && selectedBedrooms > 1) {
+          // Add cumulative increments for bedrooms
+          for (let i = 2; i <= selectedBedrooms && i <= 6; i++) {
+            basePrice += increments[i - 1];
+          }
+        }
+        
+        // Storey increments (same for all non-hourly services)
+        if (selectedStoreys && selectedStoreys > 1) {
+          if (selectedStoreys === 2) {
+            basePrice += 35; // 1→2 storey
+          } else if (selectedStoreys >= 3) {
+            basePrice += 35 + 34; // 1→2 + 2→3 storey
+          }
+        }
+        
+        // Bathroom increments (same for all services): +$25 each additional bathroom
+        if (selectedBathrooms && selectedBathrooms > 1) {
+          basePrice += (selectedBathrooms - 1) * 25;
+        }
+        
+        // Laundry increments (same for all services): +$29 each additional laundry
+        if (selectedLaundries && selectedLaundries > 0) {
+          basePrice += selectedLaundries * 29;
+        }
       }
     }
 
