@@ -515,7 +515,7 @@ const Index = () => {
             </div>
             <div className="lg:order-2 space-y-4">
               <div className="flex items-center space-x-4">
-                <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center text-white font-bold text-xl">
+                <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center text-white font-bold text-xl flex-shrink-0">
                   1
                 </div>
                 <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold">Select a cleaning service type, then enter information about your home</h3>
@@ -552,7 +552,7 @@ const Index = () => {
             </div>
             <div className="lg:order-1 space-y-4">
               <div className="flex items-center space-x-4">
-                <div className="w-12 h-12 bg-gradient-to-br from-green-500 to-green-600 rounded-full flex items-center justify-center text-white font-bold text-xl">
+                <div className="w-12 h-12 bg-gradient-to-br from-green-500 to-green-600 rounded-full flex items-center justify-center text-white font-bold text-xl flex-shrink-0">
                   2
                 </div>
                 <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold">Add extras to customise your cleaning service</h3>
@@ -592,7 +592,7 @@ const Index = () => {
             </div>
             <div className="lg:order-2 space-y-4">
               <div className="flex items-center space-x-4">
-                <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full flex items-center justify-center text-white font-bold text-xl">
+                <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full flex items-center justify-center text-white font-bold text-xl flex-shrink-0">
                   3
                 </div>
                 <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold">Choose the frequency of your service</h3>
