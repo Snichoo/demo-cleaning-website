@@ -509,7 +509,6 @@ const Index = () => {
               <img 
                 src="/lovable-uploads/51bfd66f-03c3-4e8c-843d-42671edaea75.png"
                 alt="Select cleaning service type and home information"
-                className="rounded-xl shadow-lg"
               />
             </div>
             <div className="lg:order-2 space-y-4">
@@ -547,7 +546,6 @@ const Index = () => {
               <img 
                 src="/lovable-uploads/baa4bec1-bd5b-4678-984d-00ff13269a2c.png"
                 alt="Add extras to customise your cleaning service"
-                className="rounded-xl shadow-lg"
               />
             </div>
             <div className="lg:order-1 space-y-4">
@@ -588,7 +586,6 @@ const Index = () => {
               <img 
                 src="/lovable-uploads/15553218-5030-4e0b-b103-7be9df46663b.png"
                 alt="Choose the frequency of your service"
-                className="rounded-xl shadow-lg"
               />
             </div>
             <div className="lg:order-2 space-y-4">
