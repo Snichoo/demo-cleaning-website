@@ -826,12 +826,27 @@ const BookingQuote = () => {
 
   return (
     <TooltipProvider>
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-gray-50 overflow-x-hidden">
       <div className="bg-white shadow-sm">
         <Header />
       </div>
 
-      <div className="container mx-auto px-4 py-8 pt-24">
+      {/* Fixed Order Summary for Mobile */}
+      <div className="lg:hidden fixed top-16 left-0 right-0 z-40 bg-teal-600 text-white shadow-lg">
+        <div className="px-4 py-3">
+          <div className="flex justify-between items-center">
+            <div>
+              <h3 className="font-semibold text-sm">Order Summary</h3>
+              <p className="text-xs opacity-90">See details ▼</p>
+            </div>
+            <div className="text-right">
+              <div className="text-lg font-bold">$ {pricing.total.toFixed(2)}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="container mx-auto px-4 py-8 pt-32 lg:pt-24 max-w-7xl">
         <div className="grid lg:grid-cols-3 gap-8">
           {/* Main Content */}
           <div className="lg:col-span-2">
@@ -850,43 +865,22 @@ const BookingQuote = () => {
               </div>
 
               {/* Progress Steps */}
-              <div className="flex items-center mb-8 overflow-x-auto">
-                <div className="flex items-center min-w-max">
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold ${
-                    currentStep >= 1 ? "bg-primary text-white" : "bg-gray-300 text-gray-600"
-                  }`}>
-                    1
-                  </div>
-                  <div className="w-12 h-0.5 bg-gray-300 mx-2"></div>
-                </div>
-                <div className="flex items-center min-w-max">
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold ${
-                    currentStep >= 2 ? "bg-primary text-white" : "bg-gray-300 text-gray-600"
-                  }`}>
-                    2
-                  </div>
-                  <div className="w-12 h-0.5 bg-gray-300 mx-2"></div>
-                </div>
-                <div className="flex items-center min-w-max">
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold ${
-                    currentStep >= 3 ? "bg-primary text-white" : "bg-gray-300 text-gray-600"
-                  }`}>
-                    3
-                  </div>
-                  <div className="w-12 h-0.5 bg-gray-300 mx-2"></div>
-                </div>
-                <div className="flex items-center min-w-max">
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold ${
-                    currentStep >= 4 ? "bg-primary text-white" : "bg-gray-300 text-gray-600"
-                  }`}>
-                    4
-                  </div>
-                  <div className="w-12 h-0.5 bg-gray-300 mx-2"></div>
-                </div>
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold ${
-                  currentStep >= 5 ? "bg-primary text-white" : "bg-gray-300 text-gray-600"
-                }`}>
-                  5
+              <div className="mb-8">
+                <div className="flex justify-between items-center max-w-md mx-auto">
+                  {[1, 2, 3, 4, 5].map((step, index) => (
+                    <div key={step} className="flex items-center flex-1">
+                      <div className={`w-6 h-6 md:w-8 md:h-8 rounded-full flex items-center justify-center text-xs md:text-sm font-semibold ${
+                        currentStep >= step ? "bg-primary text-white" : "bg-gray-300 text-gray-600"
+                      }`}>
+                        {step}
+                      </div>
+                      {index < 4 && (
+                        <div className={`flex-1 h-0.5 mx-1 md:mx-2 ${
+                          currentStep > step ? "bg-primary" : "bg-gray-300"
+                        }`}></div>
+                      )}
+                    </div>
+                  ))}
                 </div>
               </div>
 
@@ -966,11 +960,11 @@ const BookingQuote = () => {
                         <p>This will ensure your quote is accurate.</p>
                       </div>
 
-                      <div className="grid grid-cols-2 gap-8">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
                         {/* Bedrooms */}
                         <div>
                           <h4 className="font-medium mb-3">Bedrooms</h4>
-                          <div className="flex gap-2">
+                          <div className="flex gap-3 flex-wrap">
                             {[1, 2, 3, 4, 5, 6].map((num) => (
                               <button
                                 key={num}
@@ -978,7 +972,7 @@ const BookingQuote = () => {
                                   setSelectedBedrooms(num);
                                   setShowValidationErrors(false);
                                 }}
-                                className={`w-10 h-10 rounded border-2 font-medium transition-all ${
+                                className={`w-12 h-12 md:w-14 md:h-14 rounded-lg border-2 font-medium transition-all ${
                                   selectedBedrooms === num
                                     ? "border-primary bg-primary text-white"
                                     : showValidationErrors && !selectedBedrooms
@@ -995,7 +989,7 @@ const BookingQuote = () => {
                         {/* Storeys */}
                         <div>
                           <h4 className="font-medium mb-3">Storeys</h4>
-                          <div className="flex gap-2">
+                          <div className="flex gap-3 flex-wrap">
                             {[1, 2, 3].map((num) => (
                               <button
                                 key={num}
@@ -1003,7 +997,7 @@ const BookingQuote = () => {
                                   setSelectedStoreys(num);
                                   setShowValidationErrors(false);
                                 }}
-                                className={`w-10 h-10 rounded border-2 font-medium transition-all ${
+                                className={`w-12 h-12 md:w-14 md:h-14 rounded-lg border-2 font-medium transition-all ${
                                   selectedStoreys === num
                                     ? "border-primary bg-primary text-white"
                                     : showValidationErrors && !selectedStoreys
@@ -1020,7 +1014,7 @@ const BookingQuote = () => {
                         {/* Bathrooms */}
                         <div>
                           <h4 className="font-medium mb-3">Bathrooms</h4>
-                          <div className="flex gap-2">
+                          <div className="flex gap-3 flex-wrap">
                             {[1, 2, 3, 4, 5, 6].map((num) => (
                               <button
                                 key={num}
@@ -1028,7 +1022,7 @@ const BookingQuote = () => {
                                   setSelectedBathrooms(num);
                                   setShowValidationErrors(false);
                                 }}
-                                className={`w-10 h-10 rounded border-2 font-medium transition-all ${
+                                className={`w-12 h-12 md:w-14 md:h-14 rounded-lg border-2 font-medium transition-all ${
                                   selectedBathrooms === num
                                     ? "border-primary bg-primary text-white"
                                     : showValidationErrors && !selectedBathrooms
@@ -1045,7 +1039,7 @@ const BookingQuote = () => {
                         {/* Laundries */}
                         <div>
                           <h4 className="font-medium mb-3">Laundries</h4>
-                          <div className="flex gap-2">
+                          <div className="flex gap-3 flex-wrap">
                             {[0, 1, 2].map((num) => (
                               <button
                                 key={num}
@@ -1053,7 +1047,7 @@ const BookingQuote = () => {
                                   setSelectedLaundries(num);
                                   setShowValidationErrors(false);
                                 }}
-                                className={`w-10 h-10 rounded border-2 font-medium transition-all ${
+                                className={`w-12 h-12 md:w-14 md:h-14 rounded-lg border-2 font-medium transition-all ${
                                   selectedLaundries === num
                                     ? "border-primary bg-primary text-white"
                                     : showValidationErrors && selectedLaundries === null
