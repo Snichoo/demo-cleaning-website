@@ -388,8 +388,8 @@ const BookingQuote = () => {
       extrasPrice,
       subtotal: Math.round(subtotal * 100) / 100,
       gst: Math.round(gst * 100) / 100,
-      total: Math.round(total * 100) / 100,
-      totalCents: Math.round(total * 100),
+      total: Math.ceil(total), // Always round up to nearest dollar
+      totalCents: Math.ceil(total) * 100,
       discountPercentage,
       discountAmount: Math.round(discountAmount * 100) / 100
     };
