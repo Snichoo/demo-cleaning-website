@@ -19,6 +19,9 @@ const Header = () => {
             <Link to="/faq" className="text-base text-foreground hover:text-primary transition-colors">
               FAQ & Checklists
             </Link>
+            <Link to="/contact" className="text-base text-foreground hover:text-primary transition-colors">
+              Contact
+            </Link>
             <a 
               href="tel:+61234567890" 
               className="flex items-center space-x-2 text-base text-foreground hover:text-primary transition-colors"
@@ -73,15 +76,22 @@ const Header = () => {
           </button>
         </div>
 
-        {/* Mobile Menu - Only FAQ */}
+        {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <nav className="md:hidden mt-4 pb-4 border-t border-border pt-4">
+          <nav className="md:hidden mt-4 pb-4 border-t border-border pt-4 space-y-3">
             <Link 
               to="/faq" 
               className="block text-base text-foreground hover:text-primary transition-colors"
               onClick={() => setIsMobileMenuOpen(false)}
             >
               FAQ & Checklists
+            </Link>
+            <Link 
+              to="/contact" 
+              className="block text-base text-foreground hover:text-primary transition-colors"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              Contact
             </Link>
           </nav>
         )}
