@@ -219,8 +219,8 @@ const Index = () => {
       </section>
 
       {/* Google Reviews Carousel */}
-      <section className="bg-secondary/30 py-8 sm:py-12">
-        <div className="container mx-auto px-4">
+      <section className="bg-secondary/30 py-8 sm:py-12 overflow-x-hidden" style={{ touchAction: 'pan-y pinch-zoom' }}>
+        <div className="container mx-auto px-4 overflow-x-hidden">
           <div className="flex flex-col sm:flex-row items-start gap-4 sm:gap-8">
             {/* Left side - Rating info */}
             <div className="flex-shrink-0 text-center w-full sm:w-auto">
@@ -244,8 +244,8 @@ const Index = () => {
             
             {/* Right side - Reviews carousel */}
             <div className="flex-1">
-              <div className="relative overflow-hidden">
-                <div className="flex animate-slide-infinite gap-3 sm:gap-4 pointer-events-none select-none" style={{ touchAction: 'none' }}>
+              <div className="relative overflow-hidden" style={{ touchAction: 'pan-y pinch-zoom' }}>
+                <div className="flex animate-slide-infinite gap-3 sm:gap-4 will-change-transform">
                   {/* First set of reviews */}
                   {reviews.map((review, index) => (
                     <div key={index} className="flex-shrink-0 w-64 sm:w-72">
