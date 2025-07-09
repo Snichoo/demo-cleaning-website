@@ -494,72 +494,128 @@ const Index = () => {
       </section>
 
       {/* How It Works Section */}
-      <section className="container mx-auto px-4 py-16">
-        <h2 className="text-4xl lg:text-5xl font-bold text-center mb-4">Create a Quote & Book Online</h2>
-        <p className="text-lg text-muted-foreground text-center mb-12 max-w-3xl mx-auto">
-          Get your customized cleaning quote and book our professional services in just a few simple steps
-        </p>
-        
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {/* Step 1: Quote */}
-          <Card className="text-center p-8 hover:shadow-card-hover transition-all duration-300 transform hover:-translate-y-2 border-2 hover:border-primary/20">
-            <CardContent className="p-0">
-              <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-6">
-                <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
-              </div>
-              <h3 className="text-2xl font-bold mb-4 text-primary">1. Quote</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                First, get a customised quote for cleaning services in Sydney with our online booking form.
-              </p>
-            </CardContent>
-          </Card>
+      <section className="container mx-auto px-4 py-12 sm:py-16">
+        <div className="text-center mb-12">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold mb-6">How it Works</h2>
+          <p className="text-base sm:text-lg text-muted-foreground max-w-4xl mx-auto leading-relaxed">
+            When you book your cleaning service in Sydney online, our system calculates the size of your home using the number of bedrooms and bathrooms. You can then customise your service with optional extras and we&apos;ll estimate the amount of work required.
+          </p>
+        </div>
 
-          {/* Step 2: Match */}
-          <Card className="text-center p-8 hover:shadow-card-hover transition-all duration-300 transform hover:-translate-y-2 border-2 hover:border-primary/20">
-            <CardContent className="p-0">
-              <div className="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
-                <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                </svg>
+        <div className="space-y-16">
+          {/* Step 1 */}
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            <div className="lg:order-1">
+              <img 
+                src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80"
+                alt="Person using laptop to select cleaning service"
+                className="w-full h-64 sm:h-80 lg:h-96 object-cover rounded-xl shadow-lg"
+              />
+            </div>
+            <div className="lg:order-2 space-y-4">
+              <div className="flex items-center space-x-4">
+                <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center text-white font-bold text-xl">
+                  1
+                </div>
+                <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold">Select a cleaning service type, then enter information about your home</h3>
               </div>
-              <h3 className="text-2xl font-bold mb-4 text-primary">2. Match</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                Complete your booking and we'll match you with experienced, professional cleaners.
-              </p>
-            </CardContent>
-          </Card>
+              
+              <Accordion type="single" collapsible className="w-full">
+                <AccordionItem value="item-1">
+                  <AccordionTrigger className="text-left text-primary hover:text-primary/80">
+                    We use this information to estimate the overall size of the property (read more)
+                  </AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground space-y-4">
+                    <p>
+                      First, select the type of service you need, then enter information like the number of bedrooms and bathrooms in your home so we can estimate the overall size of the property. Please also let us know if you have a laundry and how many stories the property has.
+                    </p>
+                    <p>
+                      For an accurate quote, please add another &apos;bathroom&apos; if you also have a separate toilet (powder room). Also, add an extra &apos;bedroom&apos; if you have a study/office/rumpus room etc.
+                    </p>
+                    <p>
+                      Following these instructions will help us to more accurately calculate the overall size of your home so we can give it a thorough clean.
+                    </p>
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            </div>
+          </div>
 
-          {/* Step 3: Pay */}
-          <Card className="text-center p-8 hover:shadow-card-hover transition-all duration-300 transform hover:-translate-y-2 border-2 hover:border-primary/20">
-            <CardContent className="p-0">
-              <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-6">
-                <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                </svg>
+          {/* Step 2 */}
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            <div className="lg:order-2">
+              <img 
+                src="https://images.unsplash.com/photo-1721322800607-8c38375eef04?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80"
+                alt="Clean modern living room"
+                className="w-full h-64 sm:h-80 lg:h-96 object-cover rounded-xl shadow-lg"
+              />
+            </div>
+            <div className="lg:order-1 space-y-4">
+              <div className="flex items-center space-x-4">
+                <div className="w-12 h-12 bg-gradient-to-br from-green-500 to-green-600 rounded-full flex items-center justify-center text-white font-bold text-xl">
+                  2
+                </div>
+                <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold">Add extras to customise your cleaning service</h3>
               </div>
-              <h3 className="text-2xl font-bold mb-4 text-primary">3. Pay</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                Payments processed securely and automatically after your cleaning service is complete.
-              </p>
-            </CardContent>
-          </Card>
+              
+              <Accordion type="single" collapsible className="w-full">
+                <AccordionItem value="item-2">
+                  <AccordionTrigger className="text-left text-primary hover:text-primary/80">
+                    Need more than a general clean or a basic bond cleaning service? (read more)
+                  </AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground space-y-4">
+                    <p>
+                      If you need to add anything on top of our general apartment or house cleaning service, or bond cleaning service, simply select the extras you need.
+                    </p>
+                    <p>
+                      You can choose from oven cleaning, fridge interior cleaning, window cleaning, blind cleaning, balcony cleaning, changing of bedsheets, carpet steam cleaning, and many more.
+                    </p>
+                    <p>
+                      If you need an end of lease cleaning service, make sure you check your rental agreement to determine which extras you&apos;ll need to have done in order to get your bond back.
+                    </p>
+                    <p>
+                      If you need something that&apos;s not shown in the extras section, simply contact us and we can process the booking for you (e.g. post construction or post renovation cleaning).
+                    </p>
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            </div>
+          </div>
 
-          {/* Step 4: Review */}
-          <Card className="text-center p-8 hover:shadow-card-hover transition-all duration-300 transform hover:-translate-y-2 border-2 hover:border-primary/20">
-            <CardContent className="p-0">
-              <div className="w-16 h-16 bg-gradient-to-br from-orange-500 to-orange-600 rounded-full flex items-center justify-center mx-auto mb-6">
-                <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.196-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
-                </svg>
+          {/* Step 3 */}
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            <div className="lg:order-1">
+              <img 
+                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80"
+                alt="Laptop showing booking frequency options"
+                className="w-full h-64 sm:h-80 lg:h-96 object-cover rounded-xl shadow-lg"
+              />
+            </div>
+            <div className="lg:order-2 space-y-4">
+              <div className="flex items-center space-x-4">
+                <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full flex items-center justify-center text-white font-bold text-xl">
+                  3
+                </div>
+                <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold">Choose the frequency of your service</h3>
               </div>
-              <h3 className="text-2xl font-bold mb-4 text-primary">4. Review</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                Provide feedback to us and your cleaners for continuous improvement.
-              </p>
-            </CardContent>
-          </Card>
+              
+              <Accordion type="single" collapsible className="w-full">
+                <AccordionItem value="item-3">
+                  <AccordionTrigger className="text-left text-primary hover:text-primary/80">
+                    Choose a once-off clean or get discounts for recurring cleans (read more)
+                  </AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground space-y-4">
+                    <p>
+                      Once-off home cleaning services are charged at full price but regular cleans get you a discount for being a loyal customer.
+                    </p>
+                    <p className="font-semibold text-accent">
+                      Get 20% off weekly home cleaning or 15% off fortnightly home cleaning!
+                    </p>
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            </div>
+          </div>
         </div>
       </section>
 
