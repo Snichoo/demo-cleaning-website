@@ -166,7 +166,7 @@ const Index = () => {
               </div>
             </div>
             
-            <div className="relative lg:justify-self-end mt-8 lg:mt-0 hidden sm:block">
+            <div className="relative lg:justify-self-end mt-8 lg:mt-0 hidden lg:block">
               {/* Decorative elements - hidden on mobile */}
               <div className="absolute -top-8 -right-8 w-32 h-32 bg-white/10 rounded-full blur-3xl hidden sm:block"></div>
               <div className="absolute -bottom-8 -left-8 w-24 h-24 bg-accent/20 rounded-full blur-2xl hidden sm:block"></div>
