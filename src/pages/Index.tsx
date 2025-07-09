@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import {
+import { 
   Accordion,
   AccordionContent,
   AccordionItem,
@@ -9,9 +9,7 @@ import {
 } from "@/components/ui/accordion";
 import { Star, Check, X, Plus } from "lucide-react";
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import Header from "@/components/Header";
-import Footer from "@/components/Footer";
 
 // Import images
 import heroImage from "/lovable-uploads/f95aaec9-9081-472d-8441-55ad3aa6ff51.png";
@@ -45,7 +43,7 @@ const Index = () => {
     },
     { 
       name: "Sonia Sofat", 
-      text: "Very easy and smooth booking process. The end of lease clean was fantastic and done to a high standard and...",
+      text: "Very easy and smooth booking process. The end of lease clean was fantastic and done to a high standard and...", 
       rating: 5,
       date: "04/10/2024",
       avatar: "S",
@@ -65,7 +63,7 @@ const Index = () => {
     },
     { 
       name: "Michael Chen", 
-      text: "Absolutely fantastic service! They left my home spotless and the staff were very professional.",
+      text: "Absolutely fantastic service! They left my home spotless and the staff were very professional.", 
       rating: 5,
       date: "28/09/2024",
       avatar: "M",
@@ -75,7 +73,7 @@ const Index = () => {
     },
     { 
       name: "Sarah Williams", 
-      text: "Best cleaning service in Sydney. Great value for money and attention to detail is amazing.",
+      text: "Best cleaning service in Sydney. Great value for money and attention to detail is amazing.", 
       rating: 5,
       date: "22/09/2024",
       avatar: "S",
@@ -160,8 +158,8 @@ const Index = () => {
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 sm:gap-6">
-                <Button size="lg" className="text-lg sm:text-2xl lg:text-5xl px-8 sm:px-12 lg:px-20 py-4 sm:py-6 lg:py-12 bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-all duration-300 shadow-2xl font-bold rounded-xl sm:rounded-2xl border-2 sm:border-4 border-orange-400" asChild>
-                  <Link to="/booking">Get Your Quote</Link>
+                <Button size="lg" className="text-lg sm:text-2xl lg:text-5xl px-8 sm:px-12 lg:px-20 py-4 sm:py-6 lg:py-12 bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-all duration-300 shadow-2xl font-bold rounded-xl sm:rounded-2xl border-2 sm:border-4 border-orange-400">
+                  Get Your Quote
                 </Button>
               </div>
             </div>
@@ -288,7 +286,7 @@ const Index = () => {
                       </Card>
                     </div>
                   ))}
-                  {/* Duplicate sets for seamless loop */}
+                  {/* Second set for seamless loop */}
                   {reviews.map((review, index) => (
                     <div key={`duplicate-${index}`} className="flex-shrink-0 w-64 sm:w-72">
                       <Card className="p-3 sm:p-4 h-full shadow-sm border border-gray-200">
@@ -380,29 +378,27 @@ const Index = () => {
         <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-center mb-8 sm:mb-12">Our Services</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {services.map((service, index) => (
-            <Link key={index} to="/booking">
-              <Card className="relative overflow-hidden hover:shadow-card-hover transition-all duration-300 transform hover:-translate-y-2 cursor-pointer">
-                {service.isRecommended && (
-                  <Badge className="absolute top-2 sm:top-4 right-2 sm:right-4 z-10 bg-gradient-to-r from-orange-500 to-red-500 text-white text-xs sm:text-lg px-2 sm:px-4 py-1 sm:py-2 font-bold shadow-lg animate-pulse">
-                    🔥 RECOMMENDED
-                  </Badge>
-                )}
-                <div className="relative h-40 sm:h-48 overflow-hidden">
-                  <img 
-                    src={service.image} 
-                    alt={service.title}
-                    className="w-full h-full object-cover object-[center_20%] transition-transform duration-300 hover:scale-105"
-                  />
+            <Card key={index} className="relative overflow-hidden hover:shadow-card-hover transition-all duration-300 transform hover:-translate-y-2">
+              {service.isRecommended && (
+                <Badge className="absolute top-2 sm:top-4 right-2 sm:right-4 z-10 bg-gradient-to-r from-orange-500 to-red-500 text-white text-xs sm:text-lg px-2 sm:px-4 py-1 sm:py-2 font-bold shadow-lg animate-pulse">
+                  🔥 RECOMMENDED
+                </Badge>
+              )}
+              <div className="relative h-40 sm:h-48 overflow-hidden">
+                <img 
+                  src={service.image} 
+                  alt={service.title}
+                  className="w-full h-full object-cover object-[center_20%] transition-transform duration-300 hover:scale-105"
+                />
+              </div>
+              <CardContent className="p-4 sm:p-6">
+                <h3 className="text-lg sm:text-xl lg:text-2xl font-semibold mb-2 sm:mb-3">{service.title}</h3>
+                <p className="text-sm sm:text-base lg:text-lg text-muted-foreground mb-3 sm:mb-4">{service.description}</p>
+                <div className="flex justify-between items-center">
+                  <span className="text-lg sm:text-xl font-bold text-primary">{service.price}</span>
                 </div>
-                <CardContent className="p-4 sm:p-6">
-                  <h3 className="text-lg sm:text-xl lg:text-2xl font-semibold mb-2 sm:mb-3">{service.title}</h3>
-                  <p className="text-sm sm:text-base lg:text-lg text-muted-foreground mb-3 sm:mb-4">{service.description}</p>
-                  <div className="flex justify-between items-center">
-                    <span className="text-lg sm:text-xl font-bold text-primary">{service.price}</span>
-                  </div>
-                </CardContent>
-              </Card>
-            </Link>
+              </CardContent>
+            </Card>
           ))}
         </div>
       </section>
@@ -491,72 +487,636 @@ const Index = () => {
             Create a customised quote for your cleaning service,<br className="hidden sm:block" />
             <span className="sm:hidden"> </span>then book it online instantly!
           </h2>
-          <Button size="lg" className="text-base sm:text-xl px-6 sm:px-8 py-3 sm:py-4 bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-lg" asChild>
-            <Link to="/booking">Get Your Free Quote Now</Link>
+          <Button size="lg" className="text-base sm:text-xl px-6 sm:px-8 py-3 sm:py-4 bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-lg">
+            Get Your Free Quote Now
           </Button>
         </div>
       </section>
 
-      {/* How It Works Section and remaining content */}
-      <section id="how-it-works" className="container mx-auto px-4 py-12 sm:py-16">
-        <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-center mb-8 sm:mb-12">How It Works</h2>
-        <div className="max-w-4xl mx-auto space-y-6 sm:space-y-10">
-          <Accordion type="single" collapsible>
-            <AccordionItem value="step1">
-              <AccordionTrigger>Step 1: Choose Your Service</AccordionTrigger>
-              <AccordionContent>
-                Select from our range of cleaning services including general home cleaning, deep cleaning, or end of lease cleaning.
-              </AccordionContent>
-            </AccordionItem>
-            <AccordionItem value="step2">
-              <AccordionTrigger>Step 2: Customize Your Quote</AccordionTrigger>
-              <AccordionContent>
-                Use our online form to specify your cleaning needs, home size, and preferred date to get a personalized quote.
-              </AccordionContent>
-            </AccordionItem>
-            <AccordionItem value="step3">
-              <AccordionTrigger>Step 3: Book Online</AccordionTrigger>
-              <AccordionContent>
-                Confirm your booking instantly through our secure online system and receive confirmation via email.
-              </AccordionContent>
-            </AccordionItem>
-            <AccordionItem value="step4">
-              <AccordionTrigger>Step 4: Enjoy a Spotless Home</AccordionTrigger>
-              <AccordionContent>
-                Our professional cleaners will arrive on time and deliver exceptional cleaning services to your satisfaction.
-              </AccordionContent>
-            </AccordionItem>
-          </Accordion>
+      {/* How It Works Section */}
+      <section className="container mx-auto px-4 py-12 sm:py-16">
+        <div className="text-center mb-12">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold mb-6">How it Works</h2>
+          <p className="text-base sm:text-lg text-muted-foreground max-w-4xl mx-auto leading-relaxed">
+            When you book your cleaning service in Sydney online, our system calculates the size of your home using the number of bedrooms and bathrooms. You can then customise your service with optional extras and we&apos;ll estimate the amount of work required.
+          </p>
+        </div>
+
+        <div className="space-y-16">
+          {/* Step 1 */}
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            <div className="lg:order-1">
+              <img 
+                src="/lovable-uploads/51bfd66f-03c3-4e8c-843d-42671edaea75.png"
+                alt="Select cleaning service type and home information"
+              />
+            </div>
+            <div className="lg:order-2 space-y-4">
+              <div className="flex items-center space-x-4">
+                <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center text-white font-bold text-xl">
+                  1
+                </div>
+                <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold">Select a cleaning service type, then enter information about your home</h3>
+              </div>
+              
+              <Accordion type="single" collapsible className="w-full">
+                <AccordionItem value="item-1">
+                  <AccordionTrigger className="text-left text-primary hover:text-primary/80">
+                    We use this information to estimate the overall size of the property (read more)
+                  </AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground space-y-4">
+                    <p>
+                      First, select the type of service you need, then enter information like the number of bedrooms and bathrooms in your home so we can estimate the overall size of the property. Please also let us know if you have a laundry and how many stories the property has.
+                    </p>
+                    <p>
+                      For an accurate quote, please add another &apos;bathroom&apos; if you also have a separate toilet (powder room). Also, add an extra &apos;bedroom&apos; if you have a study/office/rumpus room etc.
+                    </p>
+                    <p>
+                      Following these instructions will help us to more accurately calculate the overall size of your home so we can give it a thorough clean.
+                    </p>
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            </div>
+          </div>
+
+          {/* Step 2 */}
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            <div className="lg:order-2">
+              <img 
+                src="/lovable-uploads/baa4bec1-bd5b-4678-984d-00ff13269a2c.png"
+                alt="Add extras to customise your cleaning service"
+              />
+            </div>
+            <div className="lg:order-1 space-y-4">
+              <div className="flex items-center space-x-4">
+                <div className="w-12 h-12 bg-gradient-to-br from-green-500 to-green-600 rounded-full flex items-center justify-center text-white font-bold text-xl">
+                  2
+                </div>
+                <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold">Add extras to customise your cleaning service</h3>
+              </div>
+              
+              <Accordion type="single" collapsible className="w-full">
+                <AccordionItem value="item-2">
+                  <AccordionTrigger className="text-left text-primary hover:text-primary/80">
+                    Need more than a general clean or a basic bond cleaning service? (read more)
+                  </AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground space-y-4">
+                    <p>
+                      If you need to add anything on top of our general apartment or house cleaning service, or bond cleaning service, simply select the extras you need.
+                    </p>
+                    <p>
+                      You can choose from oven cleaning, fridge interior cleaning, window cleaning, blind cleaning, balcony cleaning, changing of bedsheets, carpet steam cleaning, and many more.
+                    </p>
+                    <p>
+                      If you need an end of lease cleaning service, make sure you check your rental agreement to determine which extras you&apos;ll need to have done in order to get your bond back.
+                    </p>
+                    <p>
+                      If you need something that&apos;s not shown in the extras section, simply contact us and we can process the booking for you (e.g. post construction or post renovation cleaning).
+                    </p>
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            </div>
+          </div>
+
+          {/* Step 3 */}
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            <div className="lg:order-1">
+              <img 
+                src="/lovable-uploads/cc97b284-dba5-4965-bf06-529d64828341.png"
+                alt="Choose the frequency of your service"
+              />
+            </div>
+            <div className="lg:order-2 space-y-4">
+              <div className="flex items-center space-x-4">
+                <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full flex items-center justify-center text-white font-bold text-xl">
+                  3
+                </div>
+                <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold">Choose the frequency of your service</h3>
+              </div>
+              
+              <Accordion type="single" collapsible className="w-full">
+                <AccordionItem value="item-3">
+                  <AccordionTrigger className="text-left text-primary hover:text-primary/80">
+                    Choose a once-off clean or get discounts for recurring cleans (read more)
+                  </AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground space-y-4">
+                    <p>
+                      Once-off home cleaning services are charged at full price but regular cleans get you a discount for being a loyal customer.
+                    </p>
+                    <p className="font-semibold text-accent">
+                      Get 20% off weekly home cleaning or 15% off fortnightly home cleaning!
+                    </p>
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Service Areas Section */}
-      <section id="service-areas" className="bg-secondary/20 py-12 sm:py-16">
-        <div className="container mx-auto px-4">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-center mb-8 sm:mb-12">Service Areas</h2>
-          <div className="max-w-4xl mx-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-6 text-center text-muted-foreground">
-            {serviceAreas.map((area, index) => (
-              <div key={index} className="bg-white rounded-lg shadow p-4 font-semibold text-primary-foreground">
-                {area}
+      {/* General Home Cleaning Section */}
+      <section className="container mx-auto px-4 py-16">
+          <div className="max-w-4xl mx-auto text-center">
+            <h2 className="text-4xl lg:text-5xl font-bold mb-6">General Home Cleaning</h2>
+            <p className="text-2xl text-muted-foreground mb-16 font-medium">
+              All general residential cleaning services in Sydney include the following:
+            </p>
+          
+            {/* Simple Grid Layout */}
+            <div className="grid md:grid-cols-2 gap-12 mb-16 text-left">
+              <div className="space-y-8">
+                <div className="bg-card p-8 rounded-xl shadow-sm border">
+                  <h3 className="text-2xl font-bold mb-4 text-primary flex items-center">
+                    <div className="w-2 h-8 bg-primary rounded-full mr-4"></div>
+                    Kitchen
+                  </h3>
+                  <p className="text-lg text-muted-foreground leading-relaxed">
+                    Clean stove and oven exteriors, sanitise splash-back and bench-top, stack dishwasher, clean sinks and taps, wipe down cabinet and appliance exteriors, clean microwave, and mop floor.
+                  </p>
+                </div>
+                
+                <div className="bg-card p-8 rounded-xl shadow-sm border">
+                  <h3 className="text-2xl font-bold mb-4 text-primary flex items-center">
+                    <div className="w-2 h-8 bg-primary rounded-full mr-4"></div>
+                    Bedrooms & Living Areas
+                  </h3>
+                  <p className="text-lg text-muted-foreground leading-relaxed">
+                    Tidy beds, dust and wipe down furniture, dust and dry wipe electronics, tidy up shoes, toys and clothing, clean floors.
+                  </p>
+                </div>
               </div>
+              
+              <div className="space-y-8">
+                <div className="bg-card p-8 rounded-xl shadow-sm border">
+                  <h3 className="text-2xl font-bold mb-4 text-primary flex items-center">
+                    <div className="w-2 h-8 bg-primary rounded-full mr-4"></div>
+                    Bathrooms & Laundry
+                  </h3>
+                  <p className="text-lg text-muted-foreground leading-relaxed">
+                    Clean and sanitise bathtub, shower, shower screen, and recess, scrub and sanitise toilets, polish sinks and taps, clean mirrors and cabinet exteriors, mop and sanitise floor.
+                  </p>
+                </div>
+                
+                <div className="bg-card p-8 rounded-xl shadow-sm border">
+                  <h3 className="text-2xl font-bold mb-4 text-primary flex items-center">
+                    <div className="w-2 h-8 bg-primary rounded-full mr-4"></div>
+                    All Rooms
+                  </h3>
+                  <p className="text-lg text-muted-foreground leading-relaxed">
+                    Dusting, vacuuming carpets, sweeping and mopping floorboards and tiles, clean mirrors, and empty rubbish bins.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+          {/* Optional Extras - Simple List */}
+          <div className="border-t pt-16">
+            <h3 className="text-3xl font-bold mb-8 text-primary">Optional Extras</h3>
+            <p className="text-lg text-muted-foreground mb-8">
+              Add extras and customise your cleaning service to meet your needs:
+            </p>
+            
+            <div className="grid md:grid-cols-2 gap-6 text-left max-w-5xl mx-auto">
+              <div className="border-l-4 border-primary pl-4 py-3">
+                <h4 className="font-bold text-lg text-primary mb-2">Deep Cleaning</h4>
+                <p className="text-muted-foreground">
+                  For properties that need a bit of extra attention, our home cleaners will remove built-up dust, and scrub mineral deposits or mould.
+                </p>
+              </div>
+              
+              <div className="border-l-4 border-primary pl-4 py-3">
+                <h4 className="font-bold text-lg text-primary mb-2">Oven Cleaning</h4>
+                <p className="text-muted-foreground">
+                  Need the oven cleaned? We can clean the inside of the oven, including the oven trays and oven racks.
+                </p>
+              </div>
+              
+              <div className="border-l-4 border-primary pl-4 py-3">
+                <h4 className="font-bold text-lg text-primary mb-2">Changing Bedsheets</h4>
+                <p className="text-muted-foreground">
+                  Want your cleaners to change your bedsheets too? No worries, there's an extra for that too.
+                </p>
+              </div>
+              
+              <div className="border-l-4 border-primary pl-4 py-3">
+                <h4 className="font-bold text-lg text-primary mb-2">Sliding Glass Doors</h4>
+                <p className="text-muted-foreground">
+                  If you need window cleaning, then you may also need cleaning of glass doors.
+                </p>
+              </div>
+              
+              <div className="border-l-4 border-primary pl-4 py-3">
+                <h4 className="font-bold text-lg text-primary mb-2">Window Interiors</h4>
+                <p className="text-muted-foreground">
+                  Streak-free cleaning of window interiors, tracks, and windows sills. Add interiors and exteriors of glass doors as well if required.
+                </p>
+              </div>
+              
+              <div className="border-l-4 border-primary pl-4 py-3">
+                <h4 className="font-bold text-lg text-primary mb-2">Blind Cleaning</h4>
+                <p className="text-muted-foreground">
+                  Got blinds on your windows that need to be cleaned? Simply add the blind cleaning extra to your domestic cleaning service and tell us how many blinds you have.
+                </p>
+              </div>
+              
+              <div className="border-l-4 border-primary pl-4 py-3">
+                <h4 className="font-bold text-lg text-primary mb-2">Balcony/Deck/Patio Cleaning</h4>
+                <p className="text-muted-foreground">
+                  Got a balcony, deck, patio, or veranda? Customise your service and we can clean that for you too.
+                </p>
+              </div>
+              
+              <div className="border-l-4 border-primary pl-4 py-3">
+                <h4 className="font-bold text-lg text-primary mb-2">Garage Sweep & Tidy</h4>
+                <p className="text-muted-foreground">
+                  Feel like spring cleaning your home? Our domestic cleaners can even sweep out and tidy your garage.
+                </p>
+              </div>
+            </div>
+            
+            {/* Quote Button */}
+            <div className="text-center mt-12">
+              <Button size="lg" className="text-2xl px-12 py-6 bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-xl">
+                Quote Me
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* End of Lease Cleaning Section */}
+      <section className="bg-secondary/20 py-16">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto text-center">
+            <h2 className="text-4xl lg:text-5xl font-bold mb-6">End of Lease (Bond) Cleaning</h2>
+            <p className="text-2xl text-muted-foreground mb-16 font-medium">
+              Our bond cleaning AKA end of lease cleaning service will include the following:
+            </p>
+            
+            {/* Main Services Grid */}
+            <div className="grid md:grid-cols-2 gap-12 mb-16 text-left">
+              <div className="space-y-8">
+                <div className="bg-card p-8 rounded-xl shadow-sm border">
+                  <h3 className="text-2xl font-bold mb-4 text-primary flex items-center">
+                    <div className="w-2 h-8 bg-primary rounded-full mr-4"></div>
+                    Kitchen
+                  </h3>
+                  <p className="text-lg text-muted-foreground leading-relaxed">
+                    Thorough cleaning of kitchens, including sinks, taps, benches, splashback, stove, range hood, and cupboards.
+                  </p>
+                </div>
+                
+                <div className="bg-card p-8 rounded-xl shadow-sm border">
+                  <h3 className="text-2xl font-bold mb-4 text-primary flex items-center">
+                    <div className="w-2 h-8 bg-primary rounded-full mr-4"></div>
+                    Oven Cleaning
+                  </h3>
+                  <p className="text-lg text-muted-foreground leading-relaxed">
+                    The inside of the oven will be cleaned, including the oven trays and oven racks.
+                  </p>
+                </div>
+                
+                <div className="bg-card p-8 rounded-xl shadow-sm border">
+                  <h3 className="text-2xl font-bold mb-4 text-primary flex items-center">
+                    <div className="w-2 h-8 bg-primary rounded-full mr-4"></div>
+                    Windows Interiors and Glass Doors
+                  </h3>
+                  <p className="text-lg text-muted-foreground leading-relaxed">
+                    Includes some time for window cleaning: interior glass, tracks, and window sills, plus inside and outside of 1 set of glass doors.
+                  </p>
+                </div>
+                
+                <div className="bg-card p-8 rounded-xl shadow-sm border">
+                  <h3 className="text-2xl font-bold mb-4 text-primary flex items-center">
+                    <div className="w-2 h-8 bg-primary rounded-full mr-4"></div>
+                    Plus More
+                  </h3>
+                  <p className="text-lg text-muted-foreground leading-relaxed">
+                    We'll take care of the details your agent expects, like cleaning your rangehood, skirting boards, cornices, switches, power points, extractor fans, light fittings, door handles, and more.
+                  </p>
+                </div>
+              </div>
+              
+              <div className="space-y-8">
+                <div className="bg-card p-8 rounded-xl shadow-sm border">
+                  <h3 className="text-2xl font-bold mb-4 text-primary flex items-center">
+                    <div className="w-2 h-8 bg-primary rounded-full mr-4"></div>
+                    Thorough Cleaning of All Rooms
+                  </h3>
+                  <p className="text-lg text-muted-foreground leading-relaxed">
+                    Thorough cleaning of bedrooms, living rooms, dining rooms, and all floors.
+                  </p>
+                </div>
+                
+                <div className="bg-card p-8 rounded-xl shadow-sm border">
+                  <h3 className="text-2xl font-bold mb-4 text-primary flex items-center">
+                    <div className="w-2 h-8 bg-primary rounded-full mr-4"></div>
+                    Bathrooms and Laundry
+                  </h3>
+                  <p className="text-lg text-muted-foreground leading-relaxed">
+                    Thorough cleaning of bathrooms and laundry, including sinks, taps, benches, bathtub, shower screen, mirrors and floors.
+                  </p>
+                </div>
+                
+                <div className="bg-card p-8 rounded-xl shadow-sm border">
+                  <h3 className="text-2xl font-bold mb-4 text-primary flex items-center">
+                    <div className="w-2 h-8 bg-primary rounded-full mr-4"></div>
+                    Interiors of Cupboards and Drawers
+                  </h3>
+                  <p className="text-lg text-muted-foreground leading-relaxed">
+                    Interiors of cupboards and drawers in the kitchen, bathrooms, and bedrooms will be wiped clean.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Optional Extras */}
+            <div className="border-t pt-16">
+              <h3 className="text-3xl font-bold mb-8 text-primary">Optional Extras</h3>
+              <p className="text-lg text-muted-foreground mb-8">
+                Add extras and customise your end of lease cleaning service to meet your needs:
+              </p>
+              
+              <div className="grid md:grid-cols-2 gap-6 text-left max-w-5xl mx-auto">
+                <div className="border-l-4 border-primary pl-4 py-3">
+                  <h4 className="font-bold text-lg text-primary mb-2">Carpet Steam Cleaning</h4>
+                  <p className="text-muted-foreground">
+                    Select the number of areas that need carpet steam cleaning cleaning and our end of lease cleaners will add it to their list.
+                  </p>
+                </div>
+                
+                <div className="border-l-4 border-primary pl-4 py-3">
+                  <h4 className="font-bold text-lg text-primary mb-2">Wall Washing</h4>
+                  <p className="text-muted-foreground">
+                    If your walls need washing, we'll gladly invest up to a 1 hour extra on this task. We'lll let you know if more time is needed. Doesn't include skirting boards.
+                  </p>
+                </div>
+                
+                <div className="border-l-4 border-primary pl-4 py-3">
+                  <h4 className="font-bold text-lg text-primary mb-2">Blind Cleaning</h4>
+                  <p className="text-muted-foreground">
+                    Do you need the blinds to be cleaned? Add this extra to your order for thorough blind cleaning.
+                  </p>
+                </div>
+                
+                <div className="border-l-4 border-primary pl-4 py-3">
+                  <h4 className="font-bold text-lg text-primary mb-2">Tumble Dryer Cleaning</h4>
+                  <p className="text-muted-foreground">
+                    Is there a tumbler dryer in need of a thorough scrub? We will clean tumbler dryers for you in a matter of minutes. Add this extra to your bundle and we'll get right on it.
+                  </p>
+                </div>
+                
+                <div className="border-l-4 border-primary pl-4 py-3">
+                  <h4 className="font-bold text-lg text-primary mb-2">Deep Cleaning</h4>
+                  <p className="text-muted-foreground">
+                    If your property requires additional attention, simply include this extra service to ensure our bond cleaners have ample time to address all your needs.
+                  </p>
+                </div>
+                
+                <div className="border-l-4 border-primary pl-4 py-3">
+                  <h4 className="font-bold text-lg text-primary mb-2">End of Lease Flea Treatment (pest control)</h4>
+                  <p className="text-muted-foreground">
+                    If pets resided in your rental property, a pest control certificate confirming completion of flea treatment is required. Add it to your order and we'll provide the treatment.
+                  </p>
+                </div>
+                
+                <div className="border-l-4 border-primary pl-4 py-3">
+                  <h4 className="font-bold text-lg text-primary mb-2">Garage Sweep & Tidy</h4>
+                  <p className="text-muted-foreground">
+                    Does your garage need a little bit of sprucing up? Our professionals will sweep and tidy up your garage too. Just make sure you select the number of car spots in your garage.
+                  </p>
+                </div>
+                
+                <div className="border-l-4 border-primary pl-4 py-3">
+                  <h4 className="font-bold text-lg text-primary mb-2">Fridge Interior</h4>
+                  <p className="text-muted-foreground">
+                    Add fridge interior cleaning to your cleaning order and we'll make sure your fridge is squeaky clean for the next tenant to use it carefree.
+                  </p>
+                </div>
+                
+                <div className="border-l-4 border-primary pl-4 py-3">
+                  <h4 className="font-bold text-lg text-primary mb-2">Dishwasher Interior</h4>
+                  <p className="text-muted-foreground">
+                    Simply Spotless is here to offer additional dishwasher cleaning service. We'll make sure the doors and linings are cared for, after you add this extra to your order.
+                  </p>
+                </div>
+                
+                <div className="border-l-4 border-primary pl-4 py-3">
+                  <h4 className="font-bold text-lg text-primary mb-2">Sliding Glass Doors</h4>
+                  <p className="text-muted-foreground">
+                    Should you possess multiple sets of glass doors, kindly inform us of the quantity needing cleaning. We'll diligently clean both the interior and exterior surfaces of the glass doors, along with their tracks, guaranteeing an exhaustive and meticulous cleaning service.
+                  </p>
+                </div>
+                
+                <div className="border-l-4 border-primary pl-4 py-3">
+                  <h4 className="font-bold text-lg text-primary mb-2">Balcony/Deck/Patio Cleaning</h4>
+                  <p className="text-muted-foreground">
+                    Don't worry about your balcony, deck, or patio because we will pay attention to those areas too if you add them to your initial order. Don't forget to tell us the number of areas you'd like to be cleaned.
+                  </p>
+                </div>
+              </div>
+            </div>
+            
+            {/* Quote Button */}
+            <div className="text-center mt-12">
+              <Button size="lg" className="text-2xl px-12 py-6 bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-xl">
+                Quote Me
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section 2 */}
+      <section className="bg-gradient-to-r from-primary via-primary/95 to-accent py-20">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="text-3xl lg:text-4xl font-bold mb-6 text-primary-foreground">
+            Try us out today for a cleaning service in Sydney that guarantees a{' '}
+            <span className="text-orange-300">TidyStar</span> experience
+          </h2>
+          <Button size="lg" className="text-xl px-8 py-4 bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-lg">
+            Get Started Now
+          </Button>
+        </div>
+      </section>
+
+      {/* Satisfaction Guarantee */}
+      <section className="container mx-auto px-4 py-16">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="relative flex justify-center">
+            <img 
+              src={satisfactionBadgeImage} 
+              alt="100% Satisfaction Guaranteed" 
+              className="w-[500px] h-[500px] object-contain"
+            />
+          </div>
+          <div className="space-y-6">
+            <h2 className="text-4xl lg:text-5xl font-bold">
+              We offer a <span className="text-accent">100% satisfaction guarantee</span> on our cleaning services.
+            </h2>
+            <p className="text-xl text-muted-foreground">
+              If your cleaner misses something on the <strong>cleaning service checklist</strong>, 
+              we'll send the cleaner back to redo it free of charge.
+            </p>
+            <p className="text-xl text-muted-foreground">
+              We also offer a <strong className="text-accent">100% bond back guarantee</strong> on end of lease cleaning services.
+            </p>
+            <p className="text-xl text-muted-foreground">
+              If your cleaners miss something on your <strong>end of lease cleaning checklist</strong>, 
+              we'll send the cleaners back free of charge.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Service Areas */}
+      <section id="areas" className="bg-secondary/20 py-16">
+        <div className="container mx-auto px-4">
+          <h2 className="text-4xl lg:text-5xl font-bold text-center mb-6">Areas We Service</h2>
+          <p className="text-lg text-center text-muted-foreground mb-8 max-w-3xl mx-auto">
+            Simply Spotless provides home cleaning services to most of Sydney. The map below shows the areas of Sydney 
+            that we service in Green. If your home is located within one of the areas shown in green, 
+            then you can be certain that we currently service your area.
+          </p>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mb-12">
+            {serviceAreas.map((area, index) => (
+              <Card key={index} className="p-4 text-center hover:shadow-lg transition-shadow">
+                <CardContent className="p-0">
+                  <span className="text-lg font-medium">{area}</span>
+                </CardContent>
+              </Card>
             ))}
           </div>
-          <div className="mt-8 flex justify-center">
-            <img src={sydneyServiceMapImage} alt="Sydney Service Areas Map" className="max-w-full h-auto rounded-lg shadow-lg" />
+
+          <div className="flex justify-center py-8">
+            <img 
+              src={sydneyServiceMapImage} 
+              alt="Sydney service areas map" 
+              className="w-full max-w-[1200px] h-auto object-contain"
+            />
           </div>
         </div>
       </section>
 
-      {/* Satisfaction Guarantee Section */}
-      <section className="container mx-auto px-4 py-12 sm:py-16 text-center">
-        <img src={satisfactionBadgeImage} alt="Satisfaction Guarantee Badge" className="mx-auto mb-6 w-24 h-24" />
-        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-4">100% Satisfaction Guarantee</h2>
-        <p className="max-w-2xl mx-auto text-muted-foreground text-lg sm:text-xl leading-relaxed">
-          We stand behind our cleaning services with a 100% satisfaction guarantee. If you’re not happy, we’ll make it right.
-        </p>
+      {/* FAQ Section */}
+      <section className="bg-background py-16">
+        <div className="container mx-auto px-4">
+          <h2 className="text-4xl lg:text-5xl font-bold text-center mb-12">Frequently Asked Questions</h2>
+          <div className="max-w-4xl mx-auto">
+            <Accordion type="single" collapsible className="w-full space-y-4">
+              
+              <AccordionItem value="item-1" className="bg-card rounded-lg border px-6">
+                <AccordionTrigger className="text-xl font-semibold text-primary hover:no-underline">
+                  How can I get a quote for a cleaning service in Sydney?
+                </AccordionTrigger>
+                <AccordionContent className="text-lg text-muted-foreground leading-relaxed pt-4">
+                  Getting a quote is simple - just click "Quote Me" and complete our booking form. Our system automatically calculates your quote based on your home's size and specific cleaning needs. We determine your home's size using the number of bedrooms and bathrooms, and you can add optional extras to customize the service beyond a standard clean.
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="item-2" className="bg-card rounded-lg border px-6">
+                <AccordionTrigger className="text-xl font-semibold text-primary hover:no-underline">
+                  Will you provide equipment?
+                </AccordionTrigger>
+                <AccordionContent className="text-lg text-muted-foreground leading-relaxed pt-4">
+                  Yes, our Sydney cleaning professionals bring all necessary equipment and cleaning products at no extra cost. If you prefer us to use your own equipment or specific products (including eco-friendly or organic options), just let the cleaners know when they arrive - they'll be happy to accommodate your preferences.
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="item-3" className="bg-card rounded-lg border px-6">
+                <AccordionTrigger className="text-xl font-semibold text-primary hover:no-underline">
+                  How long will it take to clean my home?
+                </AccordionTrigger>
+                <AccordionContent className="text-lg text-muted-foreground leading-relaxed pt-4">
+                  Cleaning time varies based on your home's size and selected services. Our system calculates the time needed using your bedroom and bathroom count, plus any additional services you've chosen. While time estimates don't appear during online booking, they're used for administrative planning and we can provide them upon request.
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="item-4" className="bg-card rounded-lg border px-6">
+                <AccordionTrigger className="text-xl font-semibold text-primary hover:no-underline">
+                  Do I have to be home when the cleaners come?
+                </AccordionTrigger>
+                <AccordionContent className="text-lg text-muted-foreground leading-relaxed pt-4">
+                  No, you don't need to be present. Many Sydney clients provide a key to our cleaners, allowing them to enjoy their free time elsewhere. All our cleaning professionals undergo thorough background checks for your peace of mind.
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="item-5" className="bg-card rounded-lg border px-6">
+                <AccordionTrigger className="text-xl font-semibold text-primary hover:no-underline">
+                  How can I book a cleaning service in Sydney?
+                </AccordionTrigger>
+                <AccordionContent className="text-lg text-muted-foreground leading-relaxed pt-4">
+                  Booking is straightforward: complete our online form with your cleaning requirements, enter your payment details, and click "book." We'll match you with experienced Sydney cleaning professionals and send an email confirmation of your booking.
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="item-6" className="bg-card rounded-lg border px-6">
+                <AccordionTrigger className="text-xl font-semibold text-primary hover:no-underline">
+                  When are the cleaners available to come?
+                </AccordionTrigger>
+                <AccordionContent className="text-lg text-muted-foreground leading-relaxed pt-4">
+                  Our extensive network of Sydney cleaners means we have availability most days and times. If you can select a time slot online, it's almost certainly available. For the fastest match with available cleaners, please indicate if your preferred day or time is flexible when booking.
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="item-7" className="bg-card rounded-lg border px-6">
+                <AccordionTrigger className="text-xl font-semibold text-primary hover:no-underline">
+                  How many cleaners will come to my home?
+                </AccordionTrigger>
+                <AccordionContent className="text-lg text-muted-foreground leading-relaxed pt-4">
+                  The team size depends on your location, requested time, and job duration. Most services include at least two cleaners. Smaller jobs (2-3 hours) may have one cleaner, while larger jobs (over 3 hours) typically have a minimum of two team members.
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="item-8" className="bg-card rounded-lg border px-6">
+                <AccordionTrigger className="text-xl font-semibold text-primary hover:no-underline">
+                  How do I pay for my cleaning services?
+                </AccordionTrigger>
+                <AccordionContent className="text-lg text-muted-foreground leading-relaxed pt-4">
+                  Your card details are securely encrypted and stored when you book - even our staff cannot access them. We only charge your card after your cleaning service is successfully completed.
+                </AccordionContent>
+              </AccordionItem>
+
+            </Accordion>
+          </div>
+        </div>
       </section>
 
-      <Footer />
+      {/* Footer */}
+      <footer className="bg-primary text-primary-foreground py-12">
+        <div className="container mx-auto px-4">
+          <div className="grid md:grid-cols-3 gap-8">
+            <div>
+              <h3 className="text-2xl font-bold mb-4">⭐ TidyStar Cleaning</h3>
+              <p className="text-lg text-primary-foreground/80">
+                Sydney's most trusted cleaning service with 100% satisfaction guarantee.
+              </p>
+            </div>
+            <div>
+              <h4 className="text-lg font-semibold mb-4">📧 Email Us</h4>
+              <ul className="space-y-2 text-lg text-primary-foreground/80">
+                <li>info@tidystarcleaning.com.au</li>
+                <li>Available 24/7 for inquiries</li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="text-lg font-semibold mb-4">📞 Call Us</h4>
+              <ul className="space-y-2 text-lg text-primary-foreground/80">
+                <li>(02) 1234 5678</li>
+                <li>Available 7 days a week</li>
+              </ul>
+            </div>
+          </div>
+          <div className="border-t border-primary-foreground/20 mt-8 pt-8 text-center">
+            <p className="text-lg text-primary-foreground/80">
+              © 2025 TidyStar Cleaning. All rights reserved.
+            </p>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 };
