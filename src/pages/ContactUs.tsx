@@ -8,6 +8,7 @@ import { Link } from "react-router-dom";
 import { Phone, Mail, MessageSquare, CheckCircle } from "lucide-react";
 import Header from "@/components/Header";
 import { toast } from "sonner";
+import Footer from "@/components/Footer";
 
 const ContactUs = () => {
   const [formData, setFormData] = useState({
@@ -208,6 +209,7 @@ const ContactUs = () => {
           </div>
         </div>
       </main>
+      <Footer />
     </div>
   );
 };

@@ -19,6 +19,7 @@ import { cn } from "@/lib/utils";
 import { Sparkles, Clock, Home, Bed, ChefHat, ShowerHead, House, Sparkles as DeepCleanIcon, Star, Brush, Info, Minus, Plus, Crown, Circle } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { loadStripe } from "@stripe/stripe-js";
@@ -2073,6 +2074,7 @@ const BookingQuote = () => {
           </div>
         </div>
       </div>
+      <Footer />
     </TooltipProvider>
   );
 };
