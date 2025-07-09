@@ -10,8 +10,12 @@ const Header = () => {
     <header className="fixed top-0 left-0 right-0 bg-background/95 backdrop-blur-sm border-b border-border z-50">
       <div className="container mx-auto px-4 py-3 sm:py-4">
         <div className="flex justify-between items-center">
-          <Link to="/" className="text-sm sm:text-lg md:text-2xl font-bold text-primary">
-            ⭐ TidyStar
+          <Link to="/" className="flex items-center">
+            <img 
+              src="/lovable-uploads/1ed2297d-7264-473a-8ff6-5e76a56948df.png" 
+              alt="TidyStar Cleaning" 
+              className="h-8 sm:h-10 md:h-12 w-auto"
+            />
           </Link>
           
           {/* Desktop Navigation */}

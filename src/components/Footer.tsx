@@ -7,10 +7,13 @@ const Footer = () => {
         <div className="grid md:grid-cols-2 gap-8 mb-12">
           {/* Brand Column */}
           <div className="space-y-4">
-            <h3 className="text-2xl font-bold mb-4 flex items-center gap-2">
-              <span className="text-2xl">⭐</span>
-              TidyStar Cleaning
-            </h3>
+            <div className="flex items-center gap-2 mb-4">
+              <img 
+                src="/lovable-uploads/1ed2297d-7264-473a-8ff6-5e76a56948df.png" 
+                alt="TidyStar Cleaning" 
+                className="h-10 w-auto"
+              />
+            </div>
             <p className="text-primary-foreground/90 leading-relaxed">
               Sydney's most trusted cleaning service with 100% satisfaction guarantee. Professional, reliable, and affordable.
             </p>
