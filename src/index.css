@@ -105,12 +105,29 @@ All colors MUST be HSL.
 @layer base {
   * {
     @apply border-border;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
   }
 
-  html, body {
-    @apply bg-background text-foreground m-0 p-0;
+  html {
     margin: 0 !important;
     padding: 0 !important;
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 100%;
+    position: relative;
+  }
+
+  #root {
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 100vh;
   }
 }
 
