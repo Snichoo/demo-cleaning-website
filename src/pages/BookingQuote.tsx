@@ -427,7 +427,7 @@ const BookingQuote = () => {
   }, [selectedService, selectedBedrooms, selectedBathrooms, selectedStoreys, selectedLaundries, selectedExtras, extraQuantities, selectedFrequency]);
 
   // Extras that require quantity selection
-  const quantityExtras = ["carpet-steam", "sliding-doors", "blinds", "large-balcony", "change-bedsheets", "garage-sweep", "extra-oven"];
+  const quantityExtras = ["carpet-steam", "sliding-doors", "blinds", "small-balcony", "large-balcony", "change-bedsheets", "garage-sweep", "extra-oven"];
 
   const services = [
     {
