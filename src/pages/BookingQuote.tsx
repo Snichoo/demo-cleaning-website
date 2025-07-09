@@ -826,16 +826,16 @@ const BookingQuote = () => {
 
   return (
     <TooltipProvider>
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-gray-50 overflow-x-hidden">
       <div className="bg-white shadow-sm">
         <Header />
       </div>
 
-      <div className="container mx-auto px-4 py-8 pt-24">
-        <div className="grid lg:grid-cols-3 gap-8">
+      <div className="container mx-auto px-4 py-8 pt-24 max-w-full">
+        <div className="grid lg:grid-cols-3 gap-8 max-w-full">
           {/* Main Content */}
-          <div className="lg:col-span-2">
-            <div className="bg-white rounded-lg shadow-sm p-8">
+          <div className="lg:col-span-2 max-w-full overflow-x-hidden">
+            <div className="bg-white rounded-lg shadow-sm p-6 sm:p-8 max-w-full">
               {/* Header */}
               <div className="mb-8">
                 <h1 className="text-4xl font-bold text-gray-900 mb-4">
@@ -850,7 +850,7 @@ const BookingQuote = () => {
               </div>
 
               {/* Progress Steps */}
-              <div className="flex items-center mb-8 overflow-x-auto">
+              <div className="flex items-center mb-8 overflow-x-auto max-w-full">
                 <div className="flex items-center min-w-max">
                   <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold ${
                     currentStep >= 1 ? "bg-primary text-white" : "bg-gray-300 text-gray-600"
@@ -1281,7 +1281,7 @@ const BookingQuote = () => {
                       </p>
                     )}
                     
-                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-full">
                       {extrasOptions.map((extra) => (
                         <div
                           key={extra.id}
