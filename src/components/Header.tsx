@@ -38,8 +38,8 @@ const Header = () => {
             </Button>
           </nav>
 
-          {/* Medium screens - simplified nav */}
-          <div className="hidden md:flex lg:hidden items-center space-x-4">
+          {/* Medium screens - simplified nav - Only show on large tablets/small desktops */}
+          <div className="hidden xl:flex lg:hidden items-center space-x-4">
             <a 
               href="tel:+61234567890" 
               className="flex items-center space-x-1 text-sm text-foreground hover:text-primary transition-colors"
@@ -52,8 +52,8 @@ const Header = () => {
             </Button>
           </div>
 
-          {/* Mobile Navigation - Always visible */}
-          <div className="flex md:hidden items-center space-x-2">
+          {/* Mobile Navigation - Show on mobile and tablet */}
+          <div className="flex xl:hidden items-center space-x-2">
             <a 
               href="tel:+61234567890" 
               className="flex items-center space-x-1 text-primary hover:text-primary/80 transition-colors text-xs"
@@ -68,7 +68,7 @@ const Header = () => {
 
           {/* Mobile Menu Button - Show on mobile and tablet */}
           <button
-            className="lg:hidden ml-2"
+            className="xl:hidden ml-2"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle menu"
           >
@@ -82,7 +82,7 @@ const Header = () => {
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <nav className="lg:hidden mt-4 pb-4 border-t border-border pt-4 space-y-3">
+          <nav className="xl:hidden mt-4 pb-4 border-t border-border pt-4 space-y-3">
             <Link 
               to="/faq" 
               className="block text-base text-foreground hover:text-primary transition-colors"
