@@ -483,7 +483,7 @@ const BookingQuote = () => {
     { 
       id: "inside-oven", 
       name: "Inside the Oven", 
-      icon: "/lovable-uploads/275cef38-9b3b-40cf-a065-b4e015d5b6cc.png",
+      icon: "/lovable-uploads/423350d3-6551-4baf-96d8-c0e8823fc17a.png",
       description: "Professional cleaning of the oven interior, including oven trays and racks.",
       services: ["General Clean", "Deep Clean"]
     },
@@ -504,14 +504,14 @@ const BookingQuote = () => {
     { 
       id: "inside-dishwasher", 
       name: "Inside Dishwasher", 
-      icon: "/lovable-uploads/a1f17203-154b-4b93-98e3-f952b1b634ad.png",
+      icon: "/lovable-uploads/423350d3-6551-4baf-96d8-c0e8823fc17a.png",
       description: "Deep cleaning of the inside of your dishwasher, including filters and interior surfaces.",
       services: ["Deep Clean"]
     },
     { 
       id: "inside-cupboards", 
       name: "Inside Cupboards (must be empty)", 
-      icon: "/lovable-uploads/423350d3-6551-4baf-96d8-c0e8823fc17a.png",
+      icon: "/lovable-uploads/a1f17203-154b-4b93-98e3-f952b1b634ad.png",
       description: "Cleaning the inside of cupboards and cabinets. Please ensure all cupboards are completely empty before our arrival.",
       services: ["Deep Clean"]
     },
