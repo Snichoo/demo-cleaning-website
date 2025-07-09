@@ -352,7 +352,7 @@ const BookingQuote = () => {
     // Add extras pricing
     let extrasPrice = 0;
     const extrasPricing = {
-      "deep-initial": 72.73, // $80 / 1.1 (Deep/Initial Clean for General Clean)
+      "deep-initial": 59.09, // $65 / 1.1 (Deep/Initial Clean for General Clean)
       "deep-clean": 72.73, // $80 / 1.1 (Deep Clean for End of Lease)
       "carpet-steam": 62.73, // $69 / 1.1 per area for all service types
       "wall-washing": 62.73, // $69 / 1.1 per hour for Deep Clean and End of Lease
