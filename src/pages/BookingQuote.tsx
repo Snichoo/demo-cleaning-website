@@ -297,12 +297,12 @@ const BookingQuote = () => {
     
     // Base pricing based on service type and home size
     if (selectedService) {
-      // Base prices for each service type
+      // Base prices for each service type (ex-GST, original prices were GST-inclusive)
       const basePrices = {
-        "General Clean": 129,
-        "Deep Clean": 194,
-        "End of Lease/Bond Clean": 359,
-        "Hourly Clean": 198 // Base price for 3 hours minimum
+        "General Clean": 117.27, // 129 / 1.1
+        "Deep Clean": 176.36, // 194 / 1.1
+        "End of Lease/Bond Clean": 326.36, // 359 / 1.1
+        "Hourly Clean": 180 // 198 / 1.1 (Base price for 3 hours minimum)
       };
       
       basePrice = basePrices[selectedService as keyof typeof basePrices] || 0;
@@ -311,13 +311,13 @@ const BookingQuote = () => {
       if (selectedService === "Hourly Clean") {
         const selectedHours = selectedBedrooms || 3; // Using selectedBedrooms for hours in hourly service
         const additionalHours = Math.max(0, selectedHours - 3);
-        basePrice = 198 + (additionalHours * 66); // 198 for first 3 hours, 66 per additional hour
+        basePrice = 180 + (additionalHours * 60); // 180 for first 3 hours, 60 per additional hour (66/1.1)
       } else if (selectedBedrooms) {
-        // Bedroom increments for non-hourly services
+        // Bedroom increments for non-hourly services (ex-GST)
         const bedroomIncrements = {
-          "General Clean": [0, 10, 35, 45, 20, 30], // 1br, 1→2, 2→3, 3→4, 4→5, 5→6
-          "Deep Clean": [0, 10, 35, 79, 50, 30],
-          "End of Lease/Bond Clean": [0, 40, 95, 95, 160, 50]
+          "General Clean": [0, 9.09, 31.82, 40.91, 18.18, 27.27], // All divided by 1.1
+          "Deep Clean": [0, 9.09, 31.82, 71.82, 45.45, 27.27],
+          "End of Lease/Bond Clean": [0, 36.36, 86.36, 86.36, 145.45, 45.45]
         };
         
         const increments = bedroomIncrements[selectedService as keyof typeof bedroomIncrements];
@@ -328,23 +328,23 @@ const BookingQuote = () => {
           }
         }
         
-        // Storey increments (same for all non-hourly services)
+        // Storey increments (same for all non-hourly services, ex-GST)
         if (selectedStoreys && selectedStoreys > 1) {
           if (selectedStoreys === 2) {
-            basePrice += 35; // 1→2 storey
+            basePrice += 31.82; // 35 / 1.1 (1→2 storey)
           } else if (selectedStoreys >= 3) {
-            basePrice += 35 + 34; // 1→2 + 2→3 storey
+            basePrice += 31.82 + 30.91; // (35 + 34) / 1.1 (1→2 + 2→3 storey)
           }
         }
         
-        // Bathroom increments (same for all services): +$25 each additional bathroom
+        // Bathroom increments (same for all services): +$22.73 each additional bathroom (25/1.1)
         if (selectedBathrooms && selectedBathrooms > 1) {
-          basePrice += (selectedBathrooms - 1) * 25;
+          basePrice += (selectedBathrooms - 1) * 22.73;
         }
         
-        // Laundry increments (same for all services): +$29 each additional laundry
+        // Laundry increments (same for all services): +$26.36 each additional laundry (29/1.1)
         if (selectedLaundries && selectedLaundries > 0) {
-          basePrice += selectedLaundries * 29;
+          basePrice += selectedLaundries * 26.36;
         }
       }
     }
