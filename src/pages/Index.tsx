@@ -151,7 +151,7 @@ const Index = () => {
                 <br />
                 <span className="text-primary-foreground">Cleaning Service</span>
                 <br />
-                in <span className="text-primary drop-shadow-lg">Sydney</span>
+                in <span className="text-white drop-shadow-lg">Sydney</span>
               </h1>
               
               <p className="text-base sm:text-lg lg:text-2xl text-primary-foreground/90 leading-relaxed max-w-2xl drop-shadow-sm">
@@ -160,7 +160,7 @@ const Index = () => {
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 sm:gap-6">
-                <Button size="lg" className="text-lg sm:text-2xl lg:text-5xl px-8 sm:px-12 lg:px-20 py-4 sm:py-6 lg:py-12 bg-primary text-primary-foreground hover:bg-primary/90 hover:scale-105 transition-all duration-300 shadow-2xl font-bold rounded-xl sm:rounded-2xl border-2 sm:border-4 border-primary/60" asChild>
+                <Button size="lg" className="text-lg sm:text-2xl lg:text-5xl px-8 sm:px-12 lg:px-20 py-4 sm:py-6 lg:py-12 bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-all duration-300 shadow-2xl font-bold rounded-xl sm:rounded-2xl border-2 sm:border-4 border-orange-400" asChild>
                   <Link to="/booking">Get Your Quote</Link>
                 </Button>
               </div>
@@ -936,9 +936,9 @@ const Index = () => {
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl lg:text-4xl font-bold mb-6 text-primary-foreground">
             Try us out today for a cleaning service in Sydney that guarantees a{' '}
-            <span className="text-primary">TidyStar</span> experience
+            <span className="text-white">TidyStar</span> experience
           </h2>
-          <Button size="lg" className="text-xl px-8 py-4 bg-primary text-primary-foreground hover:bg-primary/90 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-lg" asChild>
+          <Button size="lg" className="text-xl px-8 py-4 bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-lg" asChild>
             <Link to="/booking">Get Started Now</Link>
           </Button>
         </div>
