@@ -100,14 +100,14 @@ export default {
                         transform: 'translateX(0)'
                     },
                     '100%': {
-                        transform: 'translateX(calc(-100% / 3))'
+                        transform: 'translateX(-33.333%)'
                     }
                 }
             },
             animation: {
                 'accordion-down': 'accordion-down 0.2s ease-out',
                 'accordion-up': 'accordion-up 0.2s ease-out',
-                'slide-infinite': 'slide-infinite 30s linear infinite'
+                'slide-infinite': 'slide-infinite 45s linear infinite'
             }
 		}
 	},

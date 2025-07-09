@@ -111,3 +111,27 @@ All colors MUST be HSL.
     @apply bg-background text-foreground;
   }
 }
+
+@layer utilities {
+  .mask-gradient {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 5%, black 95%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, black 5%, black 95%, transparent 100%);
+  }
+  
+  .mask-gradient::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -5%;
+    right: -5%;
+    bottom: 0;
+    background: linear-gradient(90deg, 
+      hsl(var(--secondary) / 0.3) 0%, 
+      transparent 5%, 
+      transparent 95%, 
+      hsl(var(--secondary) / 0.3) 100%
+    );
+    pointer-events: none;
+    z-index: 10;
+  }
+}

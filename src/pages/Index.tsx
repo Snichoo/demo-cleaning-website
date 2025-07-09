@@ -244,8 +244,8 @@ const Index = () => {
             
             {/* Right side - Reviews carousel */}
             <div className="flex-1">
-              <div className="relative overflow-hidden" style={{ touchAction: 'pan-y pinch-zoom' }}>
-                <div className="flex animate-slide-infinite gap-3 sm:gap-4 will-change-transform">
+              <div className="relative overflow-hidden mask-gradient" style={{ touchAction: 'pan-y pinch-zoom' }}>
+                <div className="flex animate-slide-infinite gap-3 sm:gap-4 will-change-transform" style={{ width: '300%' }}>
                   {/* First set of reviews */}
                   {reviews.map((review, index) => (
                     <div key={index} className="flex-shrink-0 w-64 sm:w-72">
