@@ -151,7 +151,7 @@ const Index = () => {
                 <br />
                 <span className="text-primary-foreground">Cleaning Service</span>
                 <br />
-                in <span className="text-white drop-shadow-lg">Sydney</span>
+                in <span className="text-orange-400 drop-shadow-lg">Sydney</span>
               </h1>
               
               <p className="text-base sm:text-lg lg:text-2xl text-primary-foreground/90 leading-relaxed max-w-2xl drop-shadow-sm">
@@ -936,7 +936,7 @@ const Index = () => {
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl lg:text-4xl font-bold mb-6 text-primary-foreground">
             Try us out today for a cleaning service in Sydney that guarantees a{' '}
-            <span className="text-white">TidyStar</span> experience
+            <span className="text-orange-300">TidyStar</span> experience
           </h2>
           <Button size="lg" className="text-xl px-8 py-4 bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-lg" asChild>
             <Link to="/booking">Get Started Now</Link>
