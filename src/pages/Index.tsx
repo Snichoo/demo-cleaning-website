@@ -9,7 +9,9 @@ import {
 } from "@/components/ui/accordion";
 import { Star, Check, X, Plus } from "lucide-react";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 
 // Import images
 import heroImage from "/lovable-uploads/f95aaec9-9081-472d-8441-55ad3aa6ff51.png";
@@ -158,8 +160,8 @@ const Index = () => {
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 sm:gap-6">
-                <Button size="lg" className="text-lg sm:text-2xl lg:text-5xl px-8 sm:px-12 lg:px-20 py-4 sm:py-6 lg:py-12 bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-all duration-300 shadow-2xl font-bold rounded-xl sm:rounded-2xl border-2 sm:border-4 border-orange-400">
-                  Get Your Quote
+                <Button size="lg" className="text-lg sm:text-2xl lg:text-5xl px-8 sm:px-12 lg:px-20 py-4 sm:py-6 lg:py-12 bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-all duration-300 shadow-2xl font-bold rounded-xl sm:rounded-2xl border-2 sm:border-4 border-orange-400" asChild>
+                  <Link to="/booking">Get Your Quote</Link>
                 </Button>
               </div>
             </div>
@@ -378,27 +380,29 @@ const Index = () => {
         <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-center mb-8 sm:mb-12">Our Services</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {services.map((service, index) => (
-            <Card key={index} className="relative overflow-hidden hover:shadow-card-hover transition-all duration-300 transform hover:-translate-y-2">
-              {service.isRecommended && (
-                <Badge className="absolute top-2 sm:top-4 right-2 sm:right-4 z-10 bg-gradient-to-r from-orange-500 to-red-500 text-white text-xs sm:text-lg px-2 sm:px-4 py-1 sm:py-2 font-bold shadow-lg animate-pulse">
-                  🔥 RECOMMENDED
-                </Badge>
-              )}
-              <div className="relative h-40 sm:h-48 overflow-hidden">
-                <img 
-                  src={service.image} 
-                  alt={service.title}
-                  className="w-full h-full object-cover object-[center_20%] transition-transform duration-300 hover:scale-105"
-                />
-              </div>
-              <CardContent className="p-4 sm:p-6">
-                <h3 className="text-lg sm:text-xl lg:text-2xl font-semibold mb-2 sm:mb-3">{service.title}</h3>
-                <p className="text-sm sm:text-base lg:text-lg text-muted-foreground mb-3 sm:mb-4">{service.description}</p>
-                <div className="flex justify-between items-center">
-                  <span className="text-lg sm:text-xl font-bold text-primary">{service.price}</span>
+            <Link key={index} to="/booking">
+              <Card className="relative overflow-hidden hover:shadow-card-hover transition-all duration-300 transform hover:-translate-y-2 cursor-pointer">
+                {service.isRecommended && (
+                  <Badge className="absolute top-2 sm:top-4 right-2 sm:right-4 z-10 bg-gradient-to-r from-orange-500 to-red-500 text-white text-xs sm:text-lg px-2 sm:px-4 py-1 sm:py-2 font-bold shadow-lg animate-pulse">
+                    🔥 RECOMMENDED
+                  </Badge>
+                )}
+                <div className="relative h-40 sm:h-48 overflow-hidden">
+                  <img 
+                    src={service.image} 
+                    alt={service.title}
+                    className="w-full h-full object-cover object-[center_20%] transition-transform duration-300 hover:scale-105"
+                  />
                 </div>
-              </CardContent>
-            </Card>
+                <CardContent className="p-4 sm:p-6">
+                  <h3 className="text-lg sm:text-xl lg:text-2xl font-semibold mb-2 sm:mb-3">{service.title}</h3>
+                  <p className="text-sm sm:text-base lg:text-lg text-muted-foreground mb-3 sm:mb-4">{service.description}</p>
+                  <div className="flex justify-between items-center">
+                    <span className="text-lg sm:text-xl font-bold text-primary">{service.price}</span>
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
           ))}
         </div>
       </section>
@@ -487,8 +491,8 @@ const Index = () => {
             Create a customised quote for your cleaning service,<br className="hidden sm:block" />
             <span className="sm:hidden"> </span>then book it online instantly!
           </h2>
-          <Button size="lg" className="text-base sm:text-xl px-6 sm:px-8 py-3 sm:py-4 bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-lg">
-            Get Your Free Quote Now
+          <Button size="lg" className="text-base sm:text-xl px-6 sm:px-8 py-3 sm:py-4 bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-lg" asChild>
+            <Link to="/booking">Get Your Free Quote Now</Link>
           </Button>
         </div>
       </section>
@@ -921,23 +925,24 @@ const Index = () => {
             
             {/* Quote Button */}
             <div className="text-center mt-12">
-              <Button size="lg" className="text-2xl px-12 py-6 bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-xl">
-                Quote Me
+              <Button size="lg" className="text-2xl px-12 py-6 bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-xl" asChild>
+                <Link to="/booking">Quote Me</Link>
               </Button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* CTA Section 2 */}
+      <Footer />
+    </div>
       <section className="bg-gradient-to-r from-primary via-primary/95 to-accent py-20">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl lg:text-4xl font-bold mb-6 text-primary-foreground">
             Try us out today for a cleaning service in Sydney that guarantees a{' '}
             <span className="text-orange-300">TidyStar</span> experience
           </h2>
-          <Button size="lg" className="text-xl px-8 py-4 bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-lg">
-            Get Started Now
+          <Button size="lg" className="text-xl px-8 py-4 bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-lg" asChild>
+            <Link to="/booking">Get Started Now</Link>
           </Button>
         </div>
       </section>
@@ -1085,38 +1090,7 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-primary text-primary-foreground py-12">
-        <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-3 gap-8">
-            <div>
-              <h3 className="text-2xl font-bold mb-4">⭐ TidyStar Cleaning</h3>
-              <p className="text-lg text-primary-foreground/80">
-                Sydney's most trusted cleaning service with 100% satisfaction guarantee.
-              </p>
-            </div>
-            <div>
-              <h4 className="text-lg font-semibold mb-4">📧 Email Us</h4>
-              <ul className="space-y-2 text-lg text-primary-foreground/80">
-                <li>info@tidystarcleaning.com.au</li>
-                <li>Available 24/7 for inquiries</li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="text-lg font-semibold mb-4">📞 Call Us</h4>
-              <ul className="space-y-2 text-lg text-primary-foreground/80">
-                <li>(02) 1234 5678</li>
-                <li>Available 7 days a week</li>
-              </ul>
-            </div>
-          </div>
-          <div className="border-t border-primary-foreground/20 mt-8 pt-8 text-center">
-            <p className="text-lg text-primary-foreground/80">
-              © 2025 TidyStar Cleaning. All rights reserved.
-            </p>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 };

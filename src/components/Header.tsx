@@ -23,21 +23,21 @@ const Header = () => {
               Contact
             </Link>
             <a 
-              href="tel:+61234567890" 
+              href="tel:(02)34567890" 
               className="flex items-center space-x-2 text-base text-foreground hover:text-primary transition-colors"
             >
               <Phone className="h-4 w-4" />
               <span>(02) 3456 7890</span>
             </a>
             <Button variant="default" className="text-base" asChild>
-              <Link to="/booking">Get Your Quote</Link>
+              <Link to="/booking">Get A Quote</Link>
             </Button>
           </nav>
 
           {/* Medium screens - simplified nav */}
           <div className="hidden md:flex lg:hidden items-center space-x-4">
             <a 
-              href="tel:+61234567890" 
+              href="tel:(02)34567890" 
               className="flex items-center space-x-1 text-sm text-foreground hover:text-primary transition-colors"
             >
               <Phone className="h-4 w-4" />
@@ -51,7 +51,7 @@ const Header = () => {
           {/* Mobile Navigation - Always visible */}
           <div className="flex md:hidden items-center space-x-2">
             <a 
-              href="tel:+61234567890" 
+              href="tel:(02)34567890" 
               className="flex items-center text-primary hover:text-primary/80 transition-colors"
               aria-label="Call us"
             >
