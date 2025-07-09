@@ -291,6 +291,29 @@ const BookingQuote = () => {
   });
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
 
+  // Extras pricing configuration
+  const extrasPricing = {
+    "deep-initial": 59.09, // $65 / 1.1 (Deep/Initial Clean for General Clean)
+    "deep-clean": 59.09, // $65 / 1.1 (Deep Clean for End of Lease)
+    "carpet-steam": 62.73, // $69 / 1.1 per area for all service types
+    "wall-washing": 62.73, // $69 / 1.1 per hour for Deep Clean and End of Lease
+    "inside-windows": 58.18, // $64 / 1.1 for 1-3 bedroom homes (General/Deep), Included for End of Lease
+    "sliding-doors": 30.91, // $34 / 1.1 per set (1 set included for End of Lease)
+    "blinds": 30.00, // $33 / 1.1 per set for all service types
+    "extra-oven": 58.18, // $64 / 1.1 for End of Lease (additional ovens)
+    "inside-oven": 58.18, // $64 / 1.1 for General/Deep Clean, Included for End of Lease
+    "rangehood": 58.18, // $64 / 1.1 for General/Deep Clean, Included for End of Lease
+    "inside-fridge": 30.91, // $34 / 1.1 for Deep Clean and End of Lease
+    "inside-dishwasher": 30.91, // $34 / 1.1 for Deep Clean and End of Lease
+    "inside-cupboards": 58.18, // $64 / 1.1 per hour for Deep Clean, Included for End of Lease
+    "tumble-dryer": 30.91, // $34 / 1.1 for Deep Clean and End of Lease
+    "small-balcony": 30.91, // $34 / 1.1 each for all service types
+    "large-balcony": 58.18, // $64 / 1.1 each for all service types
+    "garage-sweep": 30.91, // $34 / 1.1 per car spot for Deep Clean and End of Lease
+    "flea-treatment": 180.91, // $199 / 1.1 for End of Lease
+    "change-bedsheets": 15.45 // $17 / 1.1 per bed for General and Deep Clean
+  };
+
   // Pricing calculation logic
   const pricing = useMemo(() => {
     let basePrice = 0;
@@ -351,27 +374,6 @@ const BookingQuote = () => {
 
     // Add extras pricing
     let extrasPrice = 0;
-    const extrasPricing = {
-      "deep-initial": 59.09, // $65 / 1.1 (Deep/Initial Clean for General Clean)
-      "deep-clean": 59.09, // $65 / 1.1 (Deep Clean for End of Lease)
-      "carpet-steam": 62.73, // $69 / 1.1 per area for all service types
-      "wall-washing": 62.73, // $69 / 1.1 per hour for Deep Clean and End of Lease
-      "inside-windows": 58.18, // $64 / 1.1 for 1-3 bedroom homes (General/Deep), Included for End of Lease
-      "sliding-doors": 30.91, // $34 / 1.1 per set (1 set included for End of Lease)
-      "blinds": 30.00, // $33 / 1.1 per set for all service types
-      "extra-oven": 58.18, // $64 / 1.1 for End of Lease (additional ovens)
-      "inside-oven": 58.18, // $64 / 1.1 for General/Deep Clean, Included for End of Lease
-      "rangehood": 58.18, // $64 / 1.1 for General/Deep Clean, Included for End of Lease
-      "inside-fridge": 30.91, // $34 / 1.1 for Deep Clean and End of Lease
-      "inside-dishwasher": 30.91, // $34 / 1.1 for Deep Clean and End of Lease
-      "inside-cupboards": 58.18, // $64 / 1.1 per hour for Deep Clean, Included for End of Lease
-      "tumble-dryer": 30.91, // $34 / 1.1 for Deep Clean and End of Lease
-      "small-balcony": 30.91, // $34 / 1.1 each for all service types
-      "large-balcony": 58.18, // $64 / 1.1 each for all service types
-      "garage-sweep": 30.91, // $34 / 1.1 per car spot for Deep Clean and End of Lease
-      "flea-treatment": 180.91, // $199 / 1.1 for End of Lease
-      "change-bedsheets": 15.45 // $17 / 1.1 per bed for General and Deep Clean
-    };
 
     selectedExtras.forEach(extraId => {
       let baseExtraPrice = extrasPricing[extraId as keyof typeof extrasPricing] || 0;
@@ -417,6 +419,7 @@ const BookingQuote = () => {
     return {
       basePrice,
       extrasPrice,
+      servicePrice: basePrice, // Add servicePrice property
       subtotal: Math.round(subtotal * 100) / 100,
       gst: Math.round(adjustedGst * 100) / 100,
       total: roundedTotal,
@@ -2026,7 +2029,31 @@ const BookingQuote = () => {
                   </div>
 
                   <div className="border-t border-white/20 pt-4 space-y-2">
+                    {/* Service Cost */}
                     <div className="flex justify-between text-sm">
+                      <span>Service Cost</span>
+                      <span>$ {pricing.servicePrice.toFixed(2)}</span>
+                    </div>
+                    
+                    {/* Individual Extra Costs */}
+                    {selectedExtras.length > 0 && selectedExtras.map((extraId) => {
+                      const extra = extrasOptions.find(e => e.id === extraId);
+                      const quantity = extraQuantities[extraId] || 1;
+                      const extraPrice = extrasPricing[extraId as keyof typeof extrasPricing] || 0;
+                      const totalExtraPrice = extraPrice * quantity;
+                      
+                      return (
+                        <div key={extraId} className="flex justify-between text-sm">
+                          <span>
+                            {extra?.name}
+                            {quantity > 1 && ` (${quantity})`}
+                          </span>
+                          <span>$ {totalExtraPrice.toFixed(2)}</span>
+                        </div>
+                      );
+                    })}
+                    
+                    <div className="flex justify-between text-sm border-t border-white/20 pt-2">
                       <span>Subtotal</span>
                       <span>$ {pricing.subtotal.toFixed(2)}</span>
                     </div>
