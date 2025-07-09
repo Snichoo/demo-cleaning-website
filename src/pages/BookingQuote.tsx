@@ -554,14 +554,14 @@ const BookingQuote = () => {
       name: "Small Balcony/Deck/Patio (up to 12m sq.)", 
       icon: "/lovable-uploads/42a2ba34-c494-485a-a10c-866cdd631131.png",
       description: "Dust, remove cobwebs, sweep & mop balcony, deck, or patio. Wipe down table and chairs, and wipe down rails.",
-      services: ["General Clean", "Deep Clean"]
+      services: ["General Clean", "Deep Clean", "End of Lease/Bond Clean"]
     },
     { 
       id: "large-balcony", 
       name: "Large Balcony/Deck/Patio (>12m sq.)", 
       icon: "/lovable-uploads/42a2ba34-c494-485a-a10c-866cdd631131.png",
       description: "Dust, remove cobwebs, sweep & mop balcony, deck, or patio. Wipe down table and chairs, and wipe down rails.",
-      services: ["General Clean", "Deep Clean"]
+      services: ["General Clean", "Deep Clean", "End of Lease/Bond Clean"]
     },
     { 
       id: "tumble-dryer", 
@@ -569,20 +569,6 @@ const BookingQuote = () => {
       icon: "/lovable-uploads/62742e78-4485-4924-b7ee-accf5b690676.png",
       description: "Professional cleaning of your tumble dryer, including lint removal and interior cleaning.",
       services: ["End of Lease/Bond Clean"]
-    },
-    { 
-      id: "small-balcony", 
-      name: "Small Balcony/Deck/Patio (up to 12m sq.)", 
-      icon: "/lovable-uploads/42a2ba34-c494-485a-a10c-866cdd631131.png",
-      description: "Dust, remove cobwebs, sweep & mop balcony, deck, or patio. Wipe down table and chairs, and wipe down rails.",
-      services: ["General Clean", "Deep Clean", "End of Lease/Bond Clean"]
-    },
-    { 
-      id: "large-balcony", 
-      name: "Large Balcony/Deck/Patio (>12m sq.)", 
-      icon: "/lovable-uploads/42a2ba34-c494-485a-a10c-866cdd631131.png",
-      description: "Dust, remove cobwebs, sweep & mop balcony, deck, or patio. Wipe down table and chairs, and wipe down rails.",
-      services: ["General Clean", "Deep Clean", "End of Lease/Bond Clean"]
     },
     { 
       id: "garage-sweep", 
