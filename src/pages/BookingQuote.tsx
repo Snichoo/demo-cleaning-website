@@ -550,7 +550,7 @@ const BookingQuote = () => {
     { 
       id: "tumble-dryer", 
       name: "Tumble Dryer", 
-      icon: "/lovable-uploads/423350d3-6551-4baf-96d8-c0e8823fc17a.png",
+      icon: "/lovable-uploads/62742e78-4485-4924-b7ee-accf5b690676.png",
       description: "Professional cleaning of your tumble dryer, including lint removal and interior cleaning.",
       services: ["End of Lease/Bond Clean"]
     },
