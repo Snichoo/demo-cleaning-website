@@ -16,7 +16,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { format } from "date-fns";
 import { CalendarIcon, CreditCard, Lock } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Sparkles, Clock, Home, Bed, ChefHat, ShowerHead, House, Sparkles as DeepCleanIcon, Star, Brush, Info, Minus, Plus, Crown, Circle } from "lucide-react";
+import { Sparkles, Clock, Home, Bed, ChefHat, ShowerHead, House, Sparkles as DeepCleanIcon, Star, Brush, Info, Minus, Plus, Crown, Circle, ChevronDown, ChevronUp } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -833,7 +833,7 @@ const BookingQuote = () => {
       </div>
 
       {/* Fixed Order Summary for Mobile */}
-      <div className="lg:hidden fixed top-14 left-0 right-0 z-40 bg-primary text-white shadow-lg">
+      <div className="lg:hidden fixed top-20 sm:top-24 lg:top-28 left-0 right-0 z-40 bg-primary text-white shadow-lg">
         <div 
           className="px-4 py-3 cursor-pointer"
           onClick={() => setShowMobileDetails(!showMobileDetails)}
@@ -841,9 +841,10 @@ const BookingQuote = () => {
           <div className="flex justify-between items-center">
             <div>
               <h3 className="font-semibold text-sm">Order Summary</h3>
-              <p className="text-xs opacity-90">
-                See details {showMobileDetails ? '▲' : '▼'}
-              </p>
+              <div className="flex items-center gap-1">
+                <span className="text-xs opacity-90">See details</span>
+                {showMobileDetails ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
+              </div>
             </div>
             <div className="text-right">
               <div className="text-lg font-bold">$ {pricing.total.toFixed(2)}</div>
