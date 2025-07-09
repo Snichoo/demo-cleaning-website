@@ -30,7 +30,7 @@ const Header = () => {
               <span>(02) 3456 7890</span>
             </a>
             <Button variant="default" className="text-base" asChild>
-              <Link to="/booking">Get Your Quote</Link>
+              <Link to="/booking">Get A Quote</Link>
             </Button>
           </nav>
 
@@ -52,10 +52,10 @@ const Header = () => {
           <div className="flex md:hidden items-center space-x-2">
             <a 
               href="tel:+61234567890" 
-              className="flex items-center text-primary hover:text-primary/80 transition-colors"
-              aria-label="Call us"
+              className="flex items-center space-x-1 text-primary hover:text-primary/80 transition-colors text-xs"
             >
               <Phone className="h-4 w-4" />
+              <span>(02) 3456 7890</span>
             </a>
             <Button variant="default" size="sm" className="text-xs px-3 py-2" asChild>
               <Link to="/booking">Quote</Link>
