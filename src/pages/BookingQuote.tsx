@@ -497,7 +497,7 @@ const BookingQuote = () => {
     { 
       id: "inside-fridge", 
       name: "Inside Fridge (must be empty)", 
-      icon: "/lovable-uploads/9bd8cc88-c9aa-4c53-9462-30cb42a67c73.png",
+      icon: "/lovable-uploads/c9110605-cdb9-48eb-be4f-2dc20fade7f4.png",
       description: "Professional cleaning of the inside of your refrigerator. Please ensure the fridge is completely empty before our arrival.",
       services: ["Deep Clean"]
     },
