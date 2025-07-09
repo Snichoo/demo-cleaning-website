@@ -56,21 +56,10 @@ const Footer = () => {
         
         {/* Bottom Section */}
         <div className="border-t border-primary-foreground/20 pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-primary-foreground/80 text-center md:text-left">
+          <div className="flex flex-col md:flex-row justify-center items-center gap-4">
+            <p className="text-primary-foreground/80 text-center">
               © 2025 TidyStar Cleaning. All rights reserved.
             </p>
-            <div className="flex gap-6 text-sm">
-              <a href="#" className="text-primary-foreground/60 hover:text-primary-foreground transition-colors duration-300">
-                Privacy Policy
-              </a>
-              <a href="#" className="text-primary-foreground/60 hover:text-primary-foreground transition-colors duration-300">
-                Terms of Service
-              </a>
-              <a href="#" className="text-primary-foreground/60 hover:text-primary-foreground transition-colors duration-300">
-                Insurance
-              </a>
-            </div>
           </div>
         </div>
       </div>

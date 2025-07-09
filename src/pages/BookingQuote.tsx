@@ -998,7 +998,7 @@ const BookingQuote = () => {
                   {/* Step 1 Header */}
                   <div className="mb-8">
                     <div className="flex items-center mb-4">
-                      <Badge variant="outline" className="mr-3">Step 1</Badge>
+                      <Badge variant="default" className="mr-3 bg-primary text-primary-foreground">Step 1</Badge>
                       <h2 className="text-3xl font-semibold">General information</h2>
                     </div>
                   </div>
@@ -1335,7 +1335,7 @@ const BookingQuote = () => {
                   {/* Step 2 Header */}
                   <div className="mb-8">
                     <div className="flex items-center mb-4">
-                      <Badge variant="outline" className="mr-3">Step 2</Badge>
+                      <Badge variant="default" className="mr-3 bg-primary text-primary-foreground">Step 2</Badge>
                       <h2 className="text-3xl font-semibold">Customise your service</h2>
                     </div>
                     {selectedService === "Deep Clean" ? (
@@ -1484,7 +1484,7 @@ const BookingQuote = () => {
                   {/* Step 3 Header */}
                   <div className="mb-8">
                     <div className="flex items-center mb-4">
-                      <Badge variant="outline" className="mr-3">Step 3</Badge>
+                      <Badge variant="default" className="mr-3 bg-primary text-primary-foreground">Step 3</Badge>
                       <h2 className="text-3xl font-semibold">How often?</h2>
                     </div>
                     <p className="text-base text-gray-600 mb-2">
@@ -1617,7 +1617,7 @@ const BookingQuote = () => {
                   {/* Step 4 Header */}
                   <div className="mb-8">
                     <div className="flex items-center mb-4">
-                      <Badge variant="outline" className="mr-3">Step 4</Badge>
+                      <Badge variant="default" className="mr-3 bg-primary text-primary-foreground">Step 4</Badge>
                       <h2 className="text-3xl font-semibold">Order details</h2>
                     </div>
                     <p className="text-base text-gray-600">
@@ -1987,7 +1987,7 @@ const BookingQuote = () => {
                   {/* Step 5 Header */}
                   <div className="mb-8">
                     <div className="flex items-center mb-4">
-                      <Badge variant="outline" className="mr-3">Step 5</Badge>
+                      <Badge variant="default" className="mr-3 bg-primary text-primary-foreground">Step 5</Badge>
                       <h2 className="text-3xl font-semibold">Payment Details</h2>
                     </div>
                   </div>
