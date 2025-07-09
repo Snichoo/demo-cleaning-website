@@ -147,9 +147,11 @@ const Index = () => {
               </div>
               
                 <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-8xl font-bold text-primary-foreground leading-tight drop-shadow-lg">
-                <span className="text-primary-foreground">The Best Cleaning Service</span>
+                <span className="text-primary-foreground">The Best</span>
                 <br />
-                in <span className="text-accent drop-shadow-lg">Sydney</span>
+                <span className="text-primary-foreground">Cleaning Service</span>
+                <br />
+                <span className="text-primary-foreground">in <span className="text-accent drop-shadow-lg">Sydney</span></span>
               </h1>
               
               <p className="text-base sm:text-lg lg:text-2xl text-primary-foreground/90 leading-relaxed max-w-2xl drop-shadow-sm">
