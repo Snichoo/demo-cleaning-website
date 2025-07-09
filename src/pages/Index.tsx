@@ -584,7 +584,7 @@ const Index = () => {
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <div className="lg:order-1">
               <img 
-                src="/lovable-uploads/15553218-5030-4e0b-b103-7be9df46663b.png"
+                src="/lovable-uploads/cc97b284-dba5-4965-bf06-529d64828341.png"
                 alt="Choose the frequency of your service"
               />
             </div>
