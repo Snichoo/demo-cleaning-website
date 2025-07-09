@@ -352,29 +352,45 @@ const BookingQuote = () => {
     // Add extras pricing
     let extrasPrice = 0;
     const extrasPricing = {
-      "deep-initial": 80,
-      "deep-clean": 80,
-      "carpet-steam": 60,
-      "wall-washing": 45,
-      "inside-windows": 45,
-      "sliding-doors": 25,
-      "blinds": 15,
-      "extra-oven": 35,
-      "inside-oven": 35,
-      "rangehood": 25,
-      "inside-fridge": 35,
-      "inside-dishwasher": 25,
-      "inside-cupboards": 40,
-      "tumble-dryer": 30,
-      "small-balcony": 30,
-      "large-balcony": 45,
-      "garage-sweep": 35,
-      "flea-treatment": 120,
-      "change-bedsheets": 10
+      "deep-initial": 80, // Deep/Initial Clean for General Clean
+      "deep-clean": 80, // Deep Clean for End of Lease
+      "carpet-steam": 69, // $69 per area for all service types
+      "wall-washing": 69, // $69/hr for Deep Clean and End of Lease
+      "inside-windows": 64, // $64 for 1-3 bedroom homes (General/Deep), Included for End of Lease
+      "sliding-doors": 34, // $34 per set (1 set included for End of Lease)
+      "blinds": 33, // $33 per set for all service types
+      "extra-oven": 64, // $64 for End of Lease (additional ovens)
+      "inside-oven": 64, // $64 for General/Deep Clean, Included for End of Lease
+      "rangehood": 64, // $64 for General/Deep Clean, Included for End of Lease
+      "inside-fridge": 34, // $34 for Deep Clean and End of Lease
+      "inside-dishwasher": 34, // $34 for Deep Clean and End of Lease
+      "inside-cupboards": 64, // $64/hr for Deep Clean, Included for End of Lease
+      "tumble-dryer": 34, // $34 for Deep Clean and End of Lease
+      "small-balcony": 34, // $34 each for all service types
+      "large-balcony": 64, // $64 each for all service types
+      "garage-sweep": 34, // $34 per car spot for Deep Clean and End of Lease
+      "flea-treatment": 199, // $199 for End of Lease
+      "change-bedsheets": 17 // $17 per bed for General and Deep Clean
     };
 
     selectedExtras.forEach(extraId => {
-      const baseExtraPrice = extrasPricing[extraId as keyof typeof extrasPricing] || 0;
+      let baseExtraPrice = extrasPricing[extraId as keyof typeof extrasPricing] || 0;
+      
+      // Handle special pricing for End of Lease cleaning (some services are included)
+      if (selectedService === "End of Lease/Bond Clean") {
+        // These services are included in End of Lease cleaning, so price is 0
+        if (["inside-oven", "rangehood", "inside-windows", "inside-cupboards"].includes(extraId)) {
+          baseExtraPrice = 0;
+        }
+        // For sliding doors, first set is included, additional sets are $34
+        if (extraId === "sliding-doors") {
+          const quantity = extraQuantities[extraId] || 1;
+          baseExtraPrice = Math.max(0, quantity - 1) * 34; // First set free, additional sets $34
+          extrasPrice += baseExtraPrice;
+          return;
+        }
+      }
+      
       const quantity = extraQuantities[extraId] || 1;
       extrasPrice += baseExtraPrice * quantity;
     });
