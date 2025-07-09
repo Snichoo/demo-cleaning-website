@@ -827,7 +827,7 @@ const BookingQuote = () => {
 
   return (
     <TooltipProvider>
-      <div className="min-h-screen bg-gray-50 overflow-x-hidden">
+      <div className="min-h-screen bg-gray-50 overflow-x-hidden pt-20 sm:pt-24 lg:pt-28">
       <div className="bg-white shadow-sm">
         <Header />
       </div>

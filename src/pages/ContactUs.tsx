@@ -33,10 +33,10 @@ const ContactUs = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background to-muted/20">
+    <div className="min-h-screen bg-gradient-to-br from-background to-muted/20 pt-20 sm:pt-24 lg:pt-28">
       <Header />
       
-      <main className="pt-20">
+      <main>
         <div className="container mx-auto px-4 py-12">
           <div className="max-w-6xl mx-auto">
             {/* Hero Section */}
