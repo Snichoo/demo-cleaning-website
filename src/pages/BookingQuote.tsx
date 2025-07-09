@@ -353,19 +353,23 @@ const BookingQuote = () => {
     let extrasPrice = 0;
     const extrasPricing = {
       "deep-initial": 80,
+      "deep-clean": 80,
       "carpet-steam": 60,
       "wall-washing": 45,
       "inside-windows": 45,
       "sliding-doors": 25,
       "blinds": 15,
+      "extra-oven": 35,
       "inside-oven": 35,
       "rangehood": 25,
       "inside-fridge": 35,
       "inside-dishwasher": 25,
       "inside-cupboards": 40,
+      "tumble-dryer": 30,
       "small-balcony": 30,
       "large-balcony": 45,
       "garage-sweep": 35,
+      "flea-treatment": 120,
       "change-bedsheets": 10
     };
 
@@ -407,7 +411,7 @@ const BookingQuote = () => {
   }, [selectedService, selectedBedrooms, selectedBathrooms, selectedStoreys, selectedLaundries, selectedExtras, extraQuantities, selectedFrequency]);
 
   // Extras that require quantity selection
-  const quantityExtras = ["carpet-steam", "sliding-doors", "blinds", "large-balcony", "change-bedsheets", "garage-sweep"];
+  const quantityExtras = ["carpet-steam", "sliding-doors", "blinds", "large-balcony", "change-bedsheets", "garage-sweep", "extra-oven"];
 
   const services = [
     {
@@ -446,18 +450,25 @@ const BookingQuote = () => {
       services: ["General Clean"]
     },
     { 
+      id: "deep-clean", 
+      name: "Deep Clean", 
+      icon: "/lovable-uploads/4726f548-05ad-433c-95fc-4aa9d2d7bc8b.png",
+      description: "Extra time for your cleaners to tackle built-up dust, grime, or mould. See FAQ/checklist for details.",
+      services: ["End of Lease/Bond Clean"]
+    },
+    { 
       id: "carpet-steam", 
       name: "Carpet Steam Cleaning (per room/area)", 
       icon: "/lovable-uploads/4dc7e5fd-c47b-4742-bdbe-ea5315ed566a.png",
       description: "Priced per room/area, please select the total number of areas that need the carpets steam cleaned including stairs, hallway, walk-in robe, living/dining, etc. For areas larger than 10 square meters, please add 2 'areas'.",
-      services: ["General Clean", "Deep Clean"]
+      services: ["General Clean", "Deep Clean", "End of Lease/Bond Clean"]
     },
     { 
       id: "wall-washing", 
       name: "Wall Washing (1 hour)", 
       icon: "/lovable-uploads/aa5c047c-4f24-454a-803c-ee109b47e4db.png",
       description: "1 hour of wall washing service to clean marks, scuffs, and general dirt from walls.",
-      services: ["Deep Clean"]
+      services: ["Deep Clean", "End of Lease/Bond Clean"]
     },
     { 
       id: "inside-windows", 
@@ -471,19 +482,26 @@ const BookingQuote = () => {
       name: "Sliding Glass Doors (per set)", 
       icon: "/lovable-uploads/5d746d37-4048-47d7-a05d-b5d04e9c86c6.png",
       description: "Cleaning for interiors and exteriors of glass doors (including tracks). Please select the correct number of sets of glass doors we need to clean.",
-      services: ["General Clean", "Deep Clean"]
+      services: ["General Clean", "Deep Clean", "End of Lease/Bond Clean"]
     },
     { 
       id: "blinds", 
       name: "Blinds (per piece/fixture)", 
       icon: "/lovable-uploads/99788c32-4c37-42c0-abcf-268eee38195f.png",
       description: "Wet-wiping of Venetians, shutters, or other blinds - please select the correct number of blinds we need to clean.",
-      services: ["General Clean", "Deep Clean"]
+      services: ["General Clean", "Deep Clean", "End of Lease/Bond Clean"]
+    },
+    { 
+      id: "extra-oven", 
+      name: "Extra Oven/Steamer Etc.", 
+      icon: "/lovable-uploads/a1f17203-154b-4b93-98e3-f952b1b634ad.png",
+      description: "Professional cleaning of additional ovens, steamers, or other cooking appliances.",
+      services: ["End of Lease/Bond Clean"]
     },
     { 
       id: "inside-oven", 
       name: "Inside the Oven", 
-      icon: "/lovable-uploads/9261e7a9-309f-4be3-a034-7ffff3540067.png",
+      icon: "/lovable-uploads/a1f17203-154b-4b93-98e3-f952b1b634ad.png",
       description: "Professional cleaning of the oven interior, including oven trays and racks.",
       services: ["General Clean", "Deep Clean"]
     },
@@ -499,14 +517,14 @@ const BookingQuote = () => {
       name: "Inside Fridge (must be empty)", 
       icon: "/lovable-uploads/c9110605-cdb9-48eb-be4f-2dc20fade7f4.png",
       description: "Professional cleaning of the inside of your refrigerator. Please ensure the fridge is completely empty before our arrival.",
-      services: ["Deep Clean"]
+      services: ["Deep Clean", "End of Lease/Bond Clean"]
     },
     { 
       id: "inside-dishwasher", 
       name: "Inside Dishwasher", 
       icon: "/lovable-uploads/423350d3-6551-4baf-96d8-c0e8823fc17a.png",
       description: "Deep cleaning of the inside of your dishwasher, including filters and interior surfaces.",
-      services: ["Deep Clean"]
+      services: ["Deep Clean", "End of Lease/Bond Clean"]
     },
     { 
       id: "inside-cupboards", 
@@ -530,11 +548,39 @@ const BookingQuote = () => {
       services: ["General Clean", "Deep Clean"]
     },
     { 
+      id: "tumble-dryer", 
+      name: "Tumble Dryer", 
+      icon: "/lovable-uploads/423350d3-6551-4baf-96d8-c0e8823fc17a.png",
+      description: "Professional cleaning of your tumble dryer, including lint removal and interior cleaning.",
+      services: ["End of Lease/Bond Clean"]
+    },
+    { 
+      id: "small-balcony", 
+      name: "Small Balcony/Deck/Patio (up to 12m sq.)", 
+      icon: "/lovable-uploads/42a2ba34-c494-485a-a10c-866cdd631131.png",
+      description: "Dust, remove cobwebs, sweep & mop balcony, deck, or patio. Wipe down table and chairs, and wipe down rails.",
+      services: ["General Clean", "Deep Clean", "End of Lease/Bond Clean"]
+    },
+    { 
+      id: "large-balcony", 
+      name: "Large Balcony/Deck/Patio (>12m sq.)", 
+      icon: "/lovable-uploads/42a2ba34-c494-485a-a10c-866cdd631131.png",
+      description: "Dust, remove cobwebs, sweep & mop balcony, deck, or patio. Wipe down table and chairs, and wipe down rails.",
+      services: ["General Clean", "Deep Clean", "End of Lease/Bond Clean"]
+    },
+    { 
       id: "garage-sweep", 
       name: "Garage Sweep & Tidy (per car spot)", 
       icon: "/lovable-uploads/42a2ba34-c494-485a-a10c-866cdd631131.png",
       description: "Sweep and tidy your garage area. Priced per car parking spot.",
-      services: ["Deep Clean"]
+      services: ["Deep Clean", "End of Lease/Bond Clean"]
+    },
+    { 
+      id: "flea-treatment", 
+      name: "End of Lease Flea Treatment", 
+      icon: "/lovable-uploads/484eba2c-37b8-4e4d-9986-92b1ff95fa6d.png",
+      description: "Professional flea treatment service for end of lease cleaning requirements.",
+      services: ["End of Lease/Bond Clean"]
     },
     { 
       id: "change-bedsheets", 
