@@ -833,108 +833,7 @@ const BookingQuote = () => {
 
       <div className="container mx-auto px-4 py-8 pt-24 max-w-full">
         {/* Fixed Quote Summary */}
-        <div className="fixed top-20 left-0 right-0 z-40 bg-white shadow-sm border-b">
-          <div className="container mx-auto px-4">
-            <Card className="bg-primary text-white mx-auto max-w-4xl">
-              <CardContent className="p-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-xl font-bold">Order Summary</h3>
-                  <div className="flex items-center gap-4">
-                    <span className="text-xl font-bold">$ {pricing.total.toFixed(2)}</span>
-                  </div>
-                </div>
-                <details className="mt-2">
-                  <summary className="cursor-pointer text-sm hover:underline flex items-center gap-1">
-                    See details
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                    </svg>
-                  </summary>
-                  <div className="mt-4 space-y-3">
-                    <div className="flex justify-between text-sm">
-                      <span>Service</span>
-                      <div className="text-right">
-                        <div>{selectedService || "Not selected"}</div>
-                        {selectedService && <div>$ {pricing.servicePrice.toFixed(2)}</div>}
-                      </div>
-                    </div>
-                    
-                    {/* For Hourly Clean, show number of hours */}
-                    {selectedService === "Hourly Clean" && selectedBedrooms && (
-                      <div className="flex justify-between text-sm">
-                        <span>Hours</span>
-                        <span className="font-medium">{selectedBedrooms} hours</span>
-                      </div>
-                    )}
-                    
-                    {/* For non-hourly services, show home size details */}
-                    {selectedService && selectedService !== "Hourly Clean" && (selectedBedrooms || selectedBathrooms || selectedLaundries !== null || selectedStoreys) && (
-                      <div className="flex justify-between text-sm">
-                        <span>Home size</span>
-                        <div className="text-right">
-                          {selectedBedrooms && <div>{selectedBedrooms} Bedroom Home</div>}
-                          {selectedBathrooms && <div>{selectedBathrooms} Bathrooms</div>}
-                          {selectedLaundries !== null && <div>{selectedLaundries} Laundry room/cupboard</div>}
-                          {selectedStoreys && <div>{selectedStoreys} Storey/Levels</div>}
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Selected Extras */}
-                    {selectedExtras.length > 0 && (
-                      <>
-                        <div className="flex justify-between text-sm">
-                          <span>Extras</span>
-                          <span></span>
-                        </div>
-                        {selectedExtras.map((extraId) => {
-                          const extra = extrasOptions.find(e => e.id === extraId);
-                          const quantity = extraQuantities[extraId] || 1;
-                          const extraPrice = extrasPricing[extraId as keyof typeof extrasPricing] || 0;
-                          const totalExtraPrice = extraPrice * quantity;
-                          
-                          let displayName = extra?.name || '';
-                          if (quantity > 1 && quantityExtras.includes(extraId)) {
-                            displayName = `${quantity} ${displayName}`;
-                          }
-                          
-                          return (
-                            <div key={extraId} className="flex justify-between text-sm pl-4">
-                              <span className="text-xs">{displayName}</span>
-                              <span className="text-xs">$ {totalExtraPrice.toFixed(2)}</span>
-                            </div>
-                          );
-                        })}
-                      </>
-                    )}
-
-                    <div className="flex justify-between text-sm border-t border-white/20 pt-2">
-                      <span>Subtotal</span>
-                      <span>$ {pricing.subtotal.toFixed(2)}</span>
-                    </div>
-                    <div className="flex justify-between text-sm">
-                      <span>GST</span>
-                      <span>$ {pricing.gst.toFixed(2)}</span>
-                    </div>
-                    {pricing.discountAmount > 0 && (
-                      <div className="flex justify-between text-sm text-yellow-300">
-                        <span>Discount ({pricing.discountPercentage}% off)</span>
-                        <span>-$ {pricing.discountAmount.toFixed(2)}</span>
-                      </div>
-                    )}
-                    <div className="flex justify-between font-bold text-lg border-t border-white/20 pt-2">
-                      <span>Total Price</span>
-                      <span>$ {pricing.total.toFixed(2)}</span>
-                    </div>
-                  </div>
-                </details>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-
-        {/* Main content with padding to account for fixed header */}
-        <div className="pt-32">
+        <div className="sticky top-20 z-10 mb-6">
           <Card className="bg-primary text-white">
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
@@ -1050,8 +949,8 @@ const BookingQuote = () => {
               </div>
 
               {/* Progress Steps */}
-              <div className="flex items-center justify-center mb-8 overflow-x-auto">
-                <div className="flex items-center gap-2 min-w-max px-4">
+              <div className="flex items-center justify-center mb-8">
+                <div className="flex items-center gap-4">
                   {[1, 2, 3, 4, 5].map((step, index) => (
                     <div key={step} className="flex items-center">
                       <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold border-2 ${
@@ -1062,7 +961,7 @@ const BookingQuote = () => {
                         {step}
                       </div>
                       {index < 4 && (
-                        <div className={`w-6 h-0.5 mx-1 ${
+                        <div className={`w-8 h-0.5 mx-2 ${
                           currentStep > step ? "bg-primary" : "bg-gray-300"
                         }`}></div>
                       )}
@@ -1151,7 +1050,7 @@ const BookingQuote = () => {
                         {/* Bedrooms */}
                         <div>
                           <h4 className="font-medium mb-3">Bedrooms</h4>
-                          <div className="flex gap-3 flex-wrap">
+                          <div className="flex gap-2">
                             {[1, 2, 3, 4, 5, 6].map((num) => (
                               <button
                                 key={num}
@@ -1159,7 +1058,7 @@ const BookingQuote = () => {
                                   setSelectedBedrooms(num);
                                   setShowValidationErrors(false);
                                 }}
-                                className={`w-12 h-12 rounded border-2 font-medium transition-all flex items-center justify-center ${
+                                className={`w-10 h-10 rounded border-2 font-medium transition-all ${
                                   selectedBedrooms === num
                                     ? "border-primary bg-primary text-white"
                                     : showValidationErrors && !selectedBedrooms
@@ -1176,7 +1075,7 @@ const BookingQuote = () => {
                         {/* Storeys */}
                         <div>
                           <h4 className="font-medium mb-3">Storeys</h4>
-                          <div className="flex gap-3 flex-wrap">
+                          <div className="flex gap-2">
                             {[1, 2, 3].map((num) => (
                               <button
                                 key={num}
@@ -1184,7 +1083,7 @@ const BookingQuote = () => {
                                   setSelectedStoreys(num);
                                   setShowValidationErrors(false);
                                 }}
-                                className={`w-12 h-12 rounded border-2 font-medium transition-all flex items-center justify-center ${
+                                className={`w-10 h-10 rounded border-2 font-medium transition-all ${
                                   selectedStoreys === num
                                     ? "border-primary bg-primary text-white"
                                     : showValidationErrors && !selectedStoreys
@@ -1201,7 +1100,7 @@ const BookingQuote = () => {
                         {/* Bathrooms */}
                         <div>
                           <h4 className="font-medium mb-3">Bathrooms</h4>
-                          <div className="flex gap-3 flex-wrap">
+                          <div className="flex gap-2">
                             {[1, 2, 3, 4, 5, 6].map((num) => (
                               <button
                                 key={num}
@@ -1209,7 +1108,7 @@ const BookingQuote = () => {
                                   setSelectedBathrooms(num);
                                   setShowValidationErrors(false);
                                 }}
-                                className={`w-12 h-12 rounded border-2 font-medium transition-all flex items-center justify-center ${
+                                className={`w-10 h-10 rounded border-2 font-medium transition-all ${
                                   selectedBathrooms === num
                                     ? "border-primary bg-primary text-white"
                                     : showValidationErrors && !selectedBathrooms
@@ -1226,7 +1125,7 @@ const BookingQuote = () => {
                         {/* Laundries */}
                         <div>
                           <h4 className="font-medium mb-3">Laundries</h4>
-                          <div className="flex gap-3 flex-wrap">
+                          <div className="flex gap-2">
                             {[0, 1, 2].map((num) => (
                               <button
                                 key={num}
@@ -1234,7 +1133,7 @@ const BookingQuote = () => {
                                   setSelectedLaundries(num);
                                   setShowValidationErrors(false);
                                 }}
-                                className={`w-12 h-12 rounded border-2 font-medium transition-all flex items-center justify-center ${
+                                className={`w-10 h-10 rounded border-2 font-medium transition-all ${
                                   selectedLaundries === num
                                     ? "border-primary bg-primary text-white"
                                     : showValidationErrors && selectedLaundries === null
