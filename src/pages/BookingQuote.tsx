@@ -380,16 +380,22 @@ const BookingQuote = () => {
 
     const discountAmount = (totalBeforeDiscount * discountPercentage) / 100;
     const subtotal = totalBeforeDiscount - discountAmount;
-    const gst = subtotal * 0.1;
-    const total = subtotal + gst;
+    const calculatedGst = subtotal * 0.1;
+    const calculatedTotal = subtotal + calculatedGst;
+    
+    // Round up total to nearest dollar
+    const roundedTotal = Math.ceil(calculatedTotal);
+    
+    // Adjust GST to account for the rounding difference
+    const adjustedGst = calculatedGst + (roundedTotal - calculatedTotal);
 
     return {
       basePrice,
       extrasPrice,
       subtotal: Math.round(subtotal * 100) / 100,
-      gst: Math.round(gst * 100) / 100,
-      total: Math.ceil(total), // Always round up to nearest dollar
-      totalCents: Math.ceil(total) * 100,
+      gst: Math.round(adjustedGst * 100) / 100,
+      total: roundedTotal,
+      totalCents: roundedTotal * 100,
       discountPercentage,
       discountAmount: Math.round(discountAmount * 100) / 100
     };
