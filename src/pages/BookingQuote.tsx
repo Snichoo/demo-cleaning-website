@@ -455,9 +455,18 @@ const BookingQuote = () => {
 
   const handleNext = () => {
     if (currentStep === 1) {
-      if (!selectedService || !selectedBedrooms || !selectedBathrooms || selectedLaundries === null || !selectedStoreys) {
-        setShowValidationErrors(true);
-        return;
+      // For hourly clean, only require service selection and hours (stored in selectedBedrooms)
+      if (selectedService === "Hourly Clean") {
+        if (!selectedService || !selectedBedrooms) {
+          setShowValidationErrors(true);
+          return;
+        }
+      } else {
+        // For other services, require all fields
+        if (!selectedService || !selectedBedrooms || !selectedBathrooms || selectedLaundries === null || !selectedStoreys) {
+          setShowValidationErrors(true);
+          return;
+        }
       }
       setCurrentStep(2);
     } else if (currentStep === 2) {
@@ -781,8 +790,8 @@ const BookingQuote = () => {
                     </div>
                   </div>
 
-                  {/* Home Size - Only show after service selection */}
-                  {selectedService && (
+                  {/* Home Size - Only show after service selection and for non-hourly services */}
+                  {selectedService && selectedService !== "Hourly Clean" && (
                     <div className="mb-8">
                       <h3 className="text-2xl font-semibold mb-4">How big is your home?</h3>
                       {showValidationErrors && (!selectedBedrooms || !selectedBathrooms || selectedLaundries === null || !selectedStoreys) && (
@@ -897,6 +906,61 @@ const BookingQuote = () => {
                             ))}
                           </div>
                         </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Hourly Clean Specific Form */}
+                  {selectedService === "Hourly Clean" && (
+                    <div className="mb-8 space-y-6">
+                      {/* Labour Hours Dropdown */}
+                      <div>
+                        <h3 className="text-2xl font-semibold mb-4">How many labour hours?</h3>
+                        {showValidationErrors && !selectedBedrooms && (
+                          <div className="text-red-500 text-sm mb-2">Please select the number of hours</div>
+                        )}
+                        <Select 
+                          onValueChange={(value) => {
+                            setSelectedBedrooms(parseInt(value)); // Using bedrooms field to store hours
+                            setSelectedBathrooms(1); // Set defaults for required fields
+                            setSelectedStoreys(1);
+                            setSelectedLaundries(0);
+                            setShowValidationErrors(false);
+                          }} 
+                          value={selectedBedrooms?.toString() || ""}
+                        >
+                          <SelectTrigger className="w-full">
+                            <SelectValue placeholder="Choose hours" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {Array.from({length: 22}, (_, i) => i + 3).map((hours) => (
+                              <SelectItem key={hours} value={hours.toString()}>
+                                {hours} {hours === 1 ? 'hour' : 'hours'}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      {/* What would you like done */}
+                      <div>
+                        <h3 className="text-2xl font-semibold mb-4">What would you like done?</h3>
+                        <p className="text-base text-gray-600 mb-4">
+                          For hourly services, please list what you would like done in the comments section. Cleaners will 
+                          only work for the allotted time. If 2 cleaners attend then they will split the labour hours booked 
+                          between them. You can approve additional time on the day if needed.
+                        </p>
+                        <p className="text-base text-gray-600 mb-4">
+                          There are certain items that we do not clean or guarantee due to health and safety risks, 
+                          liability and complexity. You can familiarize yourself with the list of{" "}
+                          <Link to="/faq" className="text-primary hover:underline">Service Exclusions</Link>
+                        </p>
+                        <Textarea
+                          placeholder="dusting, vacuum carpets, sweep & mop floors, etc"
+                          value={additionalInfo.notes}
+                          onChange={(e) => setAdditionalInfo({...additionalInfo, notes: e.target.value})}
+                          className="min-h-[120px]"
+                        />
                       </div>
                     </div>
                   )}
