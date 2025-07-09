@@ -352,25 +352,25 @@ const BookingQuote = () => {
     // Add extras pricing
     let extrasPrice = 0;
     const extrasPricing = {
-      "deep-initial": 80, // Deep/Initial Clean for General Clean
-      "deep-clean": 80, // Deep Clean for End of Lease
-      "carpet-steam": 69, // $69 per area for all service types
-      "wall-washing": 69, // $69/hr for Deep Clean and End of Lease
-      "inside-windows": 64, // $64 for 1-3 bedroom homes (General/Deep), Included for End of Lease
-      "sliding-doors": 34, // $34 per set (1 set included for End of Lease)
-      "blinds": 33, // $33 per set for all service types
-      "extra-oven": 64, // $64 for End of Lease (additional ovens)
-      "inside-oven": 64, // $64 for General/Deep Clean, Included for End of Lease
-      "rangehood": 64, // $64 for General/Deep Clean, Included for End of Lease
-      "inside-fridge": 34, // $34 for Deep Clean and End of Lease
-      "inside-dishwasher": 34, // $34 for Deep Clean and End of Lease
-      "inside-cupboards": 64, // $64/hr for Deep Clean, Included for End of Lease
-      "tumble-dryer": 34, // $34 for Deep Clean and End of Lease
-      "small-balcony": 34, // $34 each for all service types
-      "large-balcony": 64, // $64 each for all service types
-      "garage-sweep": 34, // $34 per car spot for Deep Clean and End of Lease
-      "flea-treatment": 199, // $199 for End of Lease
-      "change-bedsheets": 17 // $17 per bed for General and Deep Clean
+      "deep-initial": 72.73, // $80 / 1.1 (Deep/Initial Clean for General Clean)
+      "deep-clean": 72.73, // $80 / 1.1 (Deep Clean for End of Lease)
+      "carpet-steam": 62.73, // $69 / 1.1 per area for all service types
+      "wall-washing": 62.73, // $69 / 1.1 per hour for Deep Clean and End of Lease
+      "inside-windows": 58.18, // $64 / 1.1 for 1-3 bedroom homes (General/Deep), Included for End of Lease
+      "sliding-doors": 30.91, // $34 / 1.1 per set (1 set included for End of Lease)
+      "blinds": 30.00, // $33 / 1.1 per set for all service types
+      "extra-oven": 58.18, // $64 / 1.1 for End of Lease (additional ovens)
+      "inside-oven": 58.18, // $64 / 1.1 for General/Deep Clean, Included for End of Lease
+      "rangehood": 58.18, // $64 / 1.1 for General/Deep Clean, Included for End of Lease
+      "inside-fridge": 30.91, // $34 / 1.1 for Deep Clean and End of Lease
+      "inside-dishwasher": 30.91, // $34 / 1.1 for Deep Clean and End of Lease
+      "inside-cupboards": 58.18, // $64 / 1.1 per hour for Deep Clean, Included for End of Lease
+      "tumble-dryer": 30.91, // $34 / 1.1 for Deep Clean and End of Lease
+      "small-balcony": 30.91, // $34 / 1.1 each for all service types
+      "large-balcony": 58.18, // $64 / 1.1 each for all service types
+      "garage-sweep": 30.91, // $34 / 1.1 per car spot for Deep Clean and End of Lease
+      "flea-treatment": 180.91, // $199 / 1.1 for End of Lease
+      "change-bedsheets": 15.45 // $17 / 1.1 per bed for General and Deep Clean
     };
 
     selectedExtras.forEach(extraId => {
@@ -385,7 +385,7 @@ const BookingQuote = () => {
         // For sliding doors, first set is included, additional sets are $34
         if (extraId === "sliding-doors") {
           const quantity = extraQuantities[extraId] || 1;
-          baseExtraPrice = Math.max(0, quantity - 1) * 34; // First set free, additional sets $34
+          baseExtraPrice = Math.max(0, quantity - 1) * 30.91; // First set free, additional sets $34/1.1
           extrasPrice += baseExtraPrice;
           return;
         }
