@@ -1046,6 +1046,8 @@ const BookingQuote = () => {
                                    ? "brightness-0 invert" 
                                    : ""
                                }`}
+                               loading="lazy"
+                               decoding="async"
                              />
                              <span className="font-medium">{service.name}</span>
                            </div>
@@ -1452,6 +1454,8 @@ const BookingQuote = () => {
                                     ? 'brightness-0 invert' 
                                     : ''
                                 }`}
+                                loading="lazy"
+                                decoding="async"
                               />
                             )}
                             <span className="text-sm font-medium leading-tight">{extra.name}</span>
