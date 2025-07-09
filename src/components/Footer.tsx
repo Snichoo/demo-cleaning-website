@@ -27,10 +27,10 @@ const Footer = () => {
                 <Mail className="h-5 w-5 text-muted-foreground" />
                 <div>
                   <a 
-                    href="mailto:hello@tidystar.com.au" 
+                    href="mailto:contact@tidystarcleaning.com.au" 
                     className="text-muted-foreground hover:text-foreground transition-colors duration-300"
                   >
-                    hello@tidystar.com.au
+                    contact@tidystarcleaning.com.au
                   </a>
                   <p className="text-sm text-muted-foreground">24/7 support</p>
                 </div>

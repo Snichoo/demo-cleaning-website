@@ -1,4 +1,5 @@
-import { useState } from "react";
+import React from "react";
+import { useForm, ValidationError } from '@formspree/react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -7,30 +8,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "react-router-dom";
 import { Phone, Mail, MessageSquare, CheckCircle } from "lucide-react";
 import Header from "@/components/Header";
-import { toast } from "sonner";
 import Footer from "@/components/Footer";
 
 const ContactUs = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    message: ""
-  });
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Handle form submission here
-    toast.success("Message sent successfully! We'll get back to you soon.");
-    setFormData({ name: "", email: "", phone: "", message: "" });
-  };
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData(prev => ({
-      ...prev,
-      [e.target.name]: e.target.value
-    }));
-  };
+  const [state, handleSubmit] = useForm("myzjqlon");
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background to-muted/20 pt-20 sm:pt-24 lg:pt-28">
@@ -116,7 +97,7 @@ const ContactUs = () => {
                       </div>
                       <div className="flex items-center gap-3">
                         <Mail className="h-5 w-5 text-primary" />
-                        <span className="text-foreground font-medium">hello@tidystar.com.au</span>
+                        <span className="text-foreground font-medium">contact@tidystarcleaning.com.au</span>
                       </div>
                     </div>
                   </CardContent>
@@ -139,70 +120,95 @@ const ContactUs = () => {
                   </p>
                 </CardHeader>
                 <CardContent>
-                  <form onSubmit={handleSubmit} className="space-y-6">
-                    <div className="grid md:grid-cols-2 gap-4">
+                  {state.succeeded ? (
+                    <div className="text-center py-8">
+                      <CheckCircle className="h-16 w-16 text-green-500 mx-auto mb-4" />
+                      <h3 className="text-2xl font-semibold text-green-700 mb-2">Thank you!</h3>
+                      <p className="text-muted-foreground">Your message has been sent successfully. We'll get back to you soon!</p>
+                    </div>
+                  ) : (
+                    <form onSubmit={handleSubmit} className="space-y-6">
+                      <div className="grid md:grid-cols-2 gap-4">
+                        <div>
+                          <Label htmlFor="name" className="text-sm font-medium text-foreground">Name *</Label>
+                          <Input
+                            id="name"
+                            name="name"
+                            type="text"
+                            required
+                            className="mt-1 bg-background/50 border-input focus:border-primary focus:ring-primary/20"
+                            placeholder="Your full name"
+                          />
+                          <ValidationError 
+                            prefix="Name" 
+                            field="name"
+                            errors={state.errors}
+                            className="text-red-500 text-sm mt-1"
+                          />
+                        </div>
+                        <div>
+                          <Label htmlFor="phone" className="text-sm font-medium text-foreground">Phone Number</Label>
+                          <Input
+                            id="phone"
+                            name="phone"
+                            type="tel"
+                            className="mt-1 bg-background/50 border-input focus:border-primary focus:ring-primary/20"
+                            placeholder="(02) 1234 5678"
+                          />
+                          <ValidationError 
+                            prefix="Phone" 
+                            field="phone"
+                            errors={state.errors}
+                            className="text-red-500 text-sm mt-1"
+                          />
+                        </div>
+                      </div>
+
                       <div>
-                        <Label htmlFor="name" className="text-sm font-medium text-foreground">Name *</Label>
+                        <Label htmlFor="email" className="text-sm font-medium text-foreground">Email Address *</Label>
                         <Input
-                          id="name"
-                          name="name"
-                          type="text"
-                          value={formData.name}
-                          onChange={handleChange}
+                          id="email"
+                          name="email"
+                          type="email"
                           required
                           className="mt-1 bg-background/50 border-input focus:border-primary focus:ring-primary/20"
-                          placeholder="Your full name"
+                          placeholder="your.email@example.com"
+                        />
+                        <ValidationError 
+                          prefix="Email" 
+                          field="email"
+                          errors={state.errors}
+                          className="text-red-500 text-sm mt-1"
                         />
                       </div>
+
                       <div>
-                        <Label htmlFor="phone" className="text-sm font-medium text-foreground">Phone Number</Label>
-                        <Input
-                          id="phone"
-                          name="phone"
-                          type="tel"
-                          value={formData.phone}
-                          onChange={handleChange}
-                          className="mt-1 bg-background/50 border-input focus:border-primary focus:ring-primary/20"
-                          placeholder="(02) 1234 5678"
+                        <Label htmlFor="message" className="text-sm font-medium text-foreground">Message *</Label>
+                        <Textarea
+                          id="message"
+                          name="message"
+                          required
+                          className="mt-1 bg-background/50 border-input focus:border-primary focus:ring-primary/20 min-h-[120px] resize-none"
+                          placeholder="Tell us about your cleaning needs or any questions you have..."
+                        />
+                        <ValidationError 
+                          prefix="Message" 
+                          field="message"
+                          errors={state.errors}
+                          className="text-red-500 text-sm mt-1"
                         />
                       </div>
-                    </div>
 
-                    <div>
-                      <Label htmlFor="email" className="text-sm font-medium text-foreground">Email Address *</Label>
-                      <Input
-                        id="email"
-                        name="email"
-                        type="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        required
-                        className="mt-1 bg-background/50 border-input focus:border-primary focus:ring-primary/20"
-                        placeholder="your.email@example.com"
-                      />
-                    </div>
-
-                    <div>
-                      <Label htmlFor="message" className="text-sm font-medium text-foreground">Message *</Label>
-                      <Textarea
-                        id="message"
-                        name="message"
-                        value={formData.message}
-                        onChange={handleChange}
-                        required
-                        className="mt-1 bg-background/50 border-input focus:border-primary focus:ring-primary/20 min-h-[120px] resize-none"
-                        placeholder="Tell us about your cleaning needs or any questions you have..."
-                      />
-                    </div>
-
-                    <Button 
-                      type="submit" 
-                      className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold py-3 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
-                    >
-                      <Mail className="mr-2 h-5 w-5" />
-                      Send Message
-                    </Button>
-                  </form>
+                      <Button 
+                        type="submit" 
+                        disabled={state.submitting}
+                        className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold py-3 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:transform-none"
+                      >
+                        <Mail className="mr-2 h-5 w-5" />
+                        {state.submitting ? "Sending..." : "Send Message"}
+                      </Button>
+                    </form>
+                  )}
                 </CardContent>
               </Card>
             </div>
