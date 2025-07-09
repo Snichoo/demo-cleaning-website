@@ -20,15 +20,15 @@ const Header = () => {
           
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex space-x-6 items-center">
-            <Link to="/faq" className="text-base text-foreground hover:text-primary transition-colors">
+            <Link to="/faq" className="text-base font-medium text-foreground hover:text-primary transition-colors">
               FAQ & Checklists
             </Link>
-            <Link to="/contact" className="text-base text-foreground hover:text-primary transition-colors">
+            <Link to="/contact" className="text-base font-medium text-foreground hover:text-primary transition-colors">
               Contact
             </Link>
             <a 
               href="tel:+61234567890" 
-              className="flex items-center space-x-2 text-base text-foreground hover:text-primary transition-colors"
+              className="flex items-center space-x-2 text-base font-semibold text-foreground hover:text-primary transition-colors"
             >
               <Phone className="h-4 w-4" />
               <span>(02) 3456 7890</span>
