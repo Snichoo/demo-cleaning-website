@@ -14,7 +14,7 @@ const Header = () => {
             <img 
               src="/lovable-uploads/1ed2297d-7264-473a-8ff6-5e76a56948df.png" 
               alt="TidyStar Cleaning" 
-              className="h-12 sm:h-16 md:h-20 lg:h-24 w-auto"
+              className="h-12 sm:h-16 md:h-20 lg:h-20 w-auto"
             />
           </Link>
           
