@@ -353,7 +353,7 @@ const BookingQuote = () => {
     let extrasPrice = 0;
     const extrasPricing = {
       "deep-initial": 59.09, // $65 / 1.1 (Deep/Initial Clean for General Clean)
-      "deep-clean": 72.73, // $80 / 1.1 (Deep Clean for End of Lease)
+      "deep-clean": 59.09, // $65 / 1.1 (Deep Clean for End of Lease)
       "carpet-steam": 62.73, // $69 / 1.1 per area for all service types
       "wall-washing": 62.73, // $69 / 1.1 per hour for Deep Clean and End of Lease
       "inside-windows": 58.18, // $64 / 1.1 for 1-3 bedroom homes (General/Deep), Included for End of Lease
@@ -427,7 +427,7 @@ const BookingQuote = () => {
   }, [selectedService, selectedBedrooms, selectedBathrooms, selectedStoreys, selectedLaundries, selectedExtras, extraQuantities, selectedFrequency]);
 
   // Extras that require quantity selection
-  const quantityExtras = ["carpet-steam", "sliding-doors", "blinds", "small-balcony", "large-balcony", "change-bedsheets", "garage-sweep", "extra-oven"];
+  const quantityExtras = ["carpet-steam", "sliding-doors", "blinds", "small-balcony", "large-balcony", "change-bedsheets", "garage-sweep", "extra-oven", "wall-washing"];
 
   const services = [
     {
