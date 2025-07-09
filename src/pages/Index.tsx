@@ -146,17 +146,17 @@ const Index = () => {
                 <span className="text-xs sm:text-base lg:text-xl">Sydney&apos;s #1 Rated Cleaning Service</span>
               </div>
               
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-8xl font-bold text-primary-foreground leading-tight drop-shadow-lg">
-                The Best
+                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-8xl font-bold text-primary-foreground leading-tight drop-shadow-lg">
+                <span className="text-orange-400 drop-shadow-lg">TidyStar</span>
                 <br />
-                <span className="text-primary-foreground">Cleaning Service</span>
+                <span className="text-primary-foreground">The Best Cleaning Service</span>
                 <br />
                 in <span className="text-orange-400 drop-shadow-lg">Sydney</span>
               </h1>
               
               <p className="text-base sm:text-lg lg:text-2xl text-primary-foreground/90 leading-relaxed max-w-2xl drop-shadow-sm">
                 Use our booking form to create a customised quote for a cleaning service in Sydney. 
-                Then book your Simply Spotless home cleaning service or end of lease cleaning online in 2 minutes.
+                Then book your TidyStar home cleaning service or end of lease cleaning online in 2 minutes.
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 sm:gap-6">
