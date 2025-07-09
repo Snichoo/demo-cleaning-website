@@ -832,9 +832,108 @@ const BookingQuote = () => {
       </div>
 
       <div className="container mx-auto px-4 py-8 pt-24 max-w-full">
+        {/* Fixed Quote Summary */}
+        <div className="sticky top-20 z-10 mb-6">
+          <Card className="bg-primary text-white">
+            <CardContent className="p-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-xl font-bold">Order Summary</h3>
+                <div className="flex items-center gap-4">
+                  <span className="text-xl font-bold">$ {pricing.total.toFixed(2)}</span>
+                </div>
+              </div>
+              <details className="mt-2">
+                <summary className="cursor-pointer text-sm hover:underline flex items-center gap-1">
+                  See details
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </summary>
+                <div className="mt-4 space-y-3">
+                  <div className="flex justify-between text-sm">
+                    <span>Service</span>
+                    <div className="text-right">
+                      <div>{selectedService || "Not selected"}</div>
+                      {selectedService && <div>$ {pricing.servicePrice.toFixed(2)}</div>}
+                    </div>
+                  </div>
+                  
+                  {/* For Hourly Clean, show number of hours */}
+                  {selectedService === "Hourly Clean" && selectedBedrooms && (
+                    <div className="flex justify-between text-sm">
+                      <span>Hours</span>
+                      <span className="font-medium">{selectedBedrooms} hours</span>
+                    </div>
+                  )}
+                  
+                  {/* For non-hourly services, show home size details */}
+                  {selectedService && selectedService !== "Hourly Clean" && (selectedBedrooms || selectedBathrooms || selectedLaundries !== null || selectedStoreys) && (
+                    <div className="flex justify-between text-sm">
+                      <span>Home size</span>
+                      <div className="text-right">
+                        {selectedBedrooms && <div>{selectedBedrooms} Bedroom Home</div>}
+                        {selectedBathrooms && <div>{selectedBathrooms} Bathrooms</div>}
+                        {selectedLaundries !== null && <div>{selectedLaundries} Laundry room/cupboard</div>}
+                        {selectedStoreys && <div>{selectedStoreys} Storey/Levels</div>}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Selected Extras */}
+                  {selectedExtras.length > 0 && (
+                    <>
+                      <div className="flex justify-between text-sm">
+                        <span>Extras</span>
+                        <span></span>
+                      </div>
+                      {selectedExtras.map((extraId) => {
+                        const extra = extrasOptions.find(e => e.id === extraId);
+                        const quantity = extraQuantities[extraId] || 1;
+                        const extraPrice = extrasPricing[extraId as keyof typeof extrasPricing] || 0;
+                        const totalExtraPrice = extraPrice * quantity;
+                        
+                        let displayName = extra?.name || '';
+                        if (quantity > 1 && quantityExtras.includes(extraId)) {
+                          displayName = `${quantity} ${displayName}`;
+                        }
+                        
+                        return (
+                          <div key={extraId} className="flex justify-between text-sm pl-4">
+                            <span className="text-xs">{displayName}</span>
+                            <span className="text-xs">$ {totalExtraPrice.toFixed(2)}</span>
+                          </div>
+                        );
+                      })}
+                    </>
+                  )}
+
+                  <div className="flex justify-between text-sm border-t border-white/20 pt-2">
+                    <span>Subtotal</span>
+                    <span>$ {pricing.subtotal.toFixed(2)}</span>
+                  </div>
+                  <div className="flex justify-between text-sm">
+                    <span>GST</span>
+                    <span>$ {pricing.gst.toFixed(2)}</span>
+                  </div>
+                  {pricing.discountAmount > 0 && (
+                    <div className="flex justify-between text-sm text-yellow-300">
+                      <span>Discount ({pricing.discountPercentage}% off)</span>
+                      <span>-$ {pricing.discountAmount.toFixed(2)}</span>
+                    </div>
+                  )}
+                  <div className="flex justify-between font-bold text-lg border-t border-white/20 pt-2">
+                    <span>Total Price</span>
+                    <span>$ {pricing.total.toFixed(2)}</span>
+                  </div>
+                </div>
+              </details>
+            </CardContent>
+          </Card>
+        </div>
+
         <div className="grid lg:grid-cols-3 gap-8 max-w-full">
           {/* Main Content */}
-          <div className="lg:col-span-2 max-w-full overflow-x-hidden">
+          <div className="lg:col-span-3 max-w-full overflow-x-hidden">
             <div className="bg-white rounded-lg shadow-sm p-6 sm:p-8 max-w-full">
               {/* Header */}
               <div className="mb-8">
@@ -850,43 +949,24 @@ const BookingQuote = () => {
               </div>
 
               {/* Progress Steps */}
-              <div className="flex items-center mb-8 overflow-x-auto max-w-full">
-                <div className="flex items-center min-w-max">
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold ${
-                    currentStep >= 1 ? "bg-primary text-white" : "bg-gray-300 text-gray-600"
-                  }`}>
-                    1
-                  </div>
-                  <div className="w-12 h-0.5 bg-gray-300 mx-2"></div>
-                </div>
-                <div className="flex items-center min-w-max">
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold ${
-                    currentStep >= 2 ? "bg-primary text-white" : "bg-gray-300 text-gray-600"
-                  }`}>
-                    2
-                  </div>
-                  <div className="w-12 h-0.5 bg-gray-300 mx-2"></div>
-                </div>
-                <div className="flex items-center min-w-max">
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold ${
-                    currentStep >= 3 ? "bg-primary text-white" : "bg-gray-300 text-gray-600"
-                  }`}>
-                    3
-                  </div>
-                  <div className="w-12 h-0.5 bg-gray-300 mx-2"></div>
-                </div>
-                <div className="flex items-center min-w-max">
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold ${
-                    currentStep >= 4 ? "bg-primary text-white" : "bg-gray-300 text-gray-600"
-                  }`}>
-                    4
-                  </div>
-                  <div className="w-12 h-0.5 bg-gray-300 mx-2"></div>
-                </div>
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold ${
-                  currentStep >= 5 ? "bg-primary text-white" : "bg-gray-300 text-gray-600"
-                }`}>
-                  5
+              <div className="flex items-center justify-center mb-8">
+                <div className="flex items-center gap-4">
+                  {[1, 2, 3, 4, 5].map((step, index) => (
+                    <div key={step} className="flex items-center">
+                      <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold border-2 ${
+                        currentStep >= step 
+                          ? "bg-primary text-white border-primary" 
+                          : "bg-white text-gray-400 border-gray-300"
+                      }`}>
+                        {step}
+                      </div>
+                      {index < 4 && (
+                        <div className={`w-8 h-0.5 mx-2 ${
+                          currentStep > step ? "bg-primary" : "bg-gray-300"
+                        }`}></div>
+                      )}
+                    </div>
+                  ))}
                 </div>
               </div>
 
@@ -1958,116 +2038,6 @@ const BookingQuote = () => {
                   </Elements>
                 </>
               )}
-            </div>
-          </div>
-
-          {/* Quote Summary and Testimonials Sidebar */}
-          <div className="lg:col-span-1 space-y-6">
-            {/* Quote Summary */}
-            <div className="sticky top-8">
-              <Card className="bg-primary text-white">
-                <CardContent className="p-6">
-                  <h3 className="text-xl font-bold mb-4">Quote Summary</h3>
-                  
-                  <div className="space-y-3 mb-4">
-                    <div className="flex justify-between text-sm">
-                      <span>Service</span>
-                      <div className="text-right">
-                        <div>{selectedService || "Not selected"}</div>
-                        {selectedService && <div>$ {pricing.servicePrice.toFixed(2)}</div>}
-                      </div>
-                    </div>
-                    
-                    {/* For Hourly Clean, show number of hours */}
-                    {selectedService === "Hourly Clean" && selectedBedrooms && (
-                      <div className="flex justify-between text-sm">
-                        <span>Hours</span>
-                        <span className="font-medium">{selectedBedrooms} hours</span>
-                      </div>
-                    )}
-                    
-                    {/* For non-hourly services, show home size details */}
-                    {selectedService && selectedService !== "Hourly Clean" && (selectedBedrooms || selectedBathrooms || selectedLaundries !== null || selectedStoreys) && (
-                      <div className="flex justify-between text-sm">
-                        <span>Home size</span>
-                        <div className="text-right">
-                          {selectedBedrooms && <div>{selectedBedrooms} Bedroom Home</div>}
-                          {selectedBathrooms && <div>{selectedBathrooms} Bathrooms</div>}
-                          {selectedLaundries !== null && <div>{selectedLaundries} Laundry room/cupboard</div>}
-                          {selectedStoreys && <div>{selectedStoreys} Storey/Levels</div>}
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Selected Extras with individual pricing */}
-                    {selectedExtras.length > 0 && (
-                      <>
-                        <div className="flex justify-between text-sm">
-                          <span>Extras</span>
-                          <span></span>
-                        </div>
-                        {selectedExtras.map((extraId) => {
-                          const extra = extrasOptions.find(e => e.id === extraId);
-                          const quantity = extraQuantities[extraId] || 1;
-                          const extraPrice = extrasPricing[extraId as keyof typeof extrasPricing] || 0;
-                          const totalExtraPrice = extraPrice * quantity;
-                          
-                          // Create a shorter display name
-                          let displayName = extra?.name || '';
-                          if (quantity > 1 && quantityExtras.includes(extraId)) {
-                            displayName = `${quantity} ${displayName}`;
-                          } else if (quantity > 1) {
-                            displayName = `${quantity} ${displayName}`;
-                          }
-                          
-                          return (
-                            <div key={extraId} className="flex justify-between text-sm pl-4">
-                              <span className="text-xs opacity-90 truncate max-w-[200px]">
-                                {displayName}
-                              </span>
-                              <span className="text-xs">$ {totalExtraPrice.toFixed(2)}</span>
-                            </div>
-                          );
-                        })}
-                      </>
-                    )}
-
-                    {/* Selected Frequency */}
-                    {selectedFrequency && (
-                      <div className="flex justify-between text-sm">
-                        <span>Frequency</span>
-                        <div className="text-right">
-                          <div>{selectedFrequency}</div>
-                          {selectedFrequency === "Weekly" && <div className="text-yellow-300 font-medium">20% discount</div>}
-                          {selectedFrequency === "Fortnightly" && <div className="text-yellow-300 font-medium">15% discount</div>}
-                          {selectedFrequency === "Monthly" && <div className="text-yellow-300 font-medium">10% discount</div>}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="border-t border-white/20 pt-4 space-y-2">
-                    <div className="flex justify-between text-sm border-t border-white/20 pt-2">
-                      <span>Subtotal</span>
-                      <span>$ {pricing.subtotal.toFixed(2)}</span>
-                    </div>
-                    <div className="flex justify-between text-sm">
-                      <span>GST</span>
-                      <span>$ {pricing.gst.toFixed(2)}</span>
-                    </div>
-                    {pricing.discountAmount > 0 && (
-                      <div className="flex justify-between text-sm text-yellow-300">
-                        <span>Discount ({pricing.discountPercentage}% off)</span>
-                        <span>-$ {pricing.discountAmount.toFixed(2)}</span>
-                      </div>
-                    )}
-                    <div className="flex justify-between font-bold text-lg border-t border-white/20 pt-2">
-                      <span>Total Price</span>
-                      <span>$ {pricing.total.toFixed(2)}</span>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
             </div>
           </div>
 
