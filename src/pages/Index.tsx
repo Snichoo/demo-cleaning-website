@@ -507,9 +507,9 @@ const Index = () => {
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <div className="lg:order-1">
               <img 
-                src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80"
-                alt="Person using laptop to select cleaning service"
-                className="w-full h-64 sm:h-80 lg:h-96 object-cover rounded-xl shadow-lg"
+                src="/lovable-uploads/51bfd66f-03c3-4e8c-843d-42671edaea75.png"
+                alt="Select cleaning service type and home information"
+                className="rounded-xl shadow-lg"
               />
             </div>
             <div className="lg:order-2 space-y-4">
@@ -545,9 +545,9 @@ const Index = () => {
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <div className="lg:order-2">
               <img 
-                src="https://images.unsplash.com/photo-1721322800607-8c38375eef04?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80"
-                alt="Clean modern living room"
-                className="w-full h-64 sm:h-80 lg:h-96 object-cover rounded-xl shadow-lg"
+                src="/lovable-uploads/baa4bec1-bd5b-4678-984d-00ff13269a2c.png"
+                alt="Add extras to customise your cleaning service"
+                className="rounded-xl shadow-lg"
               />
             </div>
             <div className="lg:order-1 space-y-4">
@@ -586,9 +586,9 @@ const Index = () => {
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <div className="lg:order-1">
               <img 
-                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80"
-                alt="Laptop showing booking frequency options"
-                className="w-full h-64 sm:h-80 lg:h-96 object-cover rounded-xl shadow-lg"
+                src="/lovable-uploads/15553218-5030-4e0b-b103-7be9df46663b.png"
+                alt="Choose the frequency of your service"
+                className="rounded-xl shadow-lg"
               />
             </div>
             <div className="lg:order-2 space-y-4">
