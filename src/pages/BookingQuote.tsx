@@ -483,7 +483,7 @@ const BookingQuote = () => {
     { 
       id: "inside-oven", 
       name: "Inside the Oven", 
-      icon: "/lovable-uploads/423350d3-6551-4baf-96d8-c0e8823fc17a.png",
+      icon: "/lovable-uploads/9261e7a9-309f-4be3-a034-7ffff3540067.png",
       description: "Professional cleaning of the oven interior, including oven trays and racks.",
       services: ["General Clean", "Deep Clean"]
     },
