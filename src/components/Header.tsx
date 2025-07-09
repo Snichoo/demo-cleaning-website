@@ -10,8 +10,8 @@ const Header = () => {
     <header className="fixed top-0 left-0 right-0 bg-background/95 backdrop-blur-sm border-b border-border z-50">
       <div className="container mx-auto px-4 py-3 sm:py-4">
         <div className="flex justify-between items-center">
-          <Link to="/" className="text-lg sm:text-2xl font-bold text-primary">
-            ⭐ TidyStar Cleaning
+          <Link to="/" className="text-sm sm:text-lg md:text-2xl font-bold text-primary">
+            ⭐ TidyStar
           </Link>
           
           {/* Desktop Navigation */}
@@ -38,52 +38,51 @@ const Header = () => {
               className="flex items-center space-x-1 text-sm text-foreground hover:text-primary transition-colors"
             >
               <Phone className="h-4 w-4" />
-              <span className="hidden sm:inline">(02) 3456 7890</span>
+              <span>(02) 3456 7890</span>
             </a>
             <Button variant="default" size="sm" className="text-sm" asChild>
               <Link to="/booking">Quote</Link>
             </Button>
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Navigation - Always visible */}
+          <div className="flex md:hidden items-center space-x-2">
+            <a 
+              href="tel:+61234567890" 
+              className="flex items-center text-primary hover:text-primary/80 transition-colors"
+              aria-label="Call us"
+            >
+              <Phone className="h-4 w-4" />
+            </a>
+            <Button variant="default" size="sm" className="text-xs px-3 py-2" asChild>
+              <Link to="/booking">Quote</Link>
+            </Button>
+          </div>
+
+          {/* Mobile Menu Button - Only for FAQ */}
           <button
-            className="md:hidden"
+            className="md:hidden ml-2"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Toggle mobile menu"
+            aria-label="Toggle menu"
           >
             {isMobileMenuOpen ? (
-              <X className="h-6 w-6" />
+              <X className="h-5 w-5" />
             ) : (
-              <Menu className="h-6 w-6" />
+              <Menu className="h-5 w-5" />
             )}
           </button>
         </div>
 
-        {/* Mobile Navigation */}
+        {/* Mobile Menu - Only FAQ */}
         {isMobileMenuOpen && (
           <nav className="md:hidden mt-4 pb-4 border-t border-border pt-4">
-            <div className="flex flex-col space-y-4">
-              <Link 
-                to="/faq" 
-                className="text-base text-foreground hover:text-primary transition-colors"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                FAQ & Checklists
-              </Link>
-              <a 
-                href="tel:+61234567890" 
-                className="flex items-center space-x-2 text-base text-foreground hover:text-primary transition-colors"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                <Phone className="h-4 w-4" />
-                <span>(02) 3456 7890</span>
-              </a>
-              <Button variant="default" className="text-base w-full" asChild>
-                <Link to="/booking" onClick={() => setIsMobileMenuOpen(false)}>
-                  Get Your Quote
-                </Link>
-              </Button>
-            </div>
+            <Link 
+              to="/faq" 
+              className="block text-base text-foreground hover:text-primary transition-colors"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              FAQ & Checklists
+            </Link>
           </nav>
         )}
       </div>
