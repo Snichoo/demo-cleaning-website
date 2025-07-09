@@ -408,37 +408,73 @@ const Index = () => {
         <div className="container mx-auto px-4">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-center mb-8 sm:mb-12">What Makes Us Different?</h2>
           <div className="max-w-4xl mx-auto bg-card rounded-2xl shadow-service overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[600px]">
-                <thead className="bg-primary text-primary-foreground">
-                  <tr>
-                    <th className="text-left p-3 sm:p-4 text-sm sm:text-lg font-semibold">Benefits</th>
-                    <th className="text-center p-3 sm:p-4 text-sm sm:text-lg font-semibold">TidyStar Cleaning</th>
-                    <th className="text-center p-3 sm:p-4 text-sm sm:text-lg font-semibold">Standard Cleaning Companies</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {comparisonData.map((row, index) => (
-                    <tr key={index} className={index % 2 === 0 ? "bg-secondary/10" : "bg-background"}>
-                      <td className="p-3 sm:p-4 text-sm sm:text-lg font-medium">{row.benefit}</td>
-                      <td className="p-3 sm:p-4 text-center">
-                        {row.tidyStar ? (
-                          <Check className="w-5 h-5 sm:w-6 sm:h-6 text-accent mx-auto" />
-                        ) : (
-                          <X className="w-5 h-5 sm:w-6 sm:h-6 text-destructive mx-auto" />
-                        )}
-                      </td>
-                      <td className="p-3 sm:p-4 text-center">
-                        {row.standard ? (
-                          <Check className="w-5 h-5 sm:w-6 sm:h-6 text-accent mx-auto" />
-                        ) : (
-                          <X className="w-5 h-5 sm:w-6 sm:h-6 text-destructive mx-auto" />
-                        )}
-                      </td>
+            
+            {/* Desktop Table View */}
+            <div className="hidden sm:block">
+              <div className="overflow-x-auto">
+                <table className="w-full">
+                  <thead className="bg-primary text-primary-foreground">
+                    <tr>
+                      <th className="text-left p-3 sm:p-4 text-sm sm:text-lg font-semibold">Benefits</th>
+                      <th className="text-center p-3 sm:p-4 text-sm sm:text-lg font-semibold">TidyStar Cleaning</th>
+                      <th className="text-center p-3 sm:p-4 text-sm sm:text-lg font-semibold">Standard Cleaning Companies</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {comparisonData.map((row, index) => (
+                      <tr key={index} className={index % 2 === 0 ? "bg-secondary/10" : "bg-background"}>
+                        <td className="p-3 sm:p-4 text-sm sm:text-lg font-medium">{row.benefit}</td>
+                        <td className="p-3 sm:p-4 text-center">
+                          {row.tidyStar ? (
+                            <Check className="w-5 h-5 sm:w-6 sm:h-6 text-accent mx-auto" />
+                          ) : (
+                            <X className="w-5 h-5 sm:w-6 sm:h-6 text-destructive mx-auto" />
+                          )}
+                        </td>
+                        <td className="p-3 sm:p-4 text-center">
+                          {row.standard ? (
+                            <Check className="w-5 h-5 sm:w-6 sm:h-6 text-accent mx-auto" />
+                          ) : (
+                            <X className="w-5 h-5 sm:w-6 sm:h-6 text-destructive mx-auto" />
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {/* Mobile Card View */}
+            <div className="sm:hidden">
+              <div className="bg-primary text-primary-foreground p-4 text-center">
+                <h3 className="text-lg font-semibold">Benefits Comparison</h3>
+              </div>
+              <div className="space-y-4 p-4">
+                {comparisonData.map((row, index) => (
+                  <div key={index} className="bg-secondary/10 rounded-lg p-4">
+                    <h4 className="font-medium text-sm mb-3 text-center">{row.benefit}</h4>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="text-center">
+                        <div className="text-xs font-semibold text-muted-foreground mb-2">TidyStar</div>
+                        {row.tidyStar ? (
+                          <Check className="w-6 h-6 text-accent mx-auto" />
+                        ) : (
+                          <X className="w-6 h-6 text-destructive mx-auto" />
+                        )}
+                      </div>
+                      <div className="text-center">
+                        <div className="text-xs font-semibold text-muted-foreground mb-2">Standard</div>
+                        {row.standard ? (
+                          <Check className="w-6 h-6 text-accent mx-auto" />
+                        ) : (
+                          <X className="w-6 h-6 text-destructive mx-auto" />
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
