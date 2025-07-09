@@ -48,7 +48,6 @@ const Footer = () => {
                 <MapPin className="h-5 w-5 text-primary-foreground/80" />
                 <div>
                   <span className="text-primary-foreground/80">477 Pitt St, Haymarket, NSW</span>
-                  <p className="text-sm text-primary-foreground/60">Serving all areas</p>
                 </div>
               </li>
             </ul>
