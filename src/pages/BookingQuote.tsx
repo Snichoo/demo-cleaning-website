@@ -1238,6 +1238,15 @@ const BookingQuote = () => {
                           <span className="text-gray-600">Click to see our</span> <Link to="/faq" className="text-primary hover:underline">Checklist & Optional Extras</Link>
                         </p>
                       </>
+                    ) : selectedService === "End of Lease/Bond Clean" ? (
+                      <>
+                        <p className="text-base text-gray-600 mb-4">
+                          Customise your bond clean by adding optional extras and only pay for what you need. The bond cleaning package already includes your oven, rangehood, window interiors, cupboard interiors & more.
+                        </p>
+                        <p className="text-base text-gray-600 mb-4">
+                          <span className="text-gray-600">Click to see our</span> <Link to="/faq" className="text-primary hover:underline">Checklist & Optional Extras</Link>
+                        </p>
+                      </>
                     ) : (
                       <>
                         <p className="text-base text-gray-600 mb-2">
