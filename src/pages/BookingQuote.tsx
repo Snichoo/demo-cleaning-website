@@ -1833,7 +1833,16 @@ const BookingQuote = () => {
                       <span className="font-medium">{selectedService || "Not selected"}</span>
                     </div>
                     
-                    {selectedService && (selectedBedrooms || selectedBathrooms || selectedLaundries !== null || selectedStoreys) && (
+                    {/* For Hourly Clean, show number of hours */}
+                    {selectedService === "Hourly Clean" && selectedBedrooms && (
+                      <div className="flex justify-between text-sm">
+                        <span>Hours</span>
+                        <span className="font-medium">{selectedBedrooms} hours</span>
+                      </div>
+                    )}
+                    
+                    {/* For non-hourly services, show home size details */}
+                    {selectedService && selectedService !== "Hourly Clean" && (selectedBedrooms || selectedBathrooms || selectedLaundries !== null || selectedStoreys) && (
                       <div className="flex justify-between text-sm">
                         <span>Home size</span>
                         <div className="text-right">
