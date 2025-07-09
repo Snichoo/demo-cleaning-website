@@ -579,7 +579,7 @@ const BookingQuote = () => {
       id: "flea-treatment", 
       name: "End of Lease Flea Treatment", 
       icon: "/lovable-uploads/4f37f118-6180-45f8-a06b-27b9cb6f7e70.png",
-      description: "Professional flea treatment service for end of lease cleaning requirements.",
+      description: "This is necessary if you've had pets in your rental property. Our partnered pest control service technician will fumigate your property the day after your clean to ensure you can get your bond back.",
       services: ["End of Lease/Bond Clean"]
     },
     { 
@@ -1286,7 +1286,7 @@ const BookingQuote = () => {
                           }`}
                           onClick={() => toggleExtra(extra.id)}
                         >
-                          <Tooltip>
+                          <Tooltip key={`tooltip-${extra.id}`}>
                             <TooltipTrigger asChild>
                               <button 
                                 className="absolute top-2 right-2 p-1"
