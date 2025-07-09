@@ -1971,7 +1971,10 @@ const BookingQuote = () => {
                   <div className="space-y-3 mb-4">
                     <div className="flex justify-between text-sm">
                       <span>Service</span>
-                      <span className="font-medium">{selectedService || "Not selected"}</span>
+                      <div className="text-right">
+                        <div>{selectedService || "Not selected"}</div>
+                        {selectedService && <div>$ {pricing.servicePrice.toFixed(2)}</div>}
+                      </div>
                     </div>
                     
                     {/* For Hourly Clean, show number of hours */}
@@ -1995,18 +1998,24 @@ const BookingQuote = () => {
                       </div>
                     )}
 
-                    {/* Selected Extras */}
+                    {/* Selected Extras with individual pricing */}
                     {selectedExtras.length > 0 && (
                       <div className="flex justify-between text-sm">
                         <span>Extras</span>
                         <div className="text-right">
                           {selectedExtras.map((extraId) => {
                             const extra = extrasOptions.find(e => e.id === extraId);
-                            const quantity = extraQuantities[extraId];
+                            const quantity = extraQuantities[extraId] || 1;
+                            const extraPrice = extrasPricing[extraId as keyof typeof extrasPricing] || 0;
+                            const totalExtraPrice = extraPrice * quantity;
+                            
                             return (
-                              <div key={extraId}>
-                                {extra?.name}
-                                {quantity && quantity > 1 && ` (${quantity})`}
+                              <div key={extraId} className="flex justify-between w-full">
+                                <span>
+                                  {quantity > 1 && `${quantity} `}{extra?.name}
+                                  {quantity > 1 && quantityExtras.includes(extraId) && " (per piece/fixture)" }
+                                </span>
+                                <span>$ {totalExtraPrice.toFixed(2)}</span>
                               </div>
                             );
                           })}
@@ -2029,30 +2038,6 @@ const BookingQuote = () => {
                   </div>
 
                   <div className="border-t border-white/20 pt-4 space-y-2">
-                    {/* Service Cost */}
-                    <div className="flex justify-between text-sm">
-                      <span>Service Cost</span>
-                      <span>$ {pricing.servicePrice.toFixed(2)}</span>
-                    </div>
-                    
-                    {/* Individual Extra Costs */}
-                    {selectedExtras.length > 0 && selectedExtras.map((extraId) => {
-                      const extra = extrasOptions.find(e => e.id === extraId);
-                      const quantity = extraQuantities[extraId] || 1;
-                      const extraPrice = extrasPricing[extraId as keyof typeof extrasPricing] || 0;
-                      const totalExtraPrice = extraPrice * quantity;
-                      
-                      return (
-                        <div key={extraId} className="flex justify-between text-sm">
-                          <span>
-                            {extra?.name}
-                            {quantity > 1 && ` (${quantity})`}
-                          </span>
-                          <span>$ {totalExtraPrice.toFixed(2)}</span>
-                        </div>
-                      );
-                    })}
-                    
                     <div className="flex justify-between text-sm border-t border-white/20 pt-2">
                       <span>Subtotal</span>
                       <span>$ {pricing.subtotal.toFixed(2)}</span>
