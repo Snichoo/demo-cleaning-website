@@ -1240,7 +1240,7 @@ const BookingQuote = () => {
                           <AccordionContent>
                             <div className="space-y-4 pt-2">
                               <div className="flex items-start gap-3">
-                                <img src="/lovable-uploads/46bd0414-e98c-4f13-9adf-6edb2dad264f.png" alt="Bedrooms" className="w-12 h-12 mt-1" />
+                                <img src="/lovable-uploads/46bd0414-e98c-4f13-9adf-6edb2dad264f.png" alt="Bedrooms" className="w-12 h-12 mt-1" loading="lazy" decoding="async" />
                                 <div>
                                   <h4 className="font-medium">Bedrooms & Living Areas</h4>
                                   <p className="text-sm text-gray-600">Tidy up bedrooms, make beds, dust and wipe surfaces, clean mirrors and floors</p>
@@ -1248,7 +1248,7 @@ const BookingQuote = () => {
                               </div>
                               
                               <div className="flex items-start gap-3">
-                                <img src="/lovable-uploads/177ce7eb-66ca-4077-b4ad-b885a7f2c6b1.png" alt="Kitchen" className="w-12 h-12 mt-1" />
+                                <img src="/lovable-uploads/177ce7eb-66ca-4077-b4ad-b885a7f2c6b1.png" alt="Kitchen" className="w-12 h-12 mt-1" loading="lazy" decoding="async" />
                                 <div>
                                   <h4 className="font-medium">Kitchen</h4>
                                   <p className="text-sm text-gray-600">Full kitchen clean, including sink, stove, countertops, splash-back, outside of appliances, inside microwave, floors, and stacking dishwasher</p>
@@ -1256,7 +1256,7 @@ const BookingQuote = () => {
                               </div>
                               
                               <div className="flex items-start gap-3">
-                                <img src="/lovable-uploads/5f6fde4d-07c0-4540-9443-d1eafe15df2a.png" alt="Bathrooms" className="w-12 h-12 mt-1" />
+                                <img src="/lovable-uploads/5f6fde4d-07c0-4540-9443-d1eafe15df2a.png" alt="Bathrooms" className="w-12 h-12 mt-1" loading="lazy" decoding="async" />
                                 <div>
                                   <h4 className="font-medium">Bathrooms & Laundry</h4>
                                   <p className="text-sm text-gray-600">Thorough clean of bathrooms, including toilet, sink, shower, bath, taps, mirrors, countertops, and tiles</p>
@@ -1264,7 +1264,7 @@ const BookingQuote = () => {
                               </div>
                               
                               <div className="flex items-start gap-3">
-                                <img src="/lovable-uploads/76b18715-b3e4-45e3-ac4a-f2c3db3ae095.png" alt="All Rooms" className="w-12 h-12 mt-1" />
+                                <img src="/lovable-uploads/76b18715-b3e4-45e3-ac4a-f2c3db3ae095.png" alt="All Rooms" className="w-12 h-12 mt-1" loading="lazy" decoding="async" />
                                 <div>
                                   <h4 className="font-medium">All Rooms</h4>
                                   <p className="text-sm text-gray-600">All areas tidied up, floors swept, vacuumed and/or mopped. Rubbish placed in outdoor bins and bin liner replaced</p>
@@ -1272,7 +1272,7 @@ const BookingQuote = () => {
                               </div>
                               
                               <div className="flex items-start gap-3">
-                                <img src="/lovable-uploads/9b5787f1-366f-460f-9524-850258d3a0ec.png" alt="Deep Clean" className="w-12 h-12 mt-1" />
+                                <img src="/lovable-uploads/9b5787f1-366f-460f-9524-850258d3a0ec.png" alt="Deep Clean" className="w-12 h-12 mt-1" loading="lazy" decoding="async" />
                                 <div>
                                   <h4 className="font-medium">Deep Clean</h4>
                                   <p className="text-sm text-gray-600">Additional time to tackle built-up dirt, dust, grime, and mould. See FAQ page for details</p>

@@ -177,6 +177,8 @@ const Index = () => {
                   src={heroImage} 
                   alt="Professional cleaner with cleaning supplies" 
                   className="relative w-full max-w-xs sm:max-w-md h-auto object-contain"
+                  loading="eager"
+                  decoding="async"
                 />
                 
                 {/* Floating stats card */}
@@ -241,7 +243,7 @@ const Index = () => {
                 </div>
               </div>
               <p className="text-xs sm:text-sm text-muted-foreground mb-3">Based on 293 reviews</p>
-              <img src={googleTextLogo} alt="Google" className="h-6 sm:h-8 mx-auto" />
+              <img src={googleTextLogo} alt="Google" className="h-6 sm:h-8 mx-auto" loading="eager" decoding="async" />
             </div>
             
             {/* Right side - Reviews carousel */}
@@ -257,7 +259,7 @@ const Index = () => {
                             <div className="flex items-center space-x-2 sm:space-x-3">
                               <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-white font-semibold text-xs sm:text-sm`} style={index === 0 ? {} : { backgroundColor: review.avatarBg }}>
                                 {index === 0 ? (
-                                  <img src={review.profileImage} alt={review.name} className="w-full h-full object-cover rounded-full" />
+                                  <img src={review.profileImage} alt={review.name} className="w-full h-full object-cover rounded-full" loading="lazy" decoding="async" />
                                 ) : (
                                   review.avatar
                                 )}
@@ -267,7 +269,7 @@ const Index = () => {
                                 <p className="text-xs text-muted-foreground">{review.date}</p>
                               </div>
                             </div>
-                            <img src={googleGLogo} alt="Google" className="w-5 h-5" />
+                            <img src={googleGLogo} alt="Google" className="w-5 h-5" loading="lazy" decoding="async" />
                           </div>
                           
                           <div className="flex items-center space-x-2 mb-3">
@@ -278,7 +280,7 @@ const Index = () => {
                             </div>
                             {review.verified && (
                               <div className="w-4 h-4">
-                                <img src="/lovable-uploads/7aa446f0-344a-439f-bddf-7de62eff9f75.png" alt="Verified" className="w-full h-full" />
+                                <img src="/lovable-uploads/7aa446f0-344a-439f-bddf-7de62eff9f75.png" alt="Verified" className="w-full h-full" loading="lazy" decoding="async" />
                               </div>
                             )}
                           </div>
@@ -297,7 +299,7 @@ const Index = () => {
                             <div className="flex items-center space-x-2 sm:space-x-3">
                               <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-white font-semibold text-xs sm:text-sm`} style={index === 0 ? {} : { backgroundColor: review.avatarBg }}>
                                 {index === 0 ? (
-                                  <img src={review.profileImage} alt={review.name} className="w-full h-full object-cover rounded-full" />
+                                  <img src={review.profileImage} alt={review.name} className="w-full h-full object-cover rounded-full" loading="lazy" decoding="async" />
                                 ) : (
                                   review.avatar
                                 )}
@@ -307,7 +309,7 @@ const Index = () => {
                                 <p className="text-xs text-muted-foreground">{review.date}</p>
                               </div>
                             </div>
-                            <img src={googleGLogo} alt="Google" className="w-5 h-5" />
+                            <img src={googleGLogo} alt="Google" className="w-5 h-5" loading="lazy" decoding="async" />
                           </div>
                           
                           <div className="flex items-center space-x-2 mb-3">
@@ -318,7 +320,7 @@ const Index = () => {
                             </div>
                             {review.verified && (
                               <div className="w-4 h-4">
-                                <img src="/lovable-uploads/7aa446f0-344a-439f-bddf-7de62eff9f75.png" alt="Verified" className="w-full h-full" />
+                                <img src="/lovable-uploads/7aa446f0-344a-439f-bddf-7de62eff9f75.png" alt="Verified" className="w-full h-full" loading="lazy" decoding="async" />
                               </div>
                             )}
                           </div>
@@ -337,7 +339,7 @@ const Index = () => {
                             <div className="flex items-center space-x-2 sm:space-x-3">
                               <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-white font-semibold text-xs sm:text-sm`} style={index === 0 ? {} : { backgroundColor: review.avatarBg }}>
                                 {index === 0 ? (
-                                  <img src={review.profileImage} alt={review.name} className="w-full h-full object-cover rounded-full" />
+                                  <img src={review.profileImage} alt={review.name} className="w-full h-full object-cover rounded-full" loading="lazy" decoding="async" />
                                 ) : (
                                   review.avatar
                                 )}
@@ -347,7 +349,7 @@ const Index = () => {
                                 <p className="text-xs text-muted-foreground">{review.date}</p>
                               </div>
                             </div>
-                            <img src={googleGLogo} alt="Google" className="w-5 h-5" />
+                            <img src={googleGLogo} alt="Google" className="w-5 h-5" loading="lazy" decoding="async" />
                           </div>
                           
                           <div className="flex items-center space-x-2 mb-3">
@@ -358,7 +360,7 @@ const Index = () => {
                             </div>
                             {review.verified && (
                               <div className="w-4 h-4">
-                                <img src="/lovable-uploads/7aa446f0-344a-439f-bddf-7de62eff9f75.png" alt="Verified" className="w-full h-full" />
+                                <img src="/lovable-uploads/7aa446f0-344a-439f-bddf-7de62eff9f75.png" alt="Verified" className="w-full h-full" loading="lazy" decoding="async" />
                               </div>
                             )}
                           </div>
@@ -391,6 +393,8 @@ const Index = () => {
                   src={service.image} 
                   alt={service.title}
                   className="w-full h-full object-cover object-[center_20%] transition-transform duration-300 hover:scale-105"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
               <CardContent className="p-4 sm:p-6">
