@@ -230,7 +230,7 @@ const PaymentForm = ({ bookingData, onSuccess, onError, onBack }: {
             <button 
               type="submit" 
               disabled={!stripe || isProcessing}
-              className="flex-1 bg-yellow-500 hover:bg-yellow-600 text-black font-medium py-3 px-4 rounded-md disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex-1 bg-accent text-accent-foreground hover:bg-accent/90 font-medium py-3 px-4 rounded-md disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isProcessing ? "Processing..." : "Book Now"}
             </button>
@@ -1290,7 +1290,7 @@ const BookingQuote = () => {
                   {/* Next Button */}
                   <Button 
                     onClick={handleNext}
-                    className="w-full bg-yellow-400 hover:bg-yellow-500 text-black font-semibold text-lg py-3 mb-8"
+                    className="w-full bg-accent text-accent-foreground hover:bg-accent/90 font-semibold text-lg py-3 mb-8"
                   >
                     Next
                   </Button>
@@ -1315,7 +1315,7 @@ const BookingQuote = () => {
                                       <h4 className="font-semibold text-gray-900">{testimonial.name}</h4>
                                       <p className="text-sm text-gray-600">{testimonial.suburb}</p>
                                     </div>
-                                    <div className="flex text-yellow-400">
+                                    <div className="flex text-accent">
                                       {[...Array(testimonial.rating)].map((_, i) => (
                                         <Star key={i} className="w-4 h-4 fill-current" />
                                       ))}
@@ -1476,7 +1476,7 @@ const BookingQuote = () => {
                     </Button>
                     <Button 
                       onClick={handleNext}
-                      className="flex-1 bg-yellow-400 hover:bg-yellow-500 text-black font-semibold py-3"
+                      className="flex-1 bg-accent text-accent-foreground hover:bg-accent/90 font-semibold py-3"
                     >
                       Next
                     </Button>
@@ -1504,7 +1504,7 @@ const BookingQuote = () => {
                   <div className="mb-8">
                     <div className="flex items-center mb-4">
                       <h3 className="text-2xl font-semibold">Recurring service</h3>
-                      <Badge className="ml-3 bg-yellow-400 text-black flex items-center gap-1">
+                      <Badge className="ml-3 bg-accent text-accent-foreground flex items-center gap-1">
                         <Crown className="w-4 h-4" />
                         Most popular
                       </Badge>
@@ -1531,7 +1531,7 @@ const BookingQuote = () => {
                           }`}
                         >
                           <span className="font-medium">{frequency.name}</span>
-                          <Badge className="bg-yellow-400 text-black">{frequency.discount}</Badge>
+                          <Badge className="bg-accent text-accent-foreground">{frequency.discount}</Badge>
                         </button>
                       ))}
                     </div>
@@ -1609,7 +1609,7 @@ const BookingQuote = () => {
                     </Button>
                     <Button 
                       onClick={handleNext}
-                      className="flex-1 bg-yellow-400 hover:bg-yellow-500 text-black font-semibold py-3"
+                      className="flex-1 bg-accent text-accent-foreground hover:bg-accent/90 font-semibold py-3"
                     >
                       Next
                     </Button>
@@ -1979,7 +1979,7 @@ const BookingQuote = () => {
                     </Button>
                     <Button 
                       onClick={handleNext}
-                      className="flex-1 bg-yellow-400 hover:bg-yellow-500 text-black font-semibold py-3"
+                      className="flex-1 bg-accent text-accent-foreground hover:bg-accent/90 font-semibold py-3"
                     >
                       Next
                     </Button>

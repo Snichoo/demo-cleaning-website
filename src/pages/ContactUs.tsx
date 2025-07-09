@@ -77,7 +77,7 @@ const ContactUs = () => {
                     
                     <Button 
                       asChild 
-                      className="w-full bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-yellow-900 font-bold text-lg py-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+                      className="w-full bg-accent text-accent-foreground hover:bg-accent/90 font-bold text-lg py-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
                     >
                       <Link to="/booking">
                         <CheckCircle className="mr-2 h-5 w-5" />

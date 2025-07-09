@@ -147,11 +147,11 @@ const Index = () => {
               </div>
               
                 <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-8xl font-bold text-primary-foreground leading-tight drop-shadow-lg">
-                <span className="text-orange-400 drop-shadow-lg">TidyStar</span>
+                <span className="text-accent drop-shadow-lg">TidyStar</span>
                 <br />
                 <span className="text-primary-foreground">The Best Cleaning Service</span>
                 <br />
-                in <span className="text-orange-400 drop-shadow-lg">Sydney</span>
+                in <span className="text-accent drop-shadow-lg">Sydney</span>
               </h1>
               
               <p className="text-base sm:text-lg lg:text-2xl text-primary-foreground/90 leading-relaxed max-w-2xl drop-shadow-sm">
@@ -160,7 +160,7 @@ const Index = () => {
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 sm:gap-6">
-                <Button size="lg" className="text-lg sm:text-2xl lg:text-5xl px-8 sm:px-12 lg:px-20 py-4 sm:py-6 lg:py-12 bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-all duration-300 shadow-2xl font-bold rounded-xl sm:rounded-2xl border-2 sm:border-4 border-orange-400" asChild>
+                <Button size="lg" className="text-lg sm:text-2xl lg:text-5xl px-8 sm:px-12 lg:px-20 py-4 sm:py-6 lg:py-12 bg-accent text-accent-foreground hover:bg-accent/90 hover:scale-105 transition-all duration-300 shadow-2xl font-bold rounded-xl sm:rounded-2xl border-2 sm:border-4 border-accent/80" asChild>
                   <Link to="/booking">Get Your Quote</Link>
                 </Button>
               </div>
@@ -184,14 +184,14 @@ const Index = () => {
                 {/* Floating stats card */}
                 <div className="absolute bottom-4 sm:bottom-8 left-2 sm:left-4 bg-white rounded-lg sm:rounded-xl p-2 sm:p-4 shadow-xl border border-gray-100 z-10">
                   <div className="flex items-center space-x-2 sm:space-x-3">
-                    <div className="flex text-yellow-400">
+                     <div className="flex text-accent">
                       {[...Array(4)].map((_, i) => (
                         <Star key={i} className="w-3 h-3 sm:w-5 sm:h-5 fill-current" />
                       ))}
                       <div className="relative w-3 h-3 sm:w-5 sm:h-5">
                         <Star className="w-3 h-3 sm:w-5 sm:h-5 text-gray-300 fill-current absolute" />
                         <div className="absolute inset-0 overflow-hidden w-1/2">
-                          <Star className="w-3 h-3 sm:w-5 sm:h-5 text-yellow-400 fill-current" />
+                          <Star className="w-3 h-3 sm:w-5 sm:h-5 text-accent fill-current" />
                         </div>
                       </div>
                     </div>
@@ -230,14 +230,14 @@ const Index = () => {
             <div className="flex-shrink-0 text-center w-full sm:w-auto">
               <p className="font-bold text-xl sm:text-3xl mb-2">EXCELLENT</p>
               <div className="flex items-center justify-center space-x-1 mb-2">
-                <div className="flex text-yellow-400">
+                <div className="flex text-accent">
                   {[...Array(4)].map((_, i) => (
                     <Star key={i} className="w-4 h-4 sm:w-5 sm:h-5 fill-current" />
                   ))}
                   <div className="relative w-4 h-4 sm:w-5 sm:h-5">
                     <Star className="w-4 h-4 sm:w-5 sm:h-5 text-gray-300 fill-current absolute" />
                     <div className="absolute inset-0 overflow-hidden w-1/2">
-                      <Star className="w-4 h-4 sm:w-5 sm:h-5 text-yellow-400 fill-current" />
+                      <Star className="w-4 h-4 sm:w-5 sm:h-5 text-accent fill-current" />
                     </div>
                   </div>
                 </div>
@@ -273,7 +273,7 @@ const Index = () => {
                           </div>
                           
                           <div className="flex items-center space-x-2 mb-3">
-                            <div className="flex text-yellow-400">
+                            <div className="flex text-accent">
                               {[...Array(5)].map((_, i) => (
                                 <Star key={i} className="w-3 h-3 fill-current" />
                               ))}
@@ -313,7 +313,7 @@ const Index = () => {
                           </div>
                           
                           <div className="flex items-center space-x-2 mb-3">
-                            <div className="flex text-yellow-400">
+                            <div className="flex text-accent">
                               {[...Array(5)].map((_, i) => (
                                 <Star key={i} className="w-3 h-3 fill-current" />
                               ))}
@@ -353,7 +353,7 @@ const Index = () => {
                           </div>
                           
                           <div className="flex items-center space-x-2 mb-3">
-                            <div className="flex text-yellow-400">
+                            <div className="flex text-accent">
                               {[...Array(5)].map((_, i) => (
                                 <Star key={i} className="w-3 h-3 fill-current" />
                               ))}
@@ -384,7 +384,7 @@ const Index = () => {
           {services.map((service, index) => (
             <Card key={index} className="relative overflow-hidden hover:shadow-card-hover transition-all duration-300 transform hover:-translate-y-2 cursor-pointer" onClick={() => window.location.href = '/booking'}>
               {service.isRecommended && (
-                <Badge className="absolute top-2 sm:top-4 right-2 sm:right-4 z-10 bg-gradient-to-r from-orange-500 to-red-500 text-white text-xs sm:text-lg px-2 sm:px-4 py-1 sm:py-2 font-bold shadow-lg animate-pulse">
+                <Badge className="absolute top-2 sm:top-4 right-2 sm:right-4 z-10 bg-accent text-accent-foreground text-xs sm:text-lg px-2 sm:px-4 py-1 sm:py-2 font-bold shadow-lg animate-pulse">
                   🔥 RECOMMENDED
                 </Badge>
               )}
@@ -493,7 +493,7 @@ const Index = () => {
             Create a customised quote for your cleaning service,<br className="hidden sm:block" />
             <span className="sm:hidden"> </span>then book it online instantly!
           </h2>
-          <Button size="lg" className="text-base sm:text-xl px-6 sm:px-8 py-3 sm:py-4 bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-lg" asChild>
+          <Button size="lg" className="text-base sm:text-xl px-6 sm:px-8 py-3 sm:py-4 bg-accent text-accent-foreground hover:bg-accent/90 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-lg" asChild>
             <Link to="/booking">Get Your Free Quote Now</Link>
           </Button>
         </div>
@@ -744,7 +744,7 @@ const Index = () => {
             
             {/* Quote Button */}
             <div className="text-center mt-12">
-              <Button size="lg" className="text-2xl px-12 py-6 bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-xl">
+              <Button size="lg" className="text-2xl px-12 py-6 bg-accent text-accent-foreground hover:bg-accent/90 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-xl">
                 Quote Me
               </Button>
             </div>
@@ -927,7 +927,7 @@ const Index = () => {
             
             {/* Quote Button */}
             <div className="text-center mt-12">
-              <Button size="lg" className="text-2xl px-12 py-6 bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-xl" asChild>
+              <Button size="lg" className="text-2xl px-12 py-6 bg-accent text-accent-foreground hover:bg-accent/90 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-xl" asChild>
                 <Link to="/booking">Quote Me</Link>
               </Button>
             </div>
@@ -940,9 +940,9 @@ const Index = () => {
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl lg:text-4xl font-bold mb-6 text-primary-foreground">
             Try us out today for a cleaning service in Sydney that guarantees a{' '}
-            <span className="text-orange-300">TidyStar</span> experience
+            <span className="text-accent">TidyStar</span> experience
           </h2>
-          <Button size="lg" className="text-xl px-8 py-4 bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-lg" asChild>
+          <Button size="lg" className="text-xl px-8 py-4 bg-accent text-accent-foreground hover:bg-accent/90 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-lg" asChild>
             <Link to="/booking">Get Started Now</Link>
           </Button>
         </div>
