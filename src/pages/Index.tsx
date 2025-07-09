@@ -135,74 +135,74 @@ const Index = () => {
           }}></div>
         </div>
         
-        <div className="container mx-auto px-4 py-20 lg:py-32 relative">
+        <div className="container mx-auto px-4 py-12 sm:py-16 lg:py-32 relative">
           <div className="grid lg:grid-cols-2 gap-8 items-center">
-            <div className="space-y-10 relative max-w-3xl">
+            <div className="space-y-6 sm:space-y-10 relative max-w-3xl">
               {/* Floating badge */}
-              <div className="inline-flex items-center space-x-3 bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/20 rounded-full px-8 py-4 text-xl font-medium text-primary-foreground">
-                <span className="w-3 h-3 bg-primary-foreground rounded-full animate-pulse"></span>
-                <span>Sydney&apos;s #1 Rated Cleaning Service</span>
+              <div className="inline-flex items-center space-x-2 sm:space-x-3 bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/20 rounded-full px-4 sm:px-8 py-2 sm:py-4 text-sm sm:text-xl font-medium text-primary-foreground">
+                <span className="w-2 h-2 sm:w-3 sm:h-3 bg-primary-foreground rounded-full animate-pulse"></span>
+                <span className="text-xs sm:text-base lg:text-xl">Sydney&apos;s #1 Rated Cleaning Service</span>
               </div>
               
-              <h1 className="text-6xl lg:text-8xl font-bold text-primary-foreground leading-tight drop-shadow-lg">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-8xl font-bold text-primary-foreground leading-tight drop-shadow-lg">
                 The Best
                 <br />
-                <span className="text-primary-foreground whitespace-nowrap">Cleaning Service</span>
+                <span className="text-primary-foreground">Cleaning Service</span>
                 <br />
                 in <span className="text-orange-400 drop-shadow-lg">Sydney</span>
               </h1>
               
-              <p className="text-2xl text-primary-foreground/90 leading-relaxed max-w-2xl drop-shadow-sm">
+              <p className="text-base sm:text-lg lg:text-2xl text-primary-foreground/90 leading-relaxed max-w-2xl drop-shadow-sm">
                 Use our booking form to create a customised quote for a cleaning service in Sydney. 
                 Then book your Simply Spotless home cleaning service or end of lease cleaning online in 2 minutes.
               </p>
               
-              <div className="flex flex-col sm:flex-row gap-6">
-                <Button size="lg" className="text-5xl px-20 py-12 bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-all duration-300 shadow-2xl font-bold rounded-2xl border-4 border-orange-400">
+              <div className="flex flex-col sm:flex-row gap-4 sm:gap-6">
+                <Button size="lg" className="text-lg sm:text-2xl lg:text-5xl px-8 sm:px-12 lg:px-20 py-4 sm:py-6 lg:py-12 bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-all duration-300 shadow-2xl font-bold rounded-xl sm:rounded-2xl border-2 sm:border-4 border-orange-400">
                   Get Your Quote
                 </Button>
               </div>
             </div>
             
-            <div className="relative lg:justify-self-end">
-              {/* Decorative elements */}
-              <div className="absolute -top-8 -right-8 w-32 h-32 bg-white/10 rounded-full blur-3xl"></div>
-              <div className="absolute -bottom-8 -left-8 w-24 h-24 bg-accent/20 rounded-full blur-2xl"></div>
+            <div className="relative lg:justify-self-end mt-8 lg:mt-0">
+              {/* Decorative elements - hidden on mobile */}
+              <div className="absolute -top-8 -right-8 w-32 h-32 bg-white/10 rounded-full blur-3xl hidden sm:block"></div>
+              <div className="absolute -bottom-8 -left-8 w-24 h-24 bg-accent/20 rounded-full blur-2xl hidden sm:block"></div>
               
               {/* Main image container */}
               <div className="relative flex justify-center">
                 <img 
                   src={heroImage} 
                   alt="Professional cleaner with cleaning supplies" 
-                  className="relative w-full max-w-md h-auto object-contain"
+                  className="relative w-full max-w-xs sm:max-w-md h-auto object-contain"
                 />
                 
                 {/* Floating stats card */}
-                <div className="absolute bottom-8 left-4 bg-white rounded-xl p-4 shadow-xl border border-gray-100 z-10">
-                  <div className="flex items-center space-x-3">
+                <div className="absolute bottom-4 sm:bottom-8 left-2 sm:left-4 bg-white rounded-lg sm:rounded-xl p-2 sm:p-4 shadow-xl border border-gray-100 z-10">
+                  <div className="flex items-center space-x-2 sm:space-x-3">
                     <div className="flex text-yellow-400">
                       {[...Array(4)].map((_, i) => (
-                        <Star key={i} className="w-5 h-5 fill-current" />
+                        <Star key={i} className="w-3 h-3 sm:w-5 sm:h-5 fill-current" />
                       ))}
-                      <div className="relative w-5 h-5">
-                        <Star className="w-5 h-5 text-gray-300 fill-current absolute" />
+                      <div className="relative w-3 h-3 sm:w-5 sm:h-5">
+                        <Star className="w-3 h-3 sm:w-5 sm:h-5 text-gray-300 fill-current absolute" />
                         <div className="absolute inset-0 overflow-hidden w-1/2">
-                          <Star className="w-5 h-5 text-yellow-400 fill-current" />
+                          <Star className="w-3 h-3 sm:w-5 sm:h-5 text-yellow-400 fill-current" />
                         </div>
                       </div>
                     </div>
                     <div>
-                      <div className="font-bold text-lg text-gray-900">4.5 Rating</div>
-                      <div className="text-sm text-gray-600">Based on 289 reviews</div>
+                      <div className="font-bold text-sm sm:text-lg text-gray-900">4.5 Rating</div>
+                      <div className="text-xs sm:text-sm text-gray-600">Based on 289 reviews</div>
                     </div>
                   </div>
                 </div>
                 
                 {/* Floating guarantee badge */}
-                <div className="absolute top-8 right-4 bg-accent text-white rounded-full p-4 shadow-lg transform rotate-12 z-10">
+                <div className="absolute top-4 sm:top-8 right-2 sm:right-4 bg-accent text-white rounded-full p-2 sm:p-4 shadow-lg transform rotate-12 z-10">
                   <div className="text-center">
-                    <div className="font-bold text-lg">100%</div>
-                    <div className="text-sm">Guarantee</div>
+                    <div className="font-bold text-sm sm:text-lg">100%</div>
+                    <div className="text-xs sm:text-sm">Guarantee</div>
                   </div>
                 </div>
               </div>
@@ -212,48 +212,48 @@ const Index = () => {
         
         {/* Bottom wave decoration */}
         <div className="absolute bottom-0 left-0 right-0">
-          <svg className="w-full h-12 text-background" fill="currentColor" viewBox="0 0 1200 120" preserveAspectRatio="none">
+          <svg className="w-full h-8 sm:h-12 text-background" fill="currentColor" viewBox="0 0 1200 120" preserveAspectRatio="none">
             <path d="M0,120V73.71c47.79-22.2,103.59-32.17,158-28,70.36,5.37,136.33,33.31,206.8,37.5C438.64,87.57,512.34,66.33,583,47.95c69.27-18,138.3-24.88,209.4-13.08,36.15,6,69.85,17.84,104.45,29.34C989.49,95,1113,134.29,1200,67.53V120Z"></path>
           </svg>
         </div>
       </section>
 
       {/* Google Reviews Carousel */}
-      <section className="bg-secondary/30 py-12">
+      <section className="bg-secondary/30 py-8 sm:py-12">
         <div className="container mx-auto px-4">
-          <div className="flex items-start gap-8">
+          <div className="flex flex-col sm:flex-row items-start gap-4 sm:gap-8">
             {/* Left side - Rating info */}
-            <div className="flex-shrink-0 text-center">
-              <p className="font-bold text-3xl mb-2">EXCELLENT</p>
+            <div className="flex-shrink-0 text-center w-full sm:w-auto">
+              <p className="font-bold text-xl sm:text-3xl mb-2">EXCELLENT</p>
               <div className="flex items-center justify-center space-x-1 mb-2">
                 <div className="flex text-yellow-400">
                   {[...Array(4)].map((_, i) => (
-                    <Star key={i} className="w-5 h-5 fill-current" />
+                    <Star key={i} className="w-4 h-4 sm:w-5 sm:h-5 fill-current" />
                   ))}
-                  <div className="relative w-5 h-5">
-                    <Star className="w-5 h-5 text-gray-300 fill-current absolute" />
+                  <div className="relative w-4 h-4 sm:w-5 sm:h-5">
+                    <Star className="w-4 h-4 sm:w-5 sm:h-5 text-gray-300 fill-current absolute" />
                     <div className="absolute inset-0 overflow-hidden w-1/2">
-                      <Star className="w-5 h-5 text-yellow-400 fill-current" />
+                      <Star className="w-4 h-4 sm:w-5 sm:h-5 text-yellow-400 fill-current" />
                     </div>
                   </div>
                 </div>
               </div>
-              <p className="text-sm text-muted-foreground mb-3">Based on 293 reviews</p>
-              <img src={googleTextLogo} alt="Google" className="h-8 mx-auto" />
+              <p className="text-xs sm:text-sm text-muted-foreground mb-3">Based on 293 reviews</p>
+              <img src={googleTextLogo} alt="Google" className="h-6 sm:h-8 mx-auto" />
             </div>
             
             {/* Right side - Reviews carousel */}
             <div className="flex-1">
               <div className="relative overflow-hidden">
-                <div className="flex animate-slide-infinite gap-4">
+                <div className="flex animate-slide-infinite gap-3 sm:gap-4">
                   {/* First set of reviews */}
                   {reviews.map((review, index) => (
-                    <div key={index} className="flex-shrink-0 w-72">
-                      <Card className="p-4 h-full shadow-sm border border-gray-200">
+                    <div key={index} className="flex-shrink-0 w-64 sm:w-72">
+                      <Card className="p-3 sm:p-4 h-full shadow-sm border border-gray-200">
                         <CardContent className="p-0">
-                          <div className="flex items-start justify-between mb-3">
-                            <div className="flex items-center space-x-3">
-                              <div className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-semibold text-sm`} style={index === 0 ? {} : { backgroundColor: review.avatarBg }}>
+                          <div className="flex items-start justify-between mb-2 sm:mb-3">
+                            <div className="flex items-center space-x-2 sm:space-x-3">
+                              <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-white font-semibold text-xs sm:text-sm`} style={index === 0 ? {} : { backgroundColor: review.avatarBg }}>
                                 {index === 0 ? (
                                   <img src={review.profileImage} alt={review.name} className="w-full h-full object-cover rounded-full" />
                                 ) : (
@@ -288,10 +288,10 @@ const Index = () => {
                   ))}
                   {/* Duplicate set for infinite loop */}
                   {reviews.map((review, index) => (
-                    <div key={`duplicate-${index}`} className="flex-shrink-0 w-72">
-                      <Card className="p-4 h-full shadow-sm border border-gray-200">
+                    <div key={`duplicate-${index}`} className="flex-shrink-0 w-64 sm:w-72">
+                      <Card className="p-3 sm:p-4 h-full shadow-sm border border-gray-200">
                         <CardContent className="p-0">
-                          <div className="flex items-start justify-between mb-3">
+                          <div className="flex items-start justify-between mb-2 sm:mb-3">
                             <div className="flex items-center space-x-3">
                               <div className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-semibold text-sm`} style={index === 0 ? {} : { backgroundColor: review.avatarBg }}>
                                 {index === 0 ? (
@@ -334,28 +334,28 @@ const Index = () => {
       </section>
 
       {/* Services Section */}
-      <section id="services" className="container mx-auto px-4 py-16">
-        <h2 className="text-4xl lg:text-5xl font-bold text-center mb-12">Our Services</h2>
-        <div className="grid md:grid-cols-3 gap-8">
+      <section id="services" className="container mx-auto px-4 py-12 sm:py-16">
+        <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-center mb-8 sm:mb-12">Our Services</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {services.map((service, index) => (
             <Card key={index} className="relative overflow-hidden hover:shadow-card-hover transition-all duration-300 transform hover:-translate-y-2">
               {service.isRecommended && (
-                <Badge className="absolute top-4 right-4 z-10 bg-gradient-to-r from-orange-500 to-red-500 text-white text-lg px-4 py-2 font-bold shadow-lg animate-pulse">
+                <Badge className="absolute top-2 sm:top-4 right-2 sm:right-4 z-10 bg-gradient-to-r from-orange-500 to-red-500 text-white text-xs sm:text-lg px-2 sm:px-4 py-1 sm:py-2 font-bold shadow-lg animate-pulse">
                   🔥 RECOMMENDED
                 </Badge>
               )}
-              <div className="relative h-48 overflow-hidden">
+              <div className="relative h-40 sm:h-48 overflow-hidden">
                 <img 
                   src={service.image} 
                   alt={service.title}
                   className="w-full h-full object-cover object-[center_20%] transition-transform duration-300 hover:scale-105"
                 />
               </div>
-              <CardContent className="p-6">
-                <h3 className="text-2xl font-semibold mb-3">{service.title}</h3>
-                <p className="text-lg text-muted-foreground mb-4">{service.description}</p>
+              <CardContent className="p-4 sm:p-6">
+                <h3 className="text-lg sm:text-xl lg:text-2xl font-semibold mb-2 sm:mb-3">{service.title}</h3>
+                <p className="text-sm sm:text-base lg:text-lg text-muted-foreground mb-3 sm:mb-4">{service.description}</p>
                 <div className="flex justify-between items-center">
-                  <span className="text-xl font-bold text-primary">{service.price}</span>
+                  <span className="text-lg sm:text-xl font-bold text-primary">{service.price}</span>
                 </div>
               </CardContent>
             </Card>
@@ -364,35 +364,35 @@ const Index = () => {
       </section>
 
       {/* Comparison Table */}
-      <section className="bg-secondary/20 py-16">
+      <section className="bg-secondary/20 py-12 sm:py-16">
         <div className="container mx-auto px-4">
-          <h2 className="text-4xl lg:text-5xl font-bold text-center mb-12">What Makes Us Different?</h2>
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-center mb-8 sm:mb-12">What Makes Us Different?</h2>
           <div className="max-w-4xl mx-auto bg-card rounded-2xl shadow-service overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="w-full">
+              <table className="w-full min-w-[600px]">
                 <thead className="bg-primary text-primary-foreground">
                   <tr>
-                    <th className="text-left p-4 text-lg font-semibold">Benefits</th>
-                    <th className="text-center p-4 text-lg font-semibold">TidyStar Cleaning</th>
-                    <th className="text-center p-4 text-lg font-semibold">Standard Cleaning Companies</th>
+                    <th className="text-left p-3 sm:p-4 text-sm sm:text-lg font-semibold">Benefits</th>
+                    <th className="text-center p-3 sm:p-4 text-sm sm:text-lg font-semibold">TidyStar Cleaning</th>
+                    <th className="text-center p-3 sm:p-4 text-sm sm:text-lg font-semibold">Standard Cleaning Companies</th>
                   </tr>
                 </thead>
                 <tbody>
                   {comparisonData.map((row, index) => (
                     <tr key={index} className={index % 2 === 0 ? "bg-secondary/10" : "bg-background"}>
-                      <td className="p-4 text-lg font-medium">{row.benefit}</td>
-                      <td className="p-4 text-center">
+                      <td className="p-3 sm:p-4 text-sm sm:text-lg font-medium">{row.benefit}</td>
+                      <td className="p-3 sm:p-4 text-center">
                         {row.tidyStar ? (
-                          <Check className="w-6 h-6 text-accent mx-auto" />
+                          <Check className="w-5 h-5 sm:w-6 sm:h-6 text-accent mx-auto" />
                         ) : (
-                          <X className="w-6 h-6 text-destructive mx-auto" />
+                          <X className="w-5 h-5 sm:w-6 sm:h-6 text-destructive mx-auto" />
                         )}
                       </td>
-                      <td className="p-4 text-center">
+                      <td className="p-3 sm:p-4 text-center">
                         {row.standard ? (
-                          <Check className="w-6 h-6 text-accent mx-auto" />
+                          <Check className="w-5 h-5 sm:w-6 sm:h-6 text-accent mx-auto" />
                         ) : (
-                          <X className="w-6 h-6 text-destructive mx-auto" />
+                          <X className="w-5 h-5 sm:w-6 sm:h-6 text-destructive mx-auto" />
                         )}
                       </td>
                     </tr>
@@ -405,13 +405,13 @@ const Index = () => {
       </section>
 
       {/* CTA Section - After What Makes Us Different */}
-      <section className="bg-gradient-to-r from-primary via-primary/95 to-accent py-20">
+      <section className="bg-gradient-to-r from-primary via-primary/95 to-accent py-12 sm:py-20">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl lg:text-4xl font-bold text-primary-foreground mb-6">
-            Create a customised quote for your cleaning service,<br />
-            then book it online instantly!
+          <h2 className="text-xl sm:text-2xl lg:text-3xl xl:text-4xl font-bold text-primary-foreground mb-4 sm:mb-6">
+            Create a customised quote for your cleaning service,<br className="hidden sm:block" />
+            <span className="sm:hidden"> </span>then book it online instantly!
           </h2>
-          <Button size="lg" className="text-xl px-8 py-4 bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-lg">
+          <Button size="lg" className="text-base sm:text-xl px-6 sm:px-8 py-3 sm:py-4 bg-orange-500 text-white hover:bg-orange-600 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-lg">
             Get Your Free Quote Now
           </Button>
         </div>
