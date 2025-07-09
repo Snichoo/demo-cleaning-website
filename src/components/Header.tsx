@@ -66,9 +66,9 @@ const Header = () => {
             </Button>
           </div>
 
-          {/* Mobile Menu Button - Only for FAQ */}
+          {/* Mobile Menu Button - Show on mobile and tablet */}
           <button
-            className="md:hidden ml-2"
+            className="lg:hidden ml-2"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle menu"
           >
@@ -82,7 +82,7 @@ const Header = () => {
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <nav className="md:hidden mt-4 pb-4 border-t border-border pt-4 space-y-3">
+          <nav className="lg:hidden mt-4 pb-4 border-t border-border pt-4 space-y-3">
             <Link 
               to="/faq" 
               className="block text-base text-foreground hover:text-primary transition-colors"
