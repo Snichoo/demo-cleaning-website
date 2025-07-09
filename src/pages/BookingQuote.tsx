@@ -494,14 +494,14 @@ const BookingQuote = () => {
     { 
       id: "extra-oven", 
       name: "Extra Oven/Steamer Etc.", 
-      icon: "/lovable-uploads/a1f17203-154b-4b93-98e3-f952b1b634ad.png",
+      icon: "/lovable-uploads/e7a9e249-e754-449a-a183-e562543efc85.png",
       description: "Professional cleaning of additional ovens, steamers, or other cooking appliances.",
       services: ["End of Lease/Bond Clean"]
     },
     { 
       id: "inside-oven", 
       name: "Inside the Oven", 
-      icon: "/lovable-uploads/a1f17203-154b-4b93-98e3-f952b1b634ad.png",
+      icon: "/lovable-uploads/e7a9e249-e754-449a-a183-e562543efc85.png",
       description: "Professional cleaning of the oven interior, including oven trays and racks.",
       services: ["General Clean", "Deep Clean"]
     },
