@@ -115,6 +115,8 @@ export class StripeService {
       items: [{ price: price.id }],
       default_payment_method: paymentMethodId,
       trial_period_days: trialDays,
+      payment_behavior: 'allow_incomplete', // Prevent immediate payment
+      proration_behavior: 'none', // Don't prorate during trial
       metadata: {
         ...metadata,
         type: isOneTime ? "one_time_service" : "recurring_service",
@@ -134,14 +136,26 @@ export class StripeService {
     }
 
     // Create subscription
+    logStep("About to create subscription with data", {
+      customerId,
+      priceId: price.id,
+      trialDays,
+      paymentMethodId,
+      isOneTime
+    });
+    
     const subscription = await this.stripe.subscriptions.create(subscriptionData);
 
     logStep("Created subscription", {
       subscriptionId: subscription.id,
       status: subscription.status,
       trialEnd: subscription.trial_end,
+      trialEndDate: subscription.trial_end ? new Date(subscription.trial_end * 1000).toISOString() : null,
       cancelAt: subscription.cancel_at,
-      isRecurring: !isOneTime
+      cancelAtDate: subscription.cancel_at ? new Date(subscription.cancel_at * 1000).toISOString() : null,
+      isRecurring: !isOneTime,
+      currentPeriodEnd: subscription.current_period_end ? new Date(subscription.current_period_end * 1000).toISOString() : null,
+      latestInvoice: subscription.latest_invoice
     });
 
     return subscription;

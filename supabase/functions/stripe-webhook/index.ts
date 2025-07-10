@@ -78,7 +78,11 @@ serve(async (req) => {
         
         logStep("Processing service payment", { 
           type: isOneTime ? "one-time" : "recurring",
-          frequency: invoice.metadata?.frequency || invoice.lines?.data?.[0]?.price?.metadata?.frequency
+          frequency: invoice.metadata?.frequency || invoice.lines?.data?.[0]?.price?.metadata?.frequency,
+          invoiceStatus: invoice.status,
+          invoiceTotal: invoice.total,
+          amountPaid: invoice.amount_paid,
+          billingReason: invoice.billing_reason
         });
 
         // Find booking by subscription ID
