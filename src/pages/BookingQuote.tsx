@@ -698,10 +698,12 @@ const BookingQuote = () => {
         storeys: selectedStoreys,
         extras: selectedExtras.map(extraId => {
           const extra = extrasOptions.find(e => e.id === extraId);
+          const extraPrice = extrasPricing[extraId as keyof typeof extrasPricing] || 0;
           return {
             id: extraId,
             name: extra?.name,
-            quantity: extraQuantities[extraId] || 1
+            quantity: extraQuantities[extraId] || 1,
+            price: extraPrice
           };
         }),
         frequency: selectedFrequency,
@@ -2018,10 +2020,12 @@ const BookingQuote = () => {
                          storeys: selectedStoreys,
                          extras: selectedExtras.map(extraId => {
                            const extra = extrasOptions.find(e => e.id === extraId);
+                           const extraPrice = extrasPricing[extraId as keyof typeof extrasPricing] || 0;
                            return {
                              id: extraId,
                              name: extra?.name,
-                             quantity: extraQuantities[extraId] || 1
+                             quantity: extraQuantities[extraId] || 1,
+                             price: extraPrice
                            };
                          }),
                          frequency: selectedFrequency,
