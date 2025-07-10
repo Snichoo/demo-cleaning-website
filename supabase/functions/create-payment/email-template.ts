@@ -18,7 +18,7 @@ export const generateEmailTemplate = (
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your TidyStar Cleaning Receipt</title>
+    <title>Your TidyStar Cleaning Booking Confirmation</title>
     <style>
         body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
         table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
@@ -55,9 +55,9 @@ export const generateEmailTemplate = (
                             <table border="0" cellpadding="0" cellspacing="0" width="100%">
                                 <tr>
                                     <td>
-                                        <h2 style="margin: 0 0 20px 0; color: #3C83F6; font-size: 24px;">Booking Confirmation &amp; Receipt</h2>
+                                        <h2 style="margin: 0 0 20px 0; color: #3C83F6; font-size: 24px;">Booking Confirmed!</h2>
                                         <p style="margin: 0 0 20px 0; color: #666666; font-size: 16px;">
-                                            Thank you for choosing TidyStar Cleaning, ${booking.first_name}. Here are your booking details:
+                                            Thank you for choosing TidyStar Cleaning, ${booking.first_name}! Your booking has been successfully confirmed. Here are your booking details:
                                         </p>
                                     </td>
                                 </tr>
@@ -196,7 +196,7 @@ export const generateEmailTemplate = (
                     
                     <tr>
                         <td class="content" style="padding: 30px 40px;">
-                            <h3 style="margin: 0 0 15px 0; color: #333333; font-size: 18px; border-bottom: 2px solid #e5e7eb; padding-bottom: 10px;">Payment Summary</h3>
+                            <h3 style="margin: 0 0 15px 0; color: #333333; font-size: 18px; border-bottom: 2px solid #e5e7eb; padding-bottom: 10px;">Service Cost Breakdown</h3>
                             <table border="0" cellpadding="0" cellspacing="0" width="100%">
                                 <tr class="price-row">
                                     <td style="color: #666666; font-size: 14px; padding: 8px 0;">Base Service (${booking.service_type})</td>
@@ -219,13 +219,22 @@ export const generateEmailTemplate = (
                                     <td align="right" style="color: #333333; font-size: 14px; padding: 8px 0;"><span>AUD </span>${(booking.gst_cents / 100).toFixed(2)}</td>
                                 </tr>
                                 <tr class="price-row">
-                                    <td style="color: #333333; font-size: 18px; font-weight: bold; padding: 15px 0; border-top: 2px solid #e5e7eb;">Total Amount</td>
+                                    <td style="color: #333333; font-size: 18px; font-weight: bold; padding: 15px 0; border-top: 2px solid #e5e7eb;">Quoted Amount</td>
                                     <td align="right" style="color: #3C83F6; font-size: 24px; font-weight: bold; padding: 15px 0; border-top: 2px solid #e5e7eb;"><span>AUD </span>${(booking.total_cents / 100).toFixed(2)}</td>
                                 </tr>
                             </table>
-                            <p style="margin: 15px 0 0 0; color: #666666; font-size: 14px;">
-                                <strong>Payment Status:</strong> <span style="color: #16a34a; text-transform: capitalize;">${booking.payment_status === 'paid' ? 'Paid' : 'Pending'}</span>
-                            </p>
+                            
+                            <div style="background-color: #EFF6FF; border: 1px solid #DBEAFE; border-radius: 6px; padding: 16px; margin-top: 20px;">
+                                <p style="margin: 0 0 10px 0; color: #1E40AF; font-size: 14px; font-weight: bold;">
+                                    💳 How Payment Works
+                                </p>
+                                <p style="margin: 0; color: #3730A3; font-size: 14px; line-height: 1.5;">
+                                    • We'll place a <strong>hold on your card 2 days before</strong> your scheduled service<br>
+                                    • The hold amount will equal the quoted amount above<br>
+                                    • You'll only be <strong>charged the day after</strong> your service has been completed<br>
+                                    • Your card details are stored securely for this process
+                                </p>
+                            </div>
                         </td>
                     </tr>
                     
