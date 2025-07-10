@@ -95,6 +95,9 @@ export class StripeService {
       unit_amount: amount,
       currency: "aud",
       recurring: { interval },
+      product_data: {
+        name: `Cleaning Service - ${frequency}`
+      },
       metadata: { 
         one_time_service: isOneTime.toString(),
         frequency: frequency,
