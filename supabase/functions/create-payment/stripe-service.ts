@@ -74,18 +74,26 @@ export class StripeService {
 
     // Determine billing interval based on frequency
     let interval: "month" | "week" = "month";
+    let intervalCount = 1;
     let isOneTime = false;
     
     switch (frequency.toLowerCase()) {
       case "weekly":
         interval = "week";
+        intervalCount = 1;
+        break;
+      case "fortnightly":
+        interval = "week";
+        intervalCount = 2;
         break;
       case "monthly":
         interval = "month";
+        intervalCount = 1;
         break;
       case "one time":
       default:
         interval = "month"; // Required for subscriptions, but we'll cancel it after first charge
+        intervalCount = 1;
         isOneTime = true;
         break;
     }
@@ -94,7 +102,10 @@ export class StripeService {
     const price = await this.stripe.prices.create({
       unit_amount: amount,
       currency: "aud",
-      recurring: { interval },
+      recurring: { 
+        interval,
+        interval_count: intervalCount
+      },
       product_data: {
         name: `Cleaning Service - ${frequency}`
       },
