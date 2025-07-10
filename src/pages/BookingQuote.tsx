@@ -77,7 +77,12 @@ const PaymentForm = ({ bookingData, onSuccess, onError, onBack }: {
             throw invokeError;
           }
 
-          if (data?.clientSecret) {
+          // For delayed payments, we don't need to confirm immediately
+          // The subscription will charge after the trial period
+          if (data?.status === "scheduled") {
+            ev.complete('success');
+            onSuccess();
+          } else if (data?.clientSecret) {
             const { error: confirmError } = await stripe.confirmCardPayment(data.clientSecret);
             
             if (confirmError) {
@@ -87,6 +92,9 @@ const PaymentForm = ({ bookingData, onSuccess, onError, onBack }: {
               ev.complete('success');
               onSuccess();
             }
+          } else {
+            ev.complete('fail');
+            throw new Error('Payment setup failed');
           }
         } catch (error) {
           ev.complete('fail');
@@ -153,7 +161,11 @@ const PaymentForm = ({ bookingData, onSuccess, onError, onBack }: {
         throw invokeError;
       }
 
-      if (data?.clientSecret) {
+      // For delayed payments, we don't need to confirm immediately
+      // The subscription will charge after the trial period
+      if (data?.status === "scheduled") {
+        onSuccess();
+      } else if (data?.clientSecret) {
         const { error: confirmError } = await stripe.confirmCardPayment(data.clientSecret);
         
         if (confirmError) {
@@ -162,7 +174,7 @@ const PaymentForm = ({ bookingData, onSuccess, onError, onBack }: {
           onSuccess();
         }
       } else {
-        throw new Error('No client secret received');
+        throw new Error('Payment setup failed');
       }
 
     } catch (error) {
