@@ -18,31 +18,30 @@ const sendConfirmationEmail = async (booking: any) => {
     throw new Error("RESEND_API_KEY is not set");
   }
 
-  // Format extras list with pricing
+  // Format extras list with pricing and calculate total
   let extrasList = 'No extras selected';
-  let extrasSubtotal = 0;
+  let extrasSubtotalCents = 0;
   
   if (booking.extras && Array.isArray(booking.extras) && booking.extras.length > 0) {
     const extrasHtml = booking.extras.map((extra: any) => {
       // Handle different extra formats
       if (typeof extra === 'object' && extra !== null) {
-        if (extra.name && typeof extra.price === 'number') {
-          extrasSubtotal += extra.price;
-          return `<tr><td style="padding: 5px 0; color: #666666; font-size: 14px;">${extra.name}</td><td align="right" style="padding: 5px 0; color: #333333; font-size: 14px;">AUD ${extra.price.toFixed(2)}</td></tr>`;
-        } else if (extra.label && typeof extra.price === 'number') {
-          extrasSubtotal += extra.price;
-          return `<tr><td style="padding: 5px 0; color: #666666; font-size: 14px;">${extra.label}</td><td align="right" style="padding: 5px 0; color: #333333; font-size: 14px;">AUD ${extra.price.toFixed(2)}</td></tr>`;
-        } else {
-          // Fallback for objects without proper structure
-          const name = extra.name || extra.label || 'Unknown Extra';
-          const price = extra.price || 0;
-          if (typeof price === 'number') {
-            extrasSubtotal += price;
-            return `<tr><td style="padding: 5px 0; color: #666666; font-size: 14px;">${name}</td><td align="right" style="padding: 5px 0; color: #333333; font-size: 14px;">AUD ${price.toFixed(2)}</td></tr>`;
-          } else {
-            return `<tr><td style="padding: 5px 0; color: #666666; font-size: 14px;" colspan="2">${name}</td></tr>`;
-          }
+        const name = extra.name || extra.label || extra.title || 'Unknown Extra';
+        let priceCents = 0;
+        
+        // Try to get price in cents first, then convert from dollars
+        if (typeof extra.price_cents === 'number') {
+          priceCents = extra.price_cents;
+        } else if (typeof extra.price === 'number') {
+          priceCents = Math.round(extra.price * 100);
+        } else if (typeof extra.priceCents === 'number') {
+          priceCents = extra.priceCents;
         }
+        
+        extrasSubtotalCents += priceCents;
+        const priceDisplay = (priceCents / 100).toFixed(2);
+        
+        return `<tr><td style="padding: 5px 0; color: #666666; font-size: 14px;">${name}</td><td align="right" style="padding: 5px 0; color: #333333; font-size: 14px;">AUD ${priceDisplay}</td></tr>`;
       } else if (typeof extra === 'string') {
         return `<tr><td style="padding: 5px 0; color: #666666; font-size: 14px;" colspan="2">${extra}</td></tr>`;
       }
@@ -55,8 +54,9 @@ const sendConfirmationEmail = async (booking: any) => {
   }
 
   // Calculate pricing breakdown
-  const baseServiceCost = ((booking.subtotal_cents - extrasSubtotal * 100) / 100).toFixed(2);
-  const extrasTotal = (extrasSubtotal).toFixed(2);
+  const baseServiceCents = booking.subtotal_cents - extrasSubtotalCents;
+  const baseServiceCost = (baseServiceCents / 100).toFixed(2);
+  const extrasTotal = (extrasSubtotalCents / 100).toFixed(2);
   const subtotalDollars = (booking.subtotal_cents / 100).toFixed(2);
   const discountAmount = booking.discount_percentage 
     ? ((booking.subtotal_cents * booking.discount_percentage / 100) / 100).toFixed(2)
@@ -251,7 +251,7 @@ const sendConfirmationEmail = async (booking: any) => {
                                     <td style="color: #666666; font-size: 14px; padding: 8px 0;">Base Service (${booking.service_type})</td>
                                     <td align="right" style="color: #333333; font-size: 14px; padding: 8px 0;"><span>AUD </span>${baseServiceCost}</td>
                                 </tr>
-                                ${extrasSubtotal > 0 ? `<tr class="price-row">
+                                ${extrasSubtotalCents > 0 ? `<tr class="price-row">
                                     <td style="color: #666666; font-size: 14px; padding: 8px 0;">Extras</td>
                                     <td align="right" style="color: #333333; font-size: 14px; padding: 8px 0;"><span>AUD </span>${extrasTotal}</td>
                                 </tr>` : ''}
