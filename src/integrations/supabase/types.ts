@@ -16,11 +16,9 @@ export type Database = {
     Tables: {
       bookings: {
         Row: {
-          authorization_date: string | null
           bathrooms: number | null
           bedrooms: number | null
           bond_clean_info: string | null
-          capture_date: string | null
           created_at: string
           discount_percentage: number | null
           email: string
@@ -35,7 +33,6 @@ export type Database = {
           laundries: number | null
           mobile: string | null
           parking_info: string | null
-          payment_error: string | null
           payment_status: string | null
           payment_type: string | null
           pets_info: string | null
@@ -48,8 +45,6 @@ export type Database = {
           storeys: number | null
           street_address: string
           stripe_customer_id: string | null
-          stripe_payment_intent_id: string | null
-          stripe_payment_method_id: string | null
           stripe_session_id: string | null
           stripe_subscription_id: string | null
           subtotal_cents: number
@@ -60,11 +55,9 @@ export type Database = {
           user_id: string | null
         }
         Insert: {
-          authorization_date?: string | null
           bathrooms?: number | null
           bedrooms?: number | null
           bond_clean_info?: string | null
-          capture_date?: string | null
           created_at?: string
           discount_percentage?: number | null
           email: string
@@ -79,7 +72,6 @@ export type Database = {
           laundries?: number | null
           mobile?: string | null
           parking_info?: string | null
-          payment_error?: string | null
           payment_status?: string | null
           payment_type?: string | null
           pets_info?: string | null
@@ -92,8 +84,6 @@ export type Database = {
           storeys?: number | null
           street_address: string
           stripe_customer_id?: string | null
-          stripe_payment_intent_id?: string | null
-          stripe_payment_method_id?: string | null
           stripe_session_id?: string | null
           stripe_subscription_id?: string | null
           subtotal_cents: number
@@ -104,11 +94,9 @@ export type Database = {
           user_id?: string | null
         }
         Update: {
-          authorization_date?: string | null
           bathrooms?: number | null
           bedrooms?: number | null
           bond_clean_info?: string | null
-          capture_date?: string | null
           created_at?: string
           discount_percentage?: number | null
           email?: string
@@ -123,7 +111,6 @@ export type Database = {
           laundries?: number | null
           mobile?: string | null
           parking_info?: string | null
-          payment_error?: string | null
           payment_status?: string | null
           payment_type?: string | null
           pets_info?: string | null
@@ -136,8 +123,6 @@ export type Database = {
           storeys?: number | null
           street_address?: string
           stripe_customer_id?: string | null
-          stripe_payment_intent_id?: string | null
-          stripe_payment_method_id?: string | null
           stripe_session_id?: string | null
           stripe_subscription_id?: string | null
           subtotal_cents?: number
