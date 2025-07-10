@@ -13,9 +13,9 @@ const logStep = (step: string, details?: any) => {
 };
 
 const sendConfirmationEmail = async (booking: any) => {
-  const mailerSendApiKey = Deno.env.get("MAILERSEND_API_KEY");
-  if (!mailerSendApiKey) {
-    throw new Error("MAILERSEND_API_KEY is not set");
+  const resendApiKey = Deno.env.get("RESEND_API_KEY");
+  if (!resendApiKey) {
+    throw new Error("RESEND_API_KEY is not set");
   }
 
   // Format extras list
@@ -29,73 +29,253 @@ const sendConfirmationEmail = async (booking: any) => {
     ? ((booking.subtotal_cents * booking.discount_percentage / 100) / 100).toFixed(2)
     : '0.00';
 
-  const emailData = {
-    from: {
-      email: "noreply@tidystar.com.au",
-      name: "TidyStar Cleaning"
-    },
-    to: [
-      {
-        email: booking.email
-      }
-    ],
-    subject: "Your TidyStar Cleaning Booking Confirmation",
-    template_id: "3z0vklojzwxg7qrx",
-    personalization: [
-      {
-        email: booking.email,
-        data: {
-          booking_id: booking.id,
-          booking_date: new Date().toLocaleDateString('en-AU'),
-          first_name: booking.first_name,
-          customer_name: `${booking.first_name} ${booking.last_name}`,
-          email: booking.email,
-          mobile: booking.mobile || 'N/A',
-          unit_number: booking.unit_number || '',
-          street_address: booking.street_address,
-          suburb: booking.suburb,
-          state: booking.state,
-          postcode: booking.postcode,
-          service_type: booking.service_type,
-          frequency: booking.frequency,
-          preferred_date: booking.preferred_date || 'TBD',
-          preferred_time: booking.preferred_time || 'TBD',
-          bedrooms: booking.bedrooms?.toString() || '0',
-          bathrooms: booking.bathrooms?.toString() || '0',
-          laundries: booking.laundries?.toString() || '0',
-          storeys: booking.storeys?.toString() || '1',
-          extras_list: extrasList,
-          entry_method: booking.entry_method || 'Standard entry',
-          parking_info: booking.parking_info || 'Standard parking',
-          pets_info: booking.pets_info || 'No pets',
-          special_notes: booking.special_notes || 'No additional notes',
-          subtotal: subtotalDollars,
-          discount_percentage: booking.discount_percentage?.toString() || '0',
-          discount_amount: discountAmount,
-          gst_amount: (booking.gst_cents / 100).toFixed(2),
-          total_amount: (booking.total_cents / 100).toFixed(2),
-          payment_status: booking.payment_status === 'paid' ? 'Paid' : 'Pending',
-          company_name: 'TidyStar Cleaning',
-          company_email: 'info@tidystar.com.au',
-          company_phone: '+61 123 456 789'
+  const emailTemplate = `
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your TidyStar Cleaning Receipt</title>
+    <style>
+        body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+        table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+        img { -ms-interpolation-mode: bicubic; }
+        
+        img { border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }
+        table { border-collapse: collapse; }
+        body { height: 100%; margin: 0; padding: 0; width: 100%; }
+        
+        @media screen and (max-width: 600px) {
+            .mobile-hide { display: none; }
+            .mobile-center { text-align: center; }
+            .container { padding: 0; width: 100%; }
+            .content { padding: 10px; }
+            .price-row td { display: block; width: 100%; text-align: left; }
+            .two-column td { display: block; width: 100%; }
         }
-      }
-    ]
-  };
+    </style>
+</head>
+<body style="margin: 0; padding: 0; font-family: Arial, sans-serif; background-color: #f4f4f4;">
+    <table border="0" cellpadding="0" cellspacing="0" width="100%">
+        <tr>
+            <td align="center" style="padding: 40px 0;">
+                <table class="container" border="0" cellpadding="0" cellspacing="0" width="600" style="background-color: #ffffff; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                    <tr>
+                        <td align="center" style="background-color: #f8f9fa; padding: 40px 20px; border-radius: 8px 8px 0 0; border-bottom: 3px solid #3C83F6;">
+                            <img src="https://tidystarcleaning.com.au/lovable-uploads/1ed2297d-7264-473a-8ff6-5e76a56948df.png" alt="TidyStar Cleaning" width="240" style="display: block; margin: 0 auto 15px auto; max-width: 240px; height: auto;">
+                            <p style="margin: 10px 0 0 0; color: #6b7280; font-size: 16px;">Professional Cleaning Services</p>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="content" style="padding: 30px 40px 40px 40px;">
+                            <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                                <tr>
+                                    <td>
+                                        <h2 style="margin: 0 0 20px 0; color: #3C83F6; font-size: 24px;">Booking Confirmation &amp; Receipt</h2>
+                                        <p style="margin: 0 0 20px 0; color: #666666; font-size: 16px;">
+                                            Thank you for choosing TidyStar Cleaning, ${booking.first_name}. Here are your booking details:
+                                        </p>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="content" style="padding: 0 40px;">
+                            <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #f3f4f6; border-radius: 8px; padding: 20px;">
+                                <tr>
+                                    <td>
+                                        <p style="margin: 0; color: #666666; font-size: 14px;">Booking Reference</p>
+                                        <p style="margin: 5px 0 0 0; color: #3C83F6; font-size: 20px; font-weight: bold;">${booking.id}</p>
+                                    </td>
+                                    <td align="right">
+                                        <p style="margin: 0; color: #666666; font-size: 14px;">Booking Date</p>
+                                        <p style="margin: 5px 0 0 0; color: #333333; font-size: 16px;">${new Date().toLocaleDateString('en-AU')}</p>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="content" style="padding: 30px 40px 0 40px;">
+                            <h3 style="margin: 0 0 15px 0; color: #333333; font-size: 18px; border-bottom: 2px solid #e5e7eb; padding-bottom: 10px;">Customer Information</h3>
+                            <table class="two-column" border="0" cellpadding="0" cellspacing="0" width="100%">
+                                <tr>
+                                    <td width="50%" style="padding-right: 10px;">
+                                        <p style="margin: 0 0 10px 0; color: #666666; font-size: 14px;">
+                                            <strong>Name:</strong> ${booking.first_name} ${booking.last_name}<br>
+                                            <strong>Email:</strong> ${booking.email}<br>
+                                            <strong>Phone:</strong> ${booking.mobile || 'N/A'}
+                                        </p>
+                                    </td>
+                                    <td width="50%" style="padding-left: 10px;">
+                                        <p style="margin: 0 0 10px 0; color: #666666; font-size: 14px;">
+                                            <strong>Service Address:</strong><br>
+                                            ${booking.unit_number || ''} ${booking.street_address}<br>
+                                            ${booking.suburb}, ${booking.state} ${booking.postcode}
+                                        </p>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="content" style="padding: 30px 40px 0 40px;">
+                            <h3 style="margin: 0 0 15px 0; color: #333333; font-size: 18px; border-bottom: 2px solid #e5e7eb; padding-bottom: 10px;">Service Details</h3>
+                            <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                                <tr>
+                                    <td style="padding: 10px 0;">
+                                        <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                                            <tr>
+                                                <td width="50%" style="color: #666666; font-size: 14px; padding: 5px 0;">
+                                                    <strong>Service Type:</strong>
+                                                </td>
+                                                <td width="50%" style="color: #333333; font-size: 14px; padding: 5px 0;">
+                                                    ${booking.service_type}
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td width="50%" style="color: #666666; font-size: 14px; padding: 5px 0;">
+                                                    <strong>Frequency:</strong>
+                                                </td>
+                                                <td width="50%" style="color: #333333; font-size: 14px; padding: 5px 0;">
+                                                    ${booking.frequency}
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td width="50%" style="color: #666666; font-size: 14px; padding: 5px 0;">
+                                                    <strong>Scheduled Date:</strong>
+                                                </td>
+                                                <td width="50%" style="color: #333333; font-size: 14px; padding: 5px 0;">
+                                                    ${booking.preferred_date || 'TBD'} at ${booking.preferred_time || 'TBD'}
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td width="50%" style="color: #666666; font-size: 14px; padding: 5px 0;">
+                                                    <strong>Property Details:</strong>
+                                                </td>
+                                                <td width="50%" style="color: #333333; font-size: 14px; padding: 5px 0;">
+                                                    ${booking.bedrooms || '0'} Bed, ${booking.bathrooms || '0'} Bath, ${booking.laundries || '0'} Laundry, ${booking.storeys || '1'} Storey
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="content" style="padding: 30px 40px 0 40px;">
+                            <h3 style="margin: 0 0 15px 0; color: #333333; font-size: 18px; border-bottom: 2px solid #e5e7eb; padding-bottom: 10px;">Selected Extras</h3>
+                            <div style="color: #666666; font-size: 14px; line-height: 1.6;">
+                                ${extrasList}
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="content" style="padding: 30px 40px 0 40px;">
+                            <h3 style="margin: 0 0 15px 0; color: #333333; font-size: 18px; border-bottom: 2px solid #e5e7eb; padding-bottom: 10px;">Special Instructions</h3>
+                            <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                                <tr>
+                                    <td style="color: #666666; font-size: 14px; padding: 5px 0;">
+                                        <strong>Entry Method:</strong> ${booking.entry_method || 'Standard entry'}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="color: #666666; font-size: 14px; padding: 5px 0;">
+                                        <strong>Parking:</strong> ${booking.parking_info || 'Standard parking'}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="color: #666666; font-size: 14px; padding: 5px 0;">
+                                        <strong>Pets:</strong> ${booking.pets_info || 'No pets'}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="color: #666666; font-size: 14px; padding: 5px 0;">
+                                        <strong>Additional Notes:</strong> ${booking.special_notes || 'No additional notes'}
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="content" style="padding: 30px 40px;">
+                            <h3 style="margin: 0 0 15px 0; color: #333333; font-size: 18px; border-bottom: 2px solid #e5e7eb; padding-bottom: 10px;">Payment Summary</h3>
+                            <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                                <tr class="price-row">
+                                    <td style="color: #666666; font-size: 14px; padding: 8px 0;">Subtotal</td>
+                                    <td align="right" style="color: #333333; font-size: 14px; padding: 8px 0;"><span>AUD </span>${subtotalDollars}</td>
+                                </tr>
+                                <tr class="price-row">
+                                    <td style="color: #666666; font-size: 14px; padding: 8px 0;">Discount (${booking.discount_percentage || '0'}%)</td>
+                                    <td align="right" style="color: #16a34a; font-size: 14px; padding: 8px 0;"><span>-AUD </span>${discountAmount}</td>
+                                </tr>
+                                <tr class="price-row">
+                                    <td style="color: #666666; font-size: 14px; padding: 8px 0;">GST</td>
+                                    <td align="right" style="color: #333333; font-size: 14px; padding: 8px 0;"><span>AUD </span>${(booking.gst_cents / 100).toFixed(2)}</td>
+                                </tr>
+                                <tr class="price-row">
+                                    <td style="color: #333333; font-size: 18px; font-weight: bold; padding: 15px 0; border-top: 2px solid #e5e7eb;">Total Amount</td>
+                                    <td align="right" style="color: #3C83F6; font-size: 24px; font-weight: bold; padding: 15px 0; border-top: 2px solid #e5e7eb;"><span>AUD </span>${(booking.total_cents / 100).toFixed(2)}</td>
+                                </tr>
+                            </table>
+                            <p style="margin: 15px 0 0 0; color: #666666; font-size: 14px;">
+                                <strong>Payment Status:</strong> <span style="color: #16a34a; text-transform: capitalize;">${booking.payment_status === 'paid' ? 'Paid' : 'Pending'}</span>
+                            </p>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td style="background-color: #f9fafb; padding: 30px 40px; border-radius: 0 0 8px 8px;">
+                            <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                                <tr>
+                                    <td align="center">
+                                        <p style="margin: 0 0 10px 0; color: #666666; font-size: 14px;">
+                                            <strong>Need help?</strong> We are here for you.
+                                        </p>
+                                        <p style="margin: 0 0 10px 0; color: #666666; font-size: 14px;">
+                                            📧 info@tidystar.com.au | 📞 +61 123 456 789
+                                        </p>
+                                        <p style="margin: 0; color: #999999; font-size: 12px;">
+                                            © 2024 TidyStar Cleaning. All rights reserved.
+                                        </p>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>
+  `;
 
-  const response = await fetch('https://api.mailersend.com/v1/email', {
+  const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'X-Requested-With': 'XMLHttpRequest',
-      'Authorization': `Bearer ${mailerSendApiKey}`
+      'Authorization': `Bearer ${resendApiKey}`
     },
-    body: JSON.stringify(emailData)
+    body: JSON.stringify({
+      from: "TidyStar Cleaning <noreply@tidystar.com.au>",
+      to: [booking.email],
+      subject: "Your TidyStar Cleaning Booking Confirmation",
+      html: emailTemplate
+    })
   });
 
   if (!response.ok) {
     const errorData = await response.text();
-    throw new Error(`MailerSend API error: ${response.status} - ${errorData}`);
+    throw new Error(`Resend API error: ${response.status} - ${errorData}`);
   }
 
   return await response.json();
