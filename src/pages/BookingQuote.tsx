@@ -269,7 +269,7 @@ const BookingQuote = () => {
   });
   const [selectedDate, setSelectedDate] = useState<Date>();
   const [selectedTime, setSelectedTime] = useState("");
-  const [isFlexible, setIsFlexible] = useState(false);
+  const [isFlexible, setIsFlexible] = useState<string>("");
   const [dateDisplayText, setDateDisplayText] = useState("Select a date");
   const [contactInfo, setContactInfo] = useState({
     firstName: "",
@@ -282,7 +282,7 @@ const BookingQuote = () => {
     street: "",
     postcode: "",
     suburb: "",
-    state: "NSW"
+    state: ""
   });
   const [additionalInfo, setAdditionalInfo] = useState({
     entry: "",
@@ -1719,7 +1719,7 @@ const BookingQuote = () => {
                     {/* Flexible dropdown */}
                     <div className="mb-6">
                       <Label htmlFor="flexible" className="text-base font-medium mb-2 block">Is your preferred date and time flexible?</Label>
-                      <Select value={isFlexible ? "yes" : "no"} onValueChange={(value) => setIsFlexible(value !== "no")}>
+                      <Select value={isFlexible} onValueChange={(value) => setIsFlexible(value)}>
                         <SelectTrigger className="w-full">
                           <SelectValue placeholder="Choose option" />
                         </SelectTrigger>
