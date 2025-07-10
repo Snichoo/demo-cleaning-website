@@ -618,15 +618,15 @@ const BookingQuote = () => {
           return;
         }
       }
-      setCurrentStep(2);
-    } else if (currentStep === 2) {
-      // For hourly clean, skip step 3 (frequency) and go directly to step 4
+      
+      // For hourly clean, skip step 2 (extras) and go directly to step 3 (frequency)
       if (selectedService === "Hourly Clean") {
-        setSelectedFrequency("One Time"); // Set default frequency for hourly services
-        setCurrentStep(4);
-      } else {
         setCurrentStep(3);
+      } else {
+        setCurrentStep(2);
       }
+    } else if (currentStep === 2) {
+      setCurrentStep(3);
     } else if (currentStep === 3) {
       if (!selectedFrequency) {
         setSelectedFrequencyError(true);
@@ -671,14 +671,14 @@ const BookingQuote = () => {
     if (currentStep === 2) {
       setCurrentStep(1);
     } else if (currentStep === 3) {
-      setCurrentStep(2);
-    } else if (currentStep === 4) {
-      // For hourly clean, go back to step 2 (skip step 3)
+      // For hourly clean, go back to step 1 (skip step 2)
       if (selectedService === "Hourly Clean") {
-        setCurrentStep(2);
+        setCurrentStep(1);
       } else {
-        setCurrentStep(3);
+        setCurrentStep(2);
       }
+    } else if (currentStep === 4) {
+      setCurrentStep(3);
     } else if (currentStep === 5) {
       setCurrentStep(4);
     }
