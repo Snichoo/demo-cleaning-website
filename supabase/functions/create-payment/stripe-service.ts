@@ -111,7 +111,10 @@ export class StripeService {
         amount
       });
 
-      // Create subscription with trial period that will cancel after first payment
+      // Create subscription with trial period that cancels immediately after first charge
+      const trialEndTimestamp = Math.floor(chargeDate.getTime() / 1000);
+      const cancelAtTimestamp = trialEndTimestamp + 60; // Cancel 1 minute after trial ends and charge processes
+      
       const subscription = await this.stripe.subscriptions.create({
         customer: customerId,
         items: [{ price: price.id }],
@@ -119,7 +122,7 @@ export class StripeService {
         trial_period_days: delayDays,
         payment_behavior: 'allow_incomplete',
         proration_behavior: 'none',
-        cancel_at_period_end: true, // Cancel after first billing cycle
+        cancel_at: cancelAtTimestamp, // Cancel immediately after first charge
         metadata: {
           ...metadata,
           type: "one_time_service",
