@@ -49,20 +49,27 @@ export class BookingService {
     );
   }
 
-  async createBooking(bookingData: BookingData, customerId: string, subscriptionId: string, paymentStatus: string, paymentType: string): Promise<any> {
+  async createBooking(bookingData: BookingData, customerId: string, paymentIdOrSubscriptionId: string, paymentStatus: string, paymentType: string): Promise<any> {
     const bookingRecord = {
       ...bookingData,
       stripe_customer_id: customerId,
-      stripe_subscription_id: subscriptionId,
       payment_type: paymentType,
       payment_status: paymentStatus,
       discount_percentage: bookingData.discount_percentage || 0
     };
 
+    // Store payment ID in appropriate field based on payment type
+    if (paymentType === 'one_time') {
+      bookingRecord.stripe_payment_intent_id = paymentIdOrSubscriptionId;
+    } else {
+      bookingRecord.stripe_subscription_id = paymentIdOrSubscriptionId;
+    }
+
     logStep("Attempting to create booking record", { 
       recordKeys: Object.keys(bookingRecord),
       isFlexibleValue: bookingRecord.is_flexible,
-      isFlexibleType: typeof bookingRecord.is_flexible
+      isFlexibleType: typeof bookingRecord.is_flexible,
+      paymentType
     });
 
     const { data: booking, error: bookingError } = await this.supabase
@@ -85,22 +92,30 @@ export class BookingService {
     return booking;
   }
 
-  async updateBookingWithSubscription(bookingId: string, subscriptionId: string): Promise<void> {
-    logStep("Updating booking with subscription details", { bookingId, subscriptionId });
+  async updateBookingWithPaymentId(bookingId: string, paymentIdOrSubscriptionId: string, paymentType: string): Promise<void> {
+    logStep("Updating booking with payment details", { bookingId, paymentIdOrSubscriptionId, paymentType });
+    
+    const updateData: any = {
+      updated_at: new Date().toISOString()
+    };
+
+    // Update appropriate field based on payment type
+    if (paymentType === 'one_time') {
+      updateData.stripe_payment_intent_id = paymentIdOrSubscriptionId;
+    } else {
+      updateData.stripe_subscription_id = paymentIdOrSubscriptionId;
+    }
     
     const { error } = await this.supabase
       .from("bookings")
-      .update({ 
-        stripe_subscription_id: subscriptionId,
-        updated_at: new Date().toISOString()
-      })
+      .update(updateData)
       .eq("id", bookingId);
 
     if (error) {
-      logStep("ERROR updating booking with subscription", { error });
+      logStep("ERROR updating booking with payment details", { error });
       throw new Error(`Failed to update booking: ${error.message}`);
     }
 
-    logStep("Booking updated with subscription successfully");
+    logStep("Booking updated with payment details successfully");
   }
 }

@@ -86,8 +86,8 @@ serve(async (req) => {
       paymentType
     );
 
-    // Update booking with subscription details
-    await bookingService.updateBookingWithSubscription(booking.id, subscription.id);
+    // Update booking with payment details
+    await bookingService.updateBookingWithPaymentId(booking.id, subscription.id, paymentType);
 
     logStep("Booking created with delayed payment", {
       bookingId: booking.id,

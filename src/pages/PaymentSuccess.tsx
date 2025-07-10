@@ -55,12 +55,9 @@ const PaymentSuccess = () => {
                 </div>
               )}
 
-              <div className="flex gap-4">
-                <Button asChild className="flex-1">
+              <div className="flex justify-center">
+                <Button asChild>
                   <Link to="/">Return Home</Link>
-                </Button>
-                <Button variant="outline" asChild className="flex-1">
-                  <Link to="/faq">View FAQ</Link>
                 </Button>
               </div>
             </CardContent>
