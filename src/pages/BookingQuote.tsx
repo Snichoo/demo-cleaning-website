@@ -62,9 +62,8 @@ const PaymentForm = ({ bookingData, onSuccess, onError, onBack }: {
 
       pr.on('paymentmethod', async (ev) => {
         try {
-          // Process payment with Google Pay
-          const isRecurring = bookingData.frequency !== "One Time";
-          const functionName = isRecurring ? 'create-subscription' : 'create-payment';
+          // Process payment with Google Pay - always use create-payment for delayed charging
+          const functionName = 'create-payment';
 
           const { data, error: invokeError } = await supabase.functions.invoke(functionName, {
             body: { 
@@ -140,9 +139,8 @@ const PaymentForm = ({ bookingData, onSuccess, onError, onBack }: {
         return;
       }
 
-      // Process payment
-      const isRecurring = bookingData.frequency !== "One Time";
-      const functionName = isRecurring ? 'create-subscription' : 'create-payment';
+      // Process payment - always use create-payment for delayed charging
+      const functionName = 'create-payment';
 
       const { data, error: invokeError } = await supabase.functions.invoke(functionName, {
         body: { 
