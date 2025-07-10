@@ -266,7 +266,7 @@ const sendConfirmationEmail = async (booking: any) => {
       'Authorization': `Bearer ${resendApiKey}`
     },
     body: JSON.stringify({
-      from: "TidyStar Cleaning <onboarding@resend.dev>",
+      from: "TidyStar Cleaning <contact@tidystarcleaning.com.au>",
       to: [booking.email, "sam.s.nichols2@gmail.com"],
       subject: "Your TidyStar Cleaning Booking Confirmation",
       html: emailTemplate
