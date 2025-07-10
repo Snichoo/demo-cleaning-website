@@ -95,6 +95,16 @@ serve(async (req) => {
       trialEnd: subscription.trial_end
     });
 
+    // Send confirmation email
+    try {
+      logStep("Sending confirmation email");
+      await sendConfirmationEmail(booking);
+      logStep("Confirmation email sent successfully");
+    } catch (emailError) {
+      logStep("Failed to send confirmation email", { error: emailError.message });
+      // Don't fail the whole request if email fails
+    }
+
     return new Response(JSON.stringify({
       subscription_id: subscription.id,
       booking_id: booking.id,
