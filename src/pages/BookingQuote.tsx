@@ -182,8 +182,7 @@ const PaymentForm = ({ bookingData, onSuccess, onError, onBack }: {
         <div className="mb-6">
           <h3 className="text-lg font-semibold mb-2">Your card information</h3>
           <p className="text-sm text-gray-600 mb-4">
-            Enter your card information below. We'll place a <strong>hold on your card 2 days before</strong> the service 
-            (equal to the quoted amount), but you will only be <strong>charged the day after the service has been completed</strong>
+            Enter your card information below. We'll place a hold on your card 2 days before the service (equal to the quoted amount), but you will only be charged the day after the service has been completed.
           </p>
         </div>
 
