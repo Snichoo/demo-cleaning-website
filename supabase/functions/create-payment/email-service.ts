@@ -9,6 +9,9 @@ export const sendConfirmationEmail = async (booking: any) => {
     throw new Error("RESEND_API_KEY is not set");
   }
 
+  console.log('[EMAIL-SERVICE] Full booking object:', JSON.stringify(booking, null, 2));
+  console.log('[EMAIL-SERVICE] Booking extras type:', typeof booking.extras);
+  console.log('[EMAIL-SERVICE] Booking extras is array:', Array.isArray(booking.extras));
   console.log('[EMAIL-SERVICE] Processing booking extras:', JSON.stringify(booking.extras, null, 2));
 
   // Format extras list with pricing and calculate total

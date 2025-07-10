@@ -1,6 +1,10 @@
 // Email utility functions for booking confirmations
 
 export const formatExtrasForEmail = (extras: any[]): { html: string; totalCents: number } => {
+  console.log('[EMAIL-UTILS] Input extras:', JSON.stringify(extras, null, 2));
+  console.log('[EMAIL-UTILS] Extras type:', typeof extras);
+  console.log('[EMAIL-UTILS] Is array:', Array.isArray(extras));
+  
   let extrasList = 'No extras selected';
   let extrasSubtotalCents = 0;
   
