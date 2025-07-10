@@ -45,30 +45,65 @@ export class StripeService {
     logStep("Payment method attached to customer");
   }
 
-  async createPaymentIntent(
-    amount: number, 
-    customerId: string, 
-    paymentMethodId: string, 
-    returnUrl: string,
+  async createDelayedPaymentSubscription(
+    amount: number,
+    customerId: string,
+    paymentMethodId: string,
+    serviceDate: string,
     metadata: Record<string, string>
-  ): Promise<Stripe.PaymentIntent> {
-    const paymentIntent = await this.stripe.paymentIntents.create({
-      amount: amount,
+  ): Promise<Stripe.Subscription> {
+    // Calculate trial days until 1 day after service
+    const today = new Date();
+    const chargeDate = new Date(serviceDate);
+    chargeDate.setDate(chargeDate.getDate() + 1); // 1 day after service
+    
+    const msPerDay = 24 * 60 * 60 * 1000;
+    const trialDays = Math.max(1, Math.ceil((chargeDate.getTime() - today.getTime()) / msPerDay));
+    
+    logStep("Calculated trial period", { 
+      serviceDate, 
+      chargeDate: chargeDate.toISOString(), 
+      trialDays 
+    });
+
+    // Create a one-time price for this amount
+    const price = await this.stripe.prices.create({
+      unit_amount: amount,
       currency: "aud",
+      recurring: { interval: "month" },
+      metadata: { 
+        one_time_service: "true",
+        ...metadata
+      }
+    });
+
+    logStep("Created one-time price", { priceId: price.id, amount });
+
+    // Set cancel date to 2 days after charge to ensure it only charges once
+    const cancelAt = Math.floor(Date.now() / 1000) + ((trialDays + 2) * 86400);
+
+    // Create subscription with trial period
+    const subscription = await this.stripe.subscriptions.create({
       customer: customerId,
-      payment_method: paymentMethodId,
-      confirmation_method: "manual",
-      confirm: true,
-      return_url: returnUrl,
-      metadata: metadata
+      items: [{ price: price.id }],
+      default_payment_method: paymentMethodId,
+      trial_period_days: trialDays,
+      cancel_at: cancelAt,
+      metadata: {
+        ...metadata,
+        type: "one_time_service",
+        service_date: serviceDate,
+        charge_date: chargeDate.toISOString()
+      }
     });
 
-    logStep("Payment intent created", { 
-      paymentIntentId: paymentIntent.id, 
-      status: paymentIntent.status,
-      amount: paymentIntent.amount
+    logStep("Created delayed payment subscription", {
+      subscriptionId: subscription.id,
+      status: subscription.status,
+      trialEnd: subscription.trial_end,
+      cancelAt: subscription.cancel_at
     });
 
-    return paymentIntent;
+    return subscription;
   }
 }

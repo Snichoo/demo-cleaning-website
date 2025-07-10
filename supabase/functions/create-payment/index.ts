@@ -62,12 +62,12 @@ serve(async (req) => {
     // Attach payment method to customer
     await stripeService.attachPaymentMethod(paymentMethodId, customerId);
 
-    // Create payment intent
-    const paymentIntent = await stripeService.createPaymentIntent(
+    // Create delayed payment subscription
+    const subscription = await stripeService.createDelayedPaymentSubscription(
       bookingData.total_cents,
       customerId,
       paymentMethodId,
-      `${req.headers.get("origin")}/payment-success`,
+      bookingData.preferred_date || new Date().toISOString().split('T')[0],
       {
         payment_type: 'one_time',
         booking_service: bookingData.service_type,
@@ -79,24 +79,25 @@ serve(async (req) => {
     const booking = await bookingService.createBooking(
       bookingData as BookingData,
       customerId,
-      paymentIntent.status === "succeeded" ? "paid" : "pending"
+      subscription.id,
+      "pending" // Always pending since it will charge later
     );
 
-    // Send confirmation email if payment succeeded
-    if (paymentIntent.status === "succeeded") {
-      try {
-        await sendConfirmationEmail(booking);
-        logStep("Confirmation email sent successfully");
-      } catch (emailError) {
-        logStep("Failed to send confirmation email", { error: emailError.message });
-        // Don't fail the payment if email fails
-      }
-    }
+    // Update booking with subscription details
+    await bookingService.updateBookingWithSubscription(booking.id, subscription.id);
+
+    logStep("Booking created with delayed payment", {
+      bookingId: booking.id,
+      subscriptionId: subscription.id,
+      trialEnd: subscription.trial_end
+    });
 
     return new Response(JSON.stringify({
-      clientSecret: paymentIntent.client_secret,
+      subscription_id: subscription.id,
       booking_id: booking.id,
-      status: paymentIntent.status
+      status: "scheduled",
+      trial_end: subscription.trial_end,
+      charge_date: new Date((subscription.trial_end || 0) * 1000).toISOString()
     }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
       status: 200,
