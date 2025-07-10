@@ -471,7 +471,7 @@ serve(async (req) => {
       discount_percentage: bookingData.discount_percentage || 0,
       preferred_date: bookingData.preferred_date,
       preferred_time: bookingData.preferred_time,
-      is_flexible: bookingData.is_flexible,
+      is_flexible: bookingData.is_flexible === 'yes' || bookingData.is_flexible === 'yes-time-only' || bookingData.is_flexible === true,
       first_name: bookingData.first_name,
       last_name: bookingData.last_name,
       email: bookingData.email,
