@@ -18,12 +18,29 @@ const sendConfirmationEmail = async (booking: any) => {
     throw new Error("RESEND_API_KEY is not set");
   }
 
-  // Format extras list
-  const extrasList = booking.extras && Array.isArray(booking.extras) && booking.extras.length > 0
-    ? booking.extras.join(', ')
-    : 'No extras selected';
+  // Format extras list with pricing
+  let extrasList = 'No extras selected';
+  let extrasSubtotal = 0;
+  
+  if (booking.extras && Array.isArray(booking.extras) && booking.extras.length > 0) {
+    const extrasHtml = booking.extras.map((extra: any) => {
+      if (typeof extra === 'object' && extra.name && extra.price) {
+        extrasSubtotal += extra.price;
+        return `<tr><td style="padding: 5px 0; color: #666666; font-size: 14px;">${extra.name}</td><td align="right" style="padding: 5px 0; color: #333333; font-size: 14px;">AUD ${extra.price.toFixed(2)}</td></tr>`;
+      } else if (typeof extra === 'string') {
+        return `<tr><td style="padding: 5px 0; color: #666666; font-size: 14px;" colspan="2">${extra}</td></tr>`;
+      }
+      return '';
+    }).filter(Boolean);
+    
+    if (extrasHtml.length > 0) {
+      extrasList = `<table border="0" cellpadding="0" cellspacing="0" width="100%">${extrasHtml.join('')}</table>`;
+    }
+  }
 
-  // Calculate discount amount
+  // Calculate pricing breakdown
+  const baseServiceCost = ((booking.subtotal_cents - extrasSubtotal * 100) / 100).toFixed(2);
+  const extrasTotal = (extrasSubtotal).toFixed(2);
   const subtotalDollars = (booking.subtotal_cents / 100).toFixed(2);
   const discountAmount = booking.discount_percentage 
     ? ((booking.subtotal_cents * booking.discount_percentage / 100) / 100).toFixed(2)
@@ -177,7 +194,7 @@ const sendConfirmationEmail = async (booking: any) => {
                         </td>
                     </tr>
                     
-                    <tr>
+                     <tr>
                         <td class="content" style="padding: 30px 40px 0 40px;">
                             <h3 style="margin: 0 0 15px 0; color: #333333; font-size: 18px; border-bottom: 2px solid #e5e7eb; padding-bottom: 10px;">Special Instructions</h3>
                             <table border="0" cellpadding="0" cellspacing="0" width="100%">
@@ -196,6 +213,11 @@ const sendConfirmationEmail = async (booking: any) => {
                                         <strong>Pets:</strong> ${booking.pets_info || 'No pets'}
                                     </td>
                                 </tr>
+                                ${booking.bond_clean_info ? `<tr>
+                                    <td style="color: #666666; font-size: 14px; padding: 5px 0;">
+                                        <strong>Bond Cleaning Details:</strong> ${booking.bond_clean_info}
+                                    </td>
+                                </tr>` : ''}
                                 <tr>
                                     <td style="color: #666666; font-size: 14px; padding: 5px 0;">
                                         <strong>Additional Notes:</strong> ${booking.special_notes || 'No additional notes'}
@@ -210,15 +232,23 @@ const sendConfirmationEmail = async (booking: any) => {
                             <h3 style="margin: 0 0 15px 0; color: #333333; font-size: 18px; border-bottom: 2px solid #e5e7eb; padding-bottom: 10px;">Payment Summary</h3>
                             <table border="0" cellpadding="0" cellspacing="0" width="100%">
                                 <tr class="price-row">
-                                    <td style="color: #666666; font-size: 14px; padding: 8px 0;">Subtotal</td>
-                                    <td align="right" style="color: #333333; font-size: 14px; padding: 8px 0;"><span>AUD </span>${subtotalDollars}</td>
+                                    <td style="color: #666666; font-size: 14px; padding: 8px 0;">Base Service (${booking.service_type})</td>
+                                    <td align="right" style="color: #333333; font-size: 14px; padding: 8px 0;"><span>AUD </span>${baseServiceCost}</td>
                                 </tr>
-                                <tr class="price-row">
-                                    <td style="color: #666666; font-size: 14px; padding: 8px 0;">Discount (${booking.discount_percentage || '0'}%)</td>
+                                ${extrasSubtotal > 0 ? `<tr class="price-row">
+                                    <td style="color: #666666; font-size: 14px; padding: 8px 0;">Extras</td>
+                                    <td align="right" style="color: #333333; font-size: 14px; padding: 8px 0;"><span>AUD </span>${extrasTotal}</td>
+                                </tr>` : ''}
+                                <tr class="price-row" style="border-top: 1px solid #e5e7eb;">
+                                    <td style="color: #666666; font-size: 14px; padding: 8px 0; padding-top: 12px;">Subtotal</td>
+                                    <td align="right" style="color: #333333; font-size: 14px; padding: 8px 0; padding-top: 12px;"><span>AUD </span>${subtotalDollars}</td>
+                                </tr>
+                                ${booking.discount_percentage && booking.discount_percentage > 0 ? `<tr class="price-row">
+                                    <td style="color: #666666; font-size: 14px; padding: 8px 0;">Discount (${booking.discount_percentage}%)</td>
                                     <td align="right" style="color: #16a34a; font-size: 14px; padding: 8px 0;"><span>-AUD </span>${discountAmount}</td>
-                                </tr>
+                                </tr>` : ''}
                                 <tr class="price-row">
-                                    <td style="color: #666666; font-size: 14px; padding: 8px 0;">GST</td>
+                                    <td style="color: #666666; font-size: 14px; padding: 8px 0;">GST (10%)</td>
                                     <td align="right" style="color: #333333; font-size: 14px; padding: 8px 0;"><span>AUD </span>${(booking.gst_cents / 100).toFixed(2)}</td>
                                 </tr>
                                 <tr class="price-row">
