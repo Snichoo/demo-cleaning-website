@@ -55,11 +55,15 @@ export class StripeService {
   ): Promise<Stripe.Subscription> {
     // Calculate trial days until 1 day after service
     const today = new Date();
+    today.setHours(0, 0, 0, 0); // Reset time to start of day for accurate comparison
+    
     const chargeDate = new Date(serviceDate);
     chargeDate.setDate(chargeDate.getDate() + 1); // 1 day after service
+    chargeDate.setHours(0, 0, 0, 0); // Reset time to start of day
     
     const msPerDay = 24 * 60 * 60 * 1000;
-    const trialDays = Math.max(1, Math.ceil((chargeDate.getTime() - today.getTime()) / msPerDay));
+    const diffInMs = chargeDate.getTime() - today.getTime();
+    const trialDays = Math.max(2, Math.ceil(diffInMs / msPerDay)); // Minimum 2 days trial
     
     logStep("Calculated trial period", { 
       serviceDate, 
