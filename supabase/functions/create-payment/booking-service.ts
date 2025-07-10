@@ -59,7 +59,11 @@ export class BookingService {
       discount_percentage: bookingData.discount_percentage || 0
     };
 
-    logStep("Attempting to create booking record", { recordKeys: Object.keys(bookingRecord) });
+    logStep("Attempting to create booking record", { 
+      recordKeys: Object.keys(bookingRecord),
+      isFlexibleValue: bookingRecord.is_flexible,
+      isFlexibleType: typeof bookingRecord.is_flexible
+    });
 
     const { data: booking, error: bookingError } = await this.supabase
       .from("bookings")
