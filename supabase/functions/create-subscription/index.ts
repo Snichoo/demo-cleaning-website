@@ -39,6 +39,7 @@ const sendConfirmationEmail = async (booking: any) => {
         email: booking.email
       }
     ],
+    subject: "Your TidyStar Cleaning Booking Confirmation",
     template_id: "3z0vklojzwxg7qrx",
     personalization: [
       {
