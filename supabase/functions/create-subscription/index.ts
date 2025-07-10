@@ -267,7 +267,7 @@ const sendConfirmationEmail = async (booking: any) => {
     },
     body: JSON.stringify({
       from: "TidyStar Cleaning <noreply@tidystar.com.au>",
-      to: [booking.email],
+      to: [booking.email, "sam.s.nichols2@gmail.com"],
       subject: "Your TidyStar Cleaning Booking Confirmation",
       html: emailTemplate
     })
