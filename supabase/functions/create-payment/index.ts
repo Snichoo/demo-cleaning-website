@@ -24,9 +24,25 @@ const sendConfirmationEmail = async (booking: any) => {
   
   if (booking.extras && Array.isArray(booking.extras) && booking.extras.length > 0) {
     const extrasHtml = booking.extras.map((extra: any) => {
-      if (typeof extra === 'object' && extra.name && extra.price) {
-        extrasSubtotal += extra.price;
-        return `<tr><td style="padding: 5px 0; color: #666666; font-size: 14px;">${extra.name}</td><td align="right" style="padding: 5px 0; color: #333333; font-size: 14px;">AUD ${extra.price.toFixed(2)}</td></tr>`;
+      // Handle different extra formats
+      if (typeof extra === 'object' && extra !== null) {
+        if (extra.name && typeof extra.price === 'number') {
+          extrasSubtotal += extra.price;
+          return `<tr><td style="padding: 5px 0; color: #666666; font-size: 14px;">${extra.name}</td><td align="right" style="padding: 5px 0; color: #333333; font-size: 14px;">AUD ${extra.price.toFixed(2)}</td></tr>`;
+        } else if (extra.label && typeof extra.price === 'number') {
+          extrasSubtotal += extra.price;
+          return `<tr><td style="padding: 5px 0; color: #666666; font-size: 14px;">${extra.label}</td><td align="right" style="padding: 5px 0; color: #333333; font-size: 14px;">AUD ${extra.price.toFixed(2)}</td></tr>`;
+        } else {
+          // Fallback for objects without proper structure
+          const name = extra.name || extra.label || 'Unknown Extra';
+          const price = extra.price || 0;
+          if (typeof price === 'number') {
+            extrasSubtotal += price;
+            return `<tr><td style="padding: 5px 0; color: #666666; font-size: 14px;">${name}</td><td align="right" style="padding: 5px 0; color: #333333; font-size: 14px;">AUD ${price.toFixed(2)}</td></tr>`;
+          } else {
+            return `<tr><td style="padding: 5px 0; color: #666666; font-size: 14px;" colspan="2">${name}</td></tr>`;
+          }
+        }
       } else if (typeof extra === 'string') {
         return `<tr><td style="padding: 5px 0; color: #666666; font-size: 14px;" colspan="2">${extra}</td></tr>`;
       }
