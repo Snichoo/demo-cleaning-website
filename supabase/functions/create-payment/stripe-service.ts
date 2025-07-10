@@ -88,14 +88,38 @@ export class StripeService {
     const isOneTime = frequency.toLowerCase() === "one time";
 
     if (isOneTime) {
-      // For one-time payments, create a payment intent with automatic capture disabled
-      const paymentIntent = await this.stripe.paymentIntents.create({
-        amount: amount,
+      // For one-time payments, create a subscription with trial period that cancels after first payment
+      const price = await this.stripe.prices.create({
+        unit_amount: amount,
         currency: "aud",
+        recurring: { 
+          interval: "month",
+          interval_count: 1
+        },
+        product_data: {
+          name: `One-Time Cleaning Service`
+        },
+        metadata: { 
+          frequency: frequency,
+          type: "one_time_service",
+          ...metadata
+        }
+      });
+
+      logStep("Created price for one-time payment", { 
+        priceId: price.id, 
+        amount
+      });
+
+      // Create subscription with trial period that will cancel after first payment
+      const subscription = await this.stripe.subscriptions.create({
         customer: customerId,
-        payment_method: paymentMethodId,
-        confirmation_method: 'manual',
-        capture_method: 'manual', // We'll capture it later
+        items: [{ price: price.id }],
+        default_payment_method: paymentMethodId,
+        trial_period_days: delayDays,
+        payment_behavior: 'allow_incomplete',
+        proration_behavior: 'none',
+        cancel_at_period_end: true, // Cancel after first billing cycle
         metadata: {
           ...metadata,
           type: "one_time_service",
@@ -105,19 +129,15 @@ export class StripeService {
         }
       });
 
-      logStep("Created payment intent for one-time payment", {
-        paymentIntentId: paymentIntent.id,
-        status: paymentIntent.status,
-        amount: paymentIntent.amount
+      logStep("Created subscription for one-time payment", {
+        subscriptionId: subscription.id,
+        status: subscription.status,
+        trialEnd: subscription.trial_end,
+        trialEndDate: subscription.trial_end ? new Date(subscription.trial_end * 1000).toISOString() : null,
+        cancelAtPeriodEnd: subscription.cancel_at_period_end
       });
 
-      // Return a subscription-like object for compatibility
-      return {
-        id: paymentIntent.id,
-        status: paymentIntent.status,
-        trial_end: Math.floor(chargeDate.getTime() / 1000),
-        payment_type: 'one_time'
-      };
+      return subscription;
     } else {
       // For recurring payments, create a subscription with trial period
       let interval: "month" | "week" = "month";
