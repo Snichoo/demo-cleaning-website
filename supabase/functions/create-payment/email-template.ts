@@ -238,7 +238,7 @@ export const generateEmailTemplate = (
                                             <strong>Need help?</strong> We are here for you.
                                         </p>
                                         <p style="margin: 0 0 10px 0; color: #666666; font-size: 14px;">
-                                            📧 info@tidystar.com.au | 📞 +61 123 456 789
+                                            📧 contact@tidystarcleaning.com.au | 📞 (02) 3456 7890
                                         </p>
                                         <p style="margin: 0; color: #999999; font-size: 12px;">
                                             © 2024 TidyStar Cleaning. All rights reserved.

@@ -270,6 +270,7 @@ const BookingQuote = () => {
   const [selectedDate, setSelectedDate] = useState<Date>();
   const [selectedTime, setSelectedTime] = useState("");
   const [isFlexible, setIsFlexible] = useState(false);
+  const [dateDisplayText, setDateDisplayText] = useState("Select a date");
   const [contactInfo, setContactInfo] = useState({
     firstName: "",
     lastName: "",
@@ -281,7 +282,7 @@ const BookingQuote = () => {
     street: "",
     postcode: "",
     suburb: "",
-    state: ""
+    state: "NSW"
   });
   const [additionalInfo, setAdditionalInfo] = useState({
     entry: "",
@@ -604,6 +605,9 @@ const BookingQuote = () => {
   );
 
   const handleNext = () => {
+    // Scroll to top when changing steps
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    
     if (currentStep === 1) {
       // For hourly clean, only require service selection and hours (stored in selectedBedrooms)
       if (selectedService === "Hourly Clean") {
@@ -668,6 +672,9 @@ const BookingQuote = () => {
   };
 
   const handleBack = () => {
+    // Scroll to top when changing steps
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    
     if (currentStep === 2) {
       setCurrentStep(1);
     } else if (currentStep === 3) {
@@ -1654,7 +1661,7 @@ const BookingQuote = () => {
                                 )}
                               >
                                 <CalendarIcon className="mr-2 h-4 w-4" />
-                                {selectedDate ? format(selectedDate, "PPP") : <span>Pick a date</span>}
+                                {selectedDate ? format(selectedDate, "PPP") : <span>Select a date</span>}
                               </Button>
                             </PopoverTrigger>
                             <PopoverContent className="w-auto p-0 bg-white z-50" align="start">

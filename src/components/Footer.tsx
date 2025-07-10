@@ -39,7 +39,7 @@ const Footer = () => {
                 <Phone className="h-5 w-5 text-muted-foreground" />
                 <div>
                   <a 
-                    href="tel:(02)3456789" 
+                    href="tel:+61234567890" 
                     className="text-muted-foreground hover:text-foreground transition-colors duration-300 font-medium"
                   >
                     (02) 3456 7890
