@@ -12,6 +12,94 @@ const logStep = (step: string, details?: any) => {
   console.log(`[CREATE-SUBSCRIPTION] ${step}${detailsStr}`);
 };
 
+const sendConfirmationEmail = async (booking: any) => {
+  const mailerSendApiKey = Deno.env.get("MAILERSEND_API_KEY");
+  if (!mailerSendApiKey) {
+    throw new Error("MAILERSEND_API_KEY is not set");
+  }
+
+  // Format extras list
+  const extrasList = booking.extras && Array.isArray(booking.extras) && booking.extras.length > 0
+    ? booking.extras.join(', ')
+    : 'No extras selected';
+
+  // Calculate discount amount
+  const subtotalDollars = (booking.subtotal_cents / 100).toFixed(2);
+  const discountAmount = booking.discount_percentage 
+    ? ((booking.subtotal_cents * booking.discount_percentage / 100) / 100).toFixed(2)
+    : '0.00';
+
+  const emailData = {
+    from: {
+      email: "noreply@tidystar.com.au",
+      name: "TidyStar Cleaning"
+    },
+    to: [
+      {
+        email: booking.email
+      }
+    ],
+    template_id: "3z0vklojzwxg7qrx",
+    personalization: [
+      {
+        email: booking.email,
+        data: {
+          booking_id: booking.id,
+          booking_date: new Date().toLocaleDateString('en-AU'),
+          first_name: booking.first_name,
+          customer_name: `${booking.first_name} ${booking.last_name}`,
+          email: booking.email,
+          mobile: booking.mobile || 'N/A',
+          unit_number: booking.unit_number || '',
+          street_address: booking.street_address,
+          suburb: booking.suburb,
+          state: booking.state,
+          postcode: booking.postcode,
+          service_type: booking.service_type,
+          frequency: booking.frequency,
+          preferred_date: booking.preferred_date || 'TBD',
+          preferred_time: booking.preferred_time || 'TBD',
+          bedrooms: booking.bedrooms?.toString() || '0',
+          bathrooms: booking.bathrooms?.toString() || '0',
+          laundries: booking.laundries?.toString() || '0',
+          storeys: booking.storeys?.toString() || '1',
+          extras_list: extrasList,
+          entry_method: booking.entry_method || 'Standard entry',
+          parking_info: booking.parking_info || 'Standard parking',
+          pets_info: booking.pets_info || 'No pets',
+          special_notes: booking.special_notes || 'No additional notes',
+          subtotal: subtotalDollars,
+          discount_percentage: booking.discount_percentage?.toString() || '0',
+          discount_amount: discountAmount,
+          gst_amount: (booking.gst_cents / 100).toFixed(2),
+          total_amount: (booking.total_cents / 100).toFixed(2),
+          payment_status: booking.payment_status === 'paid' ? 'Paid' : 'Pending',
+          company_name: 'TidyStar Cleaning',
+          company_email: 'info@tidystar.com.au',
+          company_phone: '+61 123 456 789'
+        }
+      }
+    ]
+  };
+
+  const response = await fetch('https://api.mailersend.com/v1/email', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Requested-With': 'XMLHttpRequest',
+      'Authorization': `Bearer ${mailerSendApiKey}`
+    },
+    body: JSON.stringify(emailData)
+  });
+
+  if (!response.ok) {
+    const errorData = await response.text();
+    throw new Error(`MailerSend API error: ${response.status} - ${errorData}`);
+  }
+
+  return await response.json();
+};
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -197,6 +285,17 @@ serve(async (req) => {
     }
 
     logStep("Booking created successfully", { bookingId: booking.id });
+
+    // Send confirmation email via MailerSend if subscription is active
+    if (subscription.status === "active") {
+      try {
+        await sendConfirmationEmail(booking);
+        logStep("Confirmation email sent successfully");
+      } catch (emailError) {
+        logStep("Failed to send confirmation email", { error: emailError.message });
+        // Don't fail the payment if email fails
+      }
+    }
 
     const latestInvoice = subscription.latest_invoice as any;
     const paymentIntent = latestInvoice?.payment_intent;
