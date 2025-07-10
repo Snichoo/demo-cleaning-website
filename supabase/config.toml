@@ -1,1 +1,10 @@
 project_id = "bqnvyjnrmkrxachwdvuf"
+
+[functions.create-payment]
+verify_jwt = false
+
+[functions.authorize-payments]
+verify_jwt = false
+
+[functions.capture-payments]
+verify_jwt = false

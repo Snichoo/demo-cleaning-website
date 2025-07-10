@@ -59,44 +59,39 @@ serve(async (req) => {
       bookingData.last_name
     );
 
-    // Attach payment method to customer
+    // Attach payment method to customer for future use
     await stripeService.attachPaymentMethod(paymentMethodId, customerId);
 
-    // Create payment intent
-    const paymentIntent = await stripeService.createPaymentIntent(
-      bookingData.total_cents,
-      customerId,
-      paymentMethodId,
-      `${req.headers.get("origin")}/payment-success`,
-      {
-        payment_type: 'one_time',
-        booking_service: bookingData.service_type,
-        booking_email: bookingData.email
-      }
-    );
+    // For delayed payments, we don't create a payment intent immediately
+    // Instead, we save the payment method for future authorization
+    logStep("Payment method attached, saving booking for delayed payment");
 
-    // Create booking record
+    // Create booking record with payment method saved status
     const booking = await bookingService.createBooking(
-      bookingData as BookingData,
+      {
+        ...bookingData,
+        stripe_customer_id: customerId,
+        stripe_payment_method_id: paymentMethodId,
+        payment_status: 'payment_method_saved'
+      } as BookingData,
       customerId,
-      paymentIntent.status === "succeeded" ? "paid" : "pending"
+      "payment_method_saved"
     );
 
-    // Send confirmation email if payment succeeded
-    if (paymentIntent.status === "succeeded") {
-      try {
-        await sendConfirmationEmail(booking);
-        logStep("Confirmation email sent successfully");
-      } catch (emailError) {
-        logStep("Failed to send confirmation email", { error: emailError.message });
-        // Don't fail the payment if email fails
-      }
+    // Send booking confirmation email (not payment confirmation)
+    try {
+      await sendConfirmationEmail(booking);
+      logStep("Booking confirmation email sent successfully");
+    } catch (emailError) {
+      logStep("Failed to send confirmation email", { error: emailError.message });
+      // Don't fail the booking if email fails
     }
 
     return new Response(JSON.stringify({
-      clientSecret: paymentIntent.client_secret,
+      success: true,
       booking_id: booking.id,
-      status: paymentIntent.status
+      message: "Booking created successfully. We'll place a hold on your card 2 days before the service date and charge after completion.",
+      status: "payment_method_saved"
     }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
       status: 200,
