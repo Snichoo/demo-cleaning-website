@@ -49,12 +49,12 @@ export class BookingService {
     );
   }
 
-  async createBooking(bookingData: BookingData, customerId: string, subscriptionId: string, paymentStatus: string): Promise<any> {
+  async createBooking(bookingData: BookingData, customerId: string, subscriptionId: string, paymentStatus: string, paymentType: string): Promise<any> {
     const bookingRecord = {
       ...bookingData,
       stripe_customer_id: customerId,
       stripe_subscription_id: subscriptionId,
-      payment_type: 'one_time',
+      payment_type: paymentType,
       payment_status: paymentStatus,
       discount_percentage: bookingData.discount_percentage || 0
     };

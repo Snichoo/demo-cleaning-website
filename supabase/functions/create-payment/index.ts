@@ -68,19 +68,22 @@ serve(async (req) => {
       customerId,
       paymentMethodId,
       bookingData.preferred_date || new Date().toISOString().split('T')[0],
+      bookingData.frequency,
       {
-        payment_type: 'one_time',
+        payment_type: bookingData.frequency.toLowerCase() === 'one time' ? 'one_time' : 'subscription',
         booking_service: bookingData.service_type,
         booking_email: bookingData.email
       }
     );
 
     // Create booking record
+    const paymentType = bookingData.frequency.toLowerCase() === 'one time' ? 'one_time' : 'subscription';
     const booking = await bookingService.createBooking(
       bookingData as BookingData,
       customerId,
       subscription.id,
-      "pending" // Always pending since it will charge later
+      "pending", // Always pending since it will charge later
+      paymentType
     );
 
     // Update booking with subscription details

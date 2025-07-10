@@ -50,6 +50,7 @@ export class StripeService {
     customerId: string,
     paymentMethodId: string,
     serviceDate: string,
+    frequency: string,
     metadata: Record<string, string>
   ): Promise<Stripe.Subscription> {
     // Calculate trial days until 1 day after service
@@ -63,45 +64,80 @@ export class StripeService {
     logStep("Calculated trial period", { 
       serviceDate, 
       chargeDate: chargeDate.toISOString(), 
-      trialDays 
+      trialDays,
+      frequency
     });
 
-    // Create a one-time price for this amount
+    // Determine billing interval based on frequency
+    let interval: "month" | "week" = "month";
+    let isOneTime = false;
+    
+    switch (frequency.toLowerCase()) {
+      case "weekly":
+        interval = "week";
+        break;
+      case "monthly":
+        interval = "month";
+        break;
+      case "one time":
+      default:
+        interval = "month"; // Required for subscriptions, but we'll cancel it after first charge
+        isOneTime = true;
+        break;
+    }
+
+    // Create a price for this amount and frequency
     const price = await this.stripe.prices.create({
       unit_amount: amount,
       currency: "aud",
-      recurring: { interval: "month" },
+      recurring: { interval },
       metadata: { 
-        one_time_service: "true",
+        one_time_service: isOneTime.toString(),
+        frequency: frequency,
         ...metadata
       }
     });
 
-    logStep("Created one-time price", { priceId: price.id, amount });
+    logStep("Created price", { 
+      priceId: price.id, 
+      amount, 
+      interval,
+      isOneTime
+    });
 
-    // Set cancel date to 2 days after charge to ensure it only charges once
-    const cancelAt = Math.floor(Date.now() / 1000) + ((trialDays + 2) * 86400);
-
-    // Create subscription with trial period
-    const subscription = await this.stripe.subscriptions.create({
+    // Prepare subscription data
+    const subscriptionData: Stripe.SubscriptionCreateParams = {
       customer: customerId,
       items: [{ price: price.id }],
       default_payment_method: paymentMethodId,
       trial_period_days: trialDays,
-      cancel_at: cancelAt,
       metadata: {
         ...metadata,
-        type: "one_time_service",
+        type: isOneTime ? "one_time_service" : "recurring_service",
         service_date: serviceDate,
-        charge_date: chargeDate.toISOString()
+        charge_date: chargeDate.toISOString(),
+        frequency: frequency
       }
-    });
+    };
 
-    logStep("Created delayed payment subscription", {
+    // Only set cancel_at for one-time payments (trial period hack)
+    if (isOneTime) {
+      // Set cancel date to 2 days after charge to ensure it only charges once
+      subscriptionData.cancel_at = Math.floor(Date.now() / 1000) + ((trialDays + 2) * 86400);
+      logStep("One-time payment: setting cancel_at", { cancelAt: subscriptionData.cancel_at });
+    } else {
+      logStep("Recurring payment: no cancel_at set");
+    }
+
+    // Create subscription
+    const subscription = await this.stripe.subscriptions.create(subscriptionData);
+
+    logStep("Created subscription", {
       subscriptionId: subscription.id,
       status: subscription.status,
       trialEnd: subscription.trial_end,
-      cancelAt: subscription.cancel_at
+      cancelAt: subscription.cancel_at,
+      isRecurring: !isOneTime
     });
 
     return subscription;

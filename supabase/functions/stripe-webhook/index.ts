@@ -68,11 +68,18 @@ serve(async (req) => {
         metadata: invoice.metadata
       });
 
-      // Check if this is one of our one-time service payments
+      // Check if this is one of our service payments (one-time or recurring)
       if (invoice.metadata?.type === "one_time_service" || 
+          invoice.metadata?.type === "recurring_service" ||
           (invoice.lines?.data?.[0]?.price?.metadata?.one_time_service === "true")) {
         
-        logStep("Processing one-time service payment");
+        const isOneTime = invoice.metadata?.type === "one_time_service" || 
+                         invoice.lines?.data?.[0]?.price?.metadata?.one_time_service === "true";
+        
+        logStep("Processing service payment", { 
+          type: isOneTime ? "one-time" : "recurring",
+          frequency: invoice.metadata?.frequency || invoice.lines?.data?.[0]?.price?.metadata?.frequency
+        });
 
         // Find booking by subscription ID
         const { data: bookings, error: bookingError } = await supabase
