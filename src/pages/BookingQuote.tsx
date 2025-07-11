@@ -24,6 +24,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { loadStripe } from "@stripe/stripe-js";
 import { Elements, PaymentElement, useStripe, useElements } from "@stripe/react-stripe-js";
+import { trackPageView, trackInitiateCheckout } from "@/lib/facebook-conversions";
 
 const stripePromise = loadStripe("pk_test_51PojuWP7mx4NgsI0MjxkXNdO9WeKHiMuMWBgdw8qNXqyoxHd8WioQoq2ihXmYRJxENk30ABnEWTZGv4V7ij13vgU00H3i8W1na");
 
@@ -243,6 +244,17 @@ const PaymentForm = ({ bookingData, onSuccess, onError, onBack }: {
               size="lg"
               id="book-now-button"
               aria-label="Book cleaning service now"
+              onClick={() => {
+                // Track the book now event with user data
+                trackInitiateCheckout({
+                  email: bookingData.email,
+                  first_name: bookingData.first_name,
+                  last_name: bookingData.last_name,
+                  city: bookingData.suburb,
+                  state: bookingData.state,
+                  postcode: bookingData.postcode,
+                });
+              }}
             >
               {isProcessing ? "Processing..." : "Book Now"}
             </Button>
@@ -256,6 +268,12 @@ const PaymentForm = ({ bookingData, onSuccess, onError, onBack }: {
 const BookingQuote = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
+  
+  // Track page view on component mount
+  React.useEffect(() => {
+    trackPageView();
+  }, []);
+  
   const [selectedService, setSelectedService] = useState("");
   const [selectedBedrooms, setSelectedBedrooms] = useState<number | null>(null);
   const [selectedStoreys, setSelectedStoreys] = useState<number | null>(null);
