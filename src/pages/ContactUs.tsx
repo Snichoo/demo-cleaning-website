@@ -31,7 +31,12 @@ const ContactUs = () => {
               <div className="flex items-center justify-center gap-3 text-2xl">
                 <div className="flex items-center gap-3 bg-primary/10 rounded-full px-6 py-3">
                   <Phone className="h-6 w-6 text-primary" />
-                  <span className="font-bold text-primary">(02) 3456 7890</span>
+                  <a 
+                    href="tel:+61234567890" 
+                    className="font-bold text-primary hover:text-primary/80 transition-colors"
+                  >
+                    (02) 3456 7890
+                  </a>
                 </div>
               </div>
             </div>
@@ -93,7 +98,12 @@ const ContactUs = () => {
                     <div className="grid gap-4">
                       <div className="flex items-center gap-3">
                         <Phone className="h-5 w-5 text-primary" />
-                        <span className="text-foreground font-medium">(02) 3456 7890</span>
+                        <a 
+                          href="tel:+61234567890" 
+                          className="text-foreground font-medium hover:text-primary transition-colors"
+                        >
+                          (02) 3456 7890
+                        </a>
                       </div>
                       <div className="flex items-center gap-3">
                         <Mail className="h-5 w-5 text-primary" />
