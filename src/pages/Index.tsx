@@ -744,8 +744,8 @@ const Index = () => {
             
             {/* Quote Button */}
             <div className="text-center mt-12">
-              <Button size="lg" className="text-2xl px-12 py-6 bg-accent text-accent-foreground hover:bg-accent/90 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-xl">
-                Quote Me
+              <Button size="lg" className="text-2xl px-12 py-6 bg-accent text-accent-foreground hover:bg-accent/90 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-xl" asChild>
+                <Link to="/booking">Quote Me</Link>
               </Button>
             </div>
           </div>
