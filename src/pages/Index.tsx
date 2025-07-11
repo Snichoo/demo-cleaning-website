@@ -12,7 +12,6 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { trackInitiateCheckout } from "@/lib/facebook-conversions";
 
 // Import images
 import heroImage from "/lovable-uploads/f95aaec9-9081-472d-8441-55ad3aa6ff51.png";
@@ -161,12 +160,7 @@ const Index = () => {
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 sm:gap-6">
-                <Button 
-                  size="lg" 
-                  className="text-lg sm:text-2xl lg:text-5xl px-8 sm:px-12 lg:px-20 py-4 sm:py-6 lg:py-12 bg-accent text-accent-foreground hover:bg-accent/90 hover:scale-105 transition-all duration-300 shadow-2xl font-bold rounded-xl sm:rounded-2xl border-2 sm:border-4 border-accent/80" 
-                  asChild
-                  onClick={() => trackInitiateCheckout()}
-                >
+                <Button size="lg" className="text-lg sm:text-2xl lg:text-5xl px-8 sm:px-12 lg:px-20 py-4 sm:py-6 lg:py-12 bg-accent text-accent-foreground hover:bg-accent/90 hover:scale-105 transition-all duration-300 shadow-2xl font-bold rounded-xl sm:rounded-2xl border-2 sm:border-4 border-accent/80" asChild>
                   <Link to="/booking">Get Your Quote</Link>
                 </Button>
               </div>
@@ -499,12 +493,7 @@ const Index = () => {
             Create a customised quote for your cleaning service,<br className="hidden sm:block" />
             <span className="sm:hidden"> </span>then book it online instantly!
           </h2>
-          <Button 
-            size="lg" 
-            className="text-base sm:text-xl px-6 sm:px-8 py-3 sm:py-4 bg-accent text-accent-foreground hover:bg-accent/90 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-lg" 
-            asChild
-            onClick={() => trackInitiateCheckout()}
-          >
+          <Button size="lg" className="text-base sm:text-xl px-6 sm:px-8 py-3 sm:py-4 bg-accent text-accent-foreground hover:bg-accent/90 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-lg" asChild>
             <Link to="/booking">Get Your Free Quote Now</Link>
           </Button>
         </div>
@@ -953,12 +942,7 @@ const Index = () => {
             Try us out today for a cleaning service in Sydney that guarantees a{' '}
             <span className="text-accent">TidyStar</span> experience
           </h2>
-          <Button 
-            size="lg" 
-            className="text-xl px-8 py-4 bg-accent text-accent-foreground hover:bg-accent/90 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-lg" 
-            asChild
-            onClick={() => trackInitiateCheckout()}
-          >
+          <Button size="lg" className="text-xl px-8 py-4 bg-accent text-accent-foreground hover:bg-accent/90 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-lg" asChild>
             <Link to="/booking">Get Started Now</Link>
           </Button>
         </div>
