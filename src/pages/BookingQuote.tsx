@@ -1312,6 +1312,9 @@ const BookingQuote = () => {
                   <Button 
                     onClick={handleNext}
                     className="w-full bg-accent text-accent-foreground hover:bg-accent/90 font-semibold text-lg py-3 mb-8"
+                    id="start-booking-button"
+                    data-fb-track="InitiateCheckout"
+                    aria-label="Start booking process"
                   >
                     Next
                   </Button>
@@ -2001,6 +2004,9 @@ const BookingQuote = () => {
                     <Button 
                       onClick={handleNext}
                       className="flex-1 bg-accent text-accent-foreground hover:bg-accent/90 font-semibold py-3"
+                      id="proceed-to-payment-button"
+                      data-fb-track="AddPaymentInfo"
+                      aria-label="Proceed to payment"
                     >
                       Next
                     </Button>
