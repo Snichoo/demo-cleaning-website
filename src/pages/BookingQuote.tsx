@@ -2070,13 +2070,13 @@ const BookingQuote = () => {
                          bond_clean_info: additionalInfo.bondClean,
                          special_notes: additionalInfo.notes
                        }}
-                       onSuccess={() => {
-                         toast({
-                           title: "Payment Successful!",
-                           description: "Your booking has been confirmed.",
-                         });
-                         navigate('/payment-success');
-                       }}
+                        onSuccess={() => {
+                          toast({
+                            title: "Payment Successful!",
+                            description: "Your booking has been confirmed.",
+                          });
+                          navigate('/booking-success');
+                        }}
                        onError={(error) => {
                          toast({
                            title: "Payment Error",
