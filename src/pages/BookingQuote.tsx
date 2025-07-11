@@ -236,13 +236,16 @@ const PaymentForm = ({ bookingData, onSuccess, onError, onBack }: {
             >
               Back
             </button>
-            <button 
+            <Button 
               type="submit" 
               disabled={!stripe || isProcessing}
-              className="flex-1 bg-accent text-accent-foreground hover:bg-accent/90 font-medium py-3 px-4 rounded-md disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex-1 font-medium py-3 px-4"
+              size="lg"
+              id="book-now-button"
+              aria-label="Book cleaning service now"
             >
               {isProcessing ? "Processing..." : "Book Now"}
-            </button>
+            </Button>
           </div>
         </form>
       </div>
