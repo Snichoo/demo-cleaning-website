@@ -123,7 +123,10 @@
     t.src=v;s=b.getElementsByTagName(e)[0];
     s.parentNode.insertBefore(t,s)}(window, document,'script',
     'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '1668435537007375');
+    fbq('init', '1668435537007375', {
+      'agent': 'plsharepoint',
+      'autoConfig': false
+    });
     fbq('track', 'PageView');
     </script>
     <!-- End Meta Pixel Code -->
