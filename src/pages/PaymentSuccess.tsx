@@ -4,10 +4,18 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { CheckCircle, Calendar, Clock, MapPin, Mail } from "lucide-react";
 import Header from "@/components/Header";
+import { trackPurchase } from "@/lib/facebook-conversions";
 
 const PaymentSuccess = () => {
   const [searchParams] = useSearchParams();
   const bookingId = searchParams.get('booking_id');
+
+  useEffect(() => {
+    // Track Facebook Purchase event when page loads
+    trackPurchase({
+      currency: 'AUD'
+    });
+  }, []);
 
   return (
     <div className="min-h-screen bg-gray-50 pt-20 sm:pt-24 lg:pt-28">
