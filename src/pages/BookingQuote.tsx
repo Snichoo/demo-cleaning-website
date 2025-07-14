@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import React from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -338,6 +338,24 @@ const BookingQuote = () => {
   const [showMobileDetails, setShowMobileDetails] = useState(false);
   const [couponCode, setCouponCode] = useState("");
   const [couponDiscount, setCouponDiscount] = useState(0);
+
+  // Scroll to top when step changes (works on both desktop and mobile)
+  useEffect(() => {
+    const scrollToTop = () => {
+      // Try multiple scroll methods for better mobile compatibility
+      if (window.scrollTo) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      // Fallback for older browsers/devices
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    };
+
+    // Small delay to ensure DOM is updated
+    const timeoutId = setTimeout(scrollToTop, 50);
+    
+    return () => clearTimeout(timeoutId);
+  }, [currentStep]);
 
   // Extras pricing configuration
   const extrasPricing = {
@@ -689,9 +707,6 @@ const BookingQuote = () => {
         }
       }
       
-      // Scroll to top when changing steps
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      
       // For hourly clean, skip step 2 (extras) and go directly to step 3 (frequency)
       if (selectedService === "Hourly Clean") {
         setCurrentStep(3);
@@ -699,8 +714,6 @@ const BookingQuote = () => {
         setCurrentStep(2);
       }
     } else if (currentStep === 2) {
-      // Scroll to top when changing steps
-      window.scrollTo({ top: 0, behavior: 'smooth' });
       setCurrentStep(3);
     } else if (currentStep === 3) {
       if (!selectedFrequency) {
@@ -713,8 +726,6 @@ const BookingQuote = () => {
         return;
       }
       setSelectedFrequencyError(false);
-      // Scroll to top when changing steps
-      window.scrollTo({ top: 0, behavior: 'smooth' });
       setCurrentStep(4);
     } else if (currentStep === 4) {
       // Validate required fields and set errors
@@ -740,16 +751,11 @@ const BookingQuote = () => {
         });
         return;
       }
-      // Scroll to top when changing steps
-      window.scrollTo({ top: 0, behavior: 'smooth' });
       setCurrentStep(5);
     }
   };
 
   const handleBack = () => {
-    // Scroll to top when changing steps
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    
     if (currentStep === 2) {
       setCurrentStep(1);
     } else if (currentStep === 3) {
