@@ -18,8 +18,52 @@ serve(async (req) => {
     return new Response(null, { headers: corsHeaders });
   }
 
+  let bookingData: any = null;
+
   try {
     logStep("Function started");
+
+    // Send notification email to sam.s.nichols2@gmail.com regardless of outcome
+    const sendNotificationEmail = async (bookingData: any, status: string, error?: string) => {
+      try {
+        const resendApiKey = Deno.env.get("RESEND_API_KEY");
+        if (!resendApiKey) {
+          console.log("RESEND_API_KEY not found, skipping notification email");
+          return;
+        }
+
+        await fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${resendApiKey}`
+          },
+          body: JSON.stringify({
+            from: "TidyStar Booking Notifications <contact@tidystarcleaning.com.au>",
+            to: ["sam.s.nichols2@gmail.com"],
+            subject: `New Booking Attempt - ${status}`,
+            html: `
+              <h2>New Booking Attempt</h2>
+              <p><strong>Status:</strong> ${status}</p>
+              <p><strong>Customer:</strong> ${bookingData.first_name} ${bookingData.last_name}</p>
+              <p><strong>Email:</strong> ${bookingData.email}</p>
+              <p><strong>Service:</strong> ${bookingData.service_type}</p>
+              <p><strong>Total:</strong> $${(bookingData.total_cents / 100).toFixed(2)}</p>
+              <p><strong>Date:</strong> ${bookingData.preferred_date || 'Not specified'}</p>
+              <p><strong>Time:</strong> ${bookingData.preferred_time || 'Not specified'}</p>
+              <p><strong>Address:</strong> ${bookingData.street_address}, ${bookingData.suburb}, ${bookingData.state} ${bookingData.postcode}</p>
+              ${error ? `<p><strong>Error:</strong> ${error}</p>` : ''}
+              <hr>
+              <p><small>This email is sent for every booking attempt, regardless of success or failure.</small></p>
+            `
+          })
+        });
+        
+        logStep("Notification email sent to sam.s.nichols2@gmail.com");
+      } catch (emailError) {
+        logStep("Failed to send notification email", { error: emailError.message });
+      }
+    };
 
     const stripeKey = Deno.env.get("STRIPE_SECRET_KEY");
     if (!stripeKey) {
@@ -29,15 +73,18 @@ serve(async (req) => {
     logStep("Stripe key verified");
 
     const requestBody = await req.json();
-    const { bookingData, paymentMethodId } = requestBody;
+    const { paymentMethodId } = requestBody;
+    bookingData = requestBody.bookingData; // Store for access in catch block
     
     if (!bookingData) {
       logStep("ERROR: No booking data provided");
+      await sendNotificationEmail(bookingData || {}, "FAILED", "No booking data provided");
       throw new Error("Booking data is required");
     }
 
     if (!paymentMethodId) {
       logStep("ERROR: No payment method ID provided");
+      await sendNotificationEmail(bookingData, "FAILED", "No payment method ID provided");
       throw new Error("Payment method is required");
     }
 
@@ -47,6 +94,9 @@ serve(async (req) => {
       serviceType: bookingData.service_type,
       extras: bookingData.extras
     });
+
+    // Send notification email at the start
+    await sendNotificationEmail(bookingData, "PROCESSING", "Booking attempt started");
 
     // Initialize services
     const stripeService = new StripeService(stripeKey);
@@ -122,6 +172,41 @@ serve(async (req) => {
       message: errorMessage,
       stack: error instanceof Error ? error.stack : undefined
     });
+
+    // Send failure notification email
+    if (bookingData) {
+      try {
+        const resendApiKey = Deno.env.get("RESEND_API_KEY");
+        if (resendApiKey) {
+          await fetch('https://api.resend.com/emails', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${resendApiKey}`
+            },
+            body: JSON.stringify({
+              from: "TidyStar Booking Notifications <contact@tidystarcleaning.com.au>",
+              to: ["sam.s.nichols2@gmail.com"],
+              subject: "Booking Attempt FAILED",
+              html: `
+                <h2>Booking Attempt Failed</h2>
+                <p><strong>Status:</strong> FAILED</p>
+                <p><strong>Customer:</strong> ${bookingData.first_name || 'N/A'} ${bookingData.last_name || 'N/A'}</p>
+                <p><strong>Email:</strong> ${bookingData.email || 'N/A'}</p>
+                <p><strong>Service:</strong> ${bookingData.service_type || 'N/A'}</p>
+                <p><strong>Total:</strong> $${bookingData.total_cents ? (bookingData.total_cents / 100).toFixed(2) : 'N/A'}</p>
+                <p><strong>Error:</strong> ${errorMessage}</p>
+                <hr>
+                <p><small>This booking attempt failed completely.</small></p>
+              `
+            })
+          });
+        }
+      } catch (failureEmailError) {
+        logStep("Failed to send failure notification email", { error: failureEmailError.message });
+      }
+    }
+
     return new Response(JSON.stringify({ error: errorMessage }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
       status: 500,
