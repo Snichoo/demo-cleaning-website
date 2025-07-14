@@ -229,8 +229,7 @@ export const generateEmailTemplate = (
                                     💳 How Payment Works
                                 </p>
                                 <p style="margin: 0; color: #3730A3; font-size: 14px; line-height: 1.5;">
-                                    • You'll only be <strong>charged the day after</strong> your service has been completed<br>
-                                    • Your card details are stored securely for this process
+                                    • You'll only be <strong>charged the day after</strong> your service has been completed
                                 </p>
                             </div>
                         </td>
