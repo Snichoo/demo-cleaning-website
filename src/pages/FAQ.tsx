@@ -364,202 +364,202 @@ const FAQ = () => {
           <div className="bg-white rounded-lg shadow-sm p-8">
             <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">Cleaning Checklists</h2>
             
-            <div className="overflow-x-auto">
-              <table className="w-full border-collapse">
+            <div className="overflow-hidden">
+              <table className="w-full border-collapse text-sm sm:text-base">
                 <thead>
                   <tr>
-                    <th className="bg-teal-500 text-white p-4 text-left font-semibold border">ALL AREAS</th>
-                    <th className="bg-teal-500 text-white p-4 text-center font-semibold border">GENERAL CLEAN</th>
-                    <th className="bg-teal-500 text-white p-4 text-center font-semibold border">DEEP CLEAN</th>
-                    <th className="bg-teal-500 text-white p-4 text-center font-semibold border">END OF LEASE</th>
+                    <th className="bg-teal-500 text-white p-2 sm:p-4 text-left font-semibold border text-xs sm:text-sm">ALL AREAS</th>
+                    <th className="bg-teal-500 text-white p-2 sm:p-4 text-center font-semibold border text-xs sm:text-sm">GENERAL<br className="sm:hidden"/>CLEAN</th>
+                    <th className="bg-teal-500 text-white p-2 sm:p-4 text-center font-semibold border text-xs sm:text-sm">DEEP<br className="sm:hidden"/>CLEAN</th>
+                    <th className="bg-teal-500 text-white p-2 sm:p-4 text-center font-semibold border text-xs sm:text-sm">END OF<br className="sm:hidden"/>LEASE</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr className="border">
-                    <td className="p-4 border bg-gray-50">Dusting</td>
-                    <td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td>
-                    <td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td>
-                    <td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td>
+                    <td className="p-2 sm:p-4 border bg-gray-50 text-xs sm:text-base">Dusting</td>
+                    <td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td>
+                    <td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td>
+                    <td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td>
                   </tr>
                   <tr className="border">
-                    <td className="p-4 border">Vacuum carpets</td>
-                    <td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td>
-                    <td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td>
-                    <td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td>
+                    <td className="p-2 sm:p-4 border text-xs sm:text-base">Vacuum carpets</td>
+                    <td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td>
+                    <td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td>
+                    <td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td>
                   </tr>
                   <tr className="border">
-                    <td className="p-4 border bg-gray-50">Sweep & mop floors</td>
-                    <td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td>
-                    <td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td>
-                    <td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td>
+                    <td className="p-2 sm:p-4 border bg-gray-50 text-xs sm:text-base">Sweep & mop floors</td>
+                    <td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td>
+                    <td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td>
+                    <td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td>
                   </tr>
                   <tr className="border">
-                    <td className="p-4 border">Clean mirrors</td>
-                    <td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td>
-                    <td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td>
-                    <td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td>
+                    <td className="p-2 sm:p-4 border text-xs sm:text-base">Clean mirrors</td>
+                    <td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td>
+                    <td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td>
+                    <td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td>
                   </tr>
                   <tr className="border">
-                    <td className="p-4 border bg-gray-50">Empty rubbish bins</td>
-                    <td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td>
-                    <td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td>
-                    <td className="p-4 border text-center text-red-600 text-xl font-bold">✗</td>
+                    <td className="p-2 sm:p-4 border bg-gray-50 text-xs sm:text-base">Empty rubbish bins</td>
+                    <td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td>
+                    <td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td>
+                    <td className="p-2 sm:p-4 border text-center text-red-600 text-lg sm:text-xl font-bold">✗</td>
                   </tr>
                   <tr className="border">
-                    <td className="p-4 border">Remove cobwebs</td>
-                    <td className="p-4 border text-center text-red-600 text-xl font-bold">✗</td>
-                    <td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td>
-                    <td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td>
+                    <td className="p-2 sm:p-4 border text-xs sm:text-base">Remove cobwebs</td>
+                    <td className="p-2 sm:p-4 border text-center text-red-600 text-lg sm:text-xl font-bold">✗</td>
+                    <td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td>
+                    <td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td>
                   </tr>
                   <tr className="border">
-                    <td className="p-4 border bg-gray-50">Wipe down skirting boards</td>
-                    <td className="p-4 border text-center text-red-600 text-xl font-bold">✗</td>
-                    <td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td>
-                    <td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td>
+                    <td className="p-2 sm:p-4 border bg-gray-50 text-xs sm:text-base">Wipe down skirting boards</td>
+                    <td className="p-2 sm:p-4 border text-center text-red-600 text-lg sm:text-xl font-bold">✗</td>
+                    <td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td>
+                    <td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td>
                   </tr>
                   <tr className="border">
-                    <td className="p-4 border">Dust cornices</td>
-                    <td className="p-4 border text-center text-red-600 text-xl font-bold">✗</td>
-                    <td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td>
-                    <td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td>
+                    <td className="p-2 sm:p-4 border text-xs sm:text-base">Dust cornices</td>
+                    <td className="p-2 sm:p-4 border text-center text-red-600 text-lg sm:text-xl font-bold">✗</td>
+                    <td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td>
+                    <td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td>
                   </tr>
                   <tr className="border">
-                    <td className="p-4 border bg-gray-50">Wipe down doors, frames & handles</td>
-                    <td className="p-4 border text-center text-red-600 text-xl font-bold">✗</td>
-                    <td className="p-4 border text-center text-red-600 text-xl font-bold">✗</td>
-                    <td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td>
+                    <td className="p-2 sm:p-4 border bg-gray-50 text-xs sm:text-base">Wipe down doors, frames & handles</td>
+                    <td className="p-2 sm:p-4 border text-center text-red-600 text-lg sm:text-xl font-bold">✗</td>
+                    <td className="p-2 sm:p-4 border text-center text-red-600 text-lg sm:text-xl font-bold">✗</td>
+                    <td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td>
                   </tr>
                   <tr className="border">
-                    <td className="p-4 border">Clean window interiors</td>
-                    <td className="p-4 border text-center text-red-600 text-xl font-bold">✗</td>
-                    <td className="p-4 border text-center text-red-600 text-xl font-bold">✗</td>
-                    <td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td>
+                    <td className="p-2 sm:p-4 border text-xs sm:text-base">Clean window interiors</td>
+                    <td className="p-2 sm:p-4 border text-center text-red-600 text-lg sm:text-xl font-bold">✗</td>
+                    <td className="p-2 sm:p-4 border text-center text-red-600 text-lg sm:text-xl font-bold">✗</td>
+                    <td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td>
                   </tr>
                   <tr className="border">
-                    <td className="p-4 border bg-gray-50">Clean interiors/exteriors of glass doors (1 set)</td>
-                    <td className="p-4 border text-center text-red-600 text-xl font-bold">✗</td>
-                    <td className="p-4 border text-center text-red-600 text-xl font-bold">✗</td>
-                    <td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td>
+                    <td className="p-2 sm:p-4 border bg-gray-50 text-xs sm:text-base">Clean interiors/exteriors of glass doors (1 set)</td>
+                    <td className="p-2 sm:p-4 border text-center text-red-600 text-lg sm:text-xl font-bold">✗</td>
+                    <td className="p-2 sm:p-4 border text-center text-red-600 text-lg sm:text-xl font-bold">✗</td>
+                    <td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td>
                   </tr>
                   <tr className="border">
-                    <td className="p-4 border">Wipe switches & power points</td>
-                    <td className="p-4 border text-center text-red-600 text-xl font-bold">✗</td>
-                    <td className="p-4 border text-center text-red-600 text-xl font-bold">✗</td>
-                    <td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td>
+                    <td className="p-2 sm:p-4 border text-xs sm:text-base">Wipe switches & power points</td>
+                    <td className="p-2 sm:p-4 border text-center text-red-600 text-lg sm:text-xl font-bold">✗</td>
+                    <td className="p-2 sm:p-4 border text-center text-red-600 text-lg sm:text-xl font-bold">✗</td>
+                    <td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td>
                   </tr>
                   <tr className="border">
-                    <td className="p-4 border bg-gray-50">Clean accessible light fitting</td>
-                    <td className="p-4 border text-center text-red-600 text-xl font-bold">✗</td>
-                    <td className="p-4 border text-center text-red-600 text-xl font-bold">✗</td>
-                    <td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td>
+                    <td className="p-2 sm:p-4 border bg-gray-50 text-xs sm:text-base">Clean accessible light fitting</td>
+                    <td className="p-2 sm:p-4 border text-center text-red-600 text-lg sm:text-xl font-bold">✗</td>
+                    <td className="p-2 sm:p-4 border text-center text-red-600 text-lg sm:text-xl font-bold">✗</td>
+                    <td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
             {/* Kitchen Table */}
-            <div className="overflow-x-auto mt-12">
-              <table className="w-full border-collapse">
+            <div className="overflow-hidden mt-12">
+              <table className="w-full border-collapse text-sm sm:text-base">
                 <thead>
                   <tr>
-                    <th className="bg-teal-500 text-white p-4 text-left font-semibold border">KITCHEN</th>
-                    <th className="bg-teal-500 text-white p-4 text-center font-semibold border">GENERAL CLEAN</th>
-                    <th className="bg-teal-500 text-white p-4 text-center font-semibold border">DEEP CLEAN</th>
-                    <th className="bg-teal-500 text-white p-4 text-center font-semibold border">END OF LEASE</th>
+                    <th className="bg-teal-500 text-white p-2 sm:p-4 text-left font-semibold border text-xs sm:text-sm">KITCHEN</th>
+                    <th className="bg-teal-500 text-white p-2 sm:p-4 text-center font-semibold border text-xs sm:text-sm">GENERAL<br className="sm:hidden"/>CLEAN</th>
+                    <th className="bg-teal-500 text-white p-2 sm:p-4 text-center font-semibold border text-xs sm:text-sm">DEEP<br className="sm:hidden"/>CLEAN</th>
+                    <th className="bg-teal-500 text-white p-2 sm:p-4 text-center font-semibold border text-xs sm:text-sm">END OF<br className="sm:hidden"/>LEASE</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td className="p-4 border bg-gray-50">Stack & run dishwasher</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td><td className="p-4 border text-center text-red-600 text-xl font-bold">✗</td></tr>
-                  <tr><td className="p-4 border">Wipe down exteriors of appliances</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td></tr>
-                  <tr><td className="p-4 border bg-gray-50">Clean stovetop & oven exterior</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td></tr>
-                  <tr><td className="p-4 border">Wipe cabinet exteriors</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td></tr>
-                  <tr><td className="p-4 border bg-gray-50">Clean microwave</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td></tr>
-                  <tr><td className="p-4 border">Sanitise splashback & benchtop</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td></tr>
-                  <tr><td className="p-4 border bg-gray-50">Polish sink and taps</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td></tr>
-                  <tr><td className="p-4 border">Oven interior (incl. trays)</td><td className="p-4 border text-center text-red-600 text-xl font-bold">✗</td><td className="p-4 border text-center text-red-600 text-xl font-bold">✗</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td></tr>
-                  <tr><td className="p-4 border bg-gray-50">Clean rangehood</td><td className="p-4 border text-center text-red-600 text-xl font-bold">✗</td><td className="p-4 border text-center text-red-600 text-xl font-bold">✗</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td></tr>
-                  <tr><td className="p-4 border">Wipe cabinet, shelf & drawer interiors</td><td className="p-4 border text-center text-red-600 text-xl font-bold">✗</td><td className="p-4 border text-center text-red-600 text-xl font-bold">✗</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td></tr>
+                  <tr><td className="p-2 sm:p-4 border bg-gray-50 text-xs sm:text-base">Stack & run dishwasher</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td><td className="p-2 sm:p-4 border text-center text-red-600 text-lg sm:text-xl font-bold">✗</td></tr>
+                  <tr><td className="p-2 sm:p-4 border text-xs sm:text-base">Wipe down exteriors of appliances</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td></tr>
+                  <tr><td className="p-2 sm:p-4 border bg-gray-50 text-xs sm:text-base">Clean stovetop & oven exterior</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td></tr>
+                  <tr><td className="p-2 sm:p-4 border text-xs sm:text-base">Wipe cabinet exteriors</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td></tr>
+                  <tr><td className="p-2 sm:p-4 border bg-gray-50 text-xs sm:text-base">Clean microwave</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td></tr>
+                  <tr><td className="p-2 sm:p-4 border text-xs sm:text-base">Sanitise splashback & benchtop</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td></tr>
+                  <tr><td className="p-2 sm:p-4 border bg-gray-50 text-xs sm:text-base">Polish sink and taps</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td></tr>
+                  <tr><td className="p-2 sm:p-4 border text-xs sm:text-base">Oven interior (incl. trays)</td><td className="p-2 sm:p-4 border text-center text-red-600 text-lg sm:text-xl font-bold">✗</td><td className="p-2 sm:p-4 border text-center text-red-600 text-lg sm:text-xl font-bold">✗</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td></tr>
+                  <tr><td className="p-2 sm:p-4 border bg-gray-50 text-xs sm:text-base">Clean rangehood</td><td className="p-2 sm:p-4 border text-center text-red-600 text-lg sm:text-xl font-bold">✗</td><td className="p-2 sm:p-4 border text-center text-red-600 text-lg sm:text-xl font-bold">✗</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td></tr>
+                  <tr><td className="p-2 sm:p-4 border text-xs sm:text-base">Wipe cabinet, shelf & drawer interiors</td><td className="p-2 sm:p-4 border text-center text-red-600 text-lg sm:text-xl font-bold">✗</td><td className="p-2 sm:p-4 border text-center text-red-600 text-lg sm:text-xl font-bold">✗</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td></tr>
                 </tbody>
               </table>
             </div>
 
             {/* Bathrooms & Laundry Table */}
-            <div className="overflow-x-auto mt-12">
-              <table className="w-full border-collapse">
+            <div className="overflow-hidden mt-12">
+              <table className="w-full border-collapse text-sm sm:text-base">
                 <thead>
                   <tr>
-                    <th className="bg-teal-500 text-white p-4 text-left font-semibold border">BATHROOMS & LAUNDRY</th>
-                    <th className="bg-teal-500 text-white p-4 text-center font-semibold border">GENERAL CLEAN</th>
-                    <th className="bg-teal-500 text-white p-4 text-center font-semibold border">DEEP CLEAN</th>
-                    <th className="bg-teal-500 text-white p-4 text-center font-semibold border">END OF LEASE</th>
+                    <th className="bg-teal-500 text-white p-2 sm:p-4 text-left font-semibold border text-xs sm:text-sm">BATHROOMS &<br className="sm:hidden"/>LAUNDRY</th>
+                    <th className="bg-teal-500 text-white p-2 sm:p-4 text-center font-semibold border text-xs sm:text-sm">GENERAL<br className="sm:hidden"/>CLEAN</th>
+                    <th className="bg-teal-500 text-white p-2 sm:p-4 text-center font-semibold border text-xs sm:text-sm">DEEP<br className="sm:hidden"/>CLEAN</th>
+                    <th className="bg-teal-500 text-white p-2 sm:p-4 text-center font-semibold border text-xs sm:text-sm">END OF<br className="sm:hidden"/>LEASE</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td className="p-4 border bg-gray-50">Scrub & sanitise toilet</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td></tr>
-                  <tr><td className="p-4 border">Clean & sanitise bathtub & shower</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td></tr>
-                  <tr><td className="p-4 border bg-gray-50">Wipe down cabinet exteriors</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td></tr>
-                  <tr><td className="p-4 border">Wipe down benchtops</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td></tr>
-                  <tr><td className="p-4 border bg-gray-50">Polish sink & taps</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td></tr>
-                  <tr><td className="p-4 border">Scrub mineral deposits & mould</td><td className="p-4 border text-center text-red-600 text-xl font-bold">✗</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td></tr>
-                  <tr><td className="p-4 border bg-gray-50">Clean cabinet, shelf & drawer interiors</td><td className="p-4 border text-center text-red-600 text-xl font-bold">✗</td><td className="p-4 border text-center text-red-600 text-xl font-bold">✗</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td></tr>
-                  <tr><td className="p-4 border">Dust accessible extractor fan vents</td><td className="p-4 border text-center text-red-600 text-xl font-bold">✗</td><td className="p-4 border text-center text-red-600 text-xl font-bold">✗</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td></tr>
+                  <tr><td className="p-2 sm:p-4 border bg-gray-50 text-xs sm:text-base">Scrub & sanitise toilet</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td></tr>
+                  <tr><td className="p-2 sm:p-4 border text-xs sm:text-base">Clean & sanitise bathtub & shower</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td></tr>
+                  <tr><td className="p-2 sm:p-4 border bg-gray-50 text-xs sm:text-base">Wipe down cabinet exteriors</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td></tr>
+                  <tr><td className="p-2 sm:p-4 border text-xs sm:text-base">Wipe down benchtops</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td></tr>
+                  <tr><td className="p-2 sm:p-4 border bg-gray-50 text-xs sm:text-base">Polish sink & taps</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td></tr>
+                  <tr><td className="p-2 sm:p-4 border text-xs sm:text-base">Scrub mineral deposits & mould</td><td className="p-2 sm:p-4 border text-center text-red-600 text-lg sm:text-xl font-bold">✗</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td></tr>
+                  <tr><td className="p-2 sm:p-4 border bg-gray-50 text-xs sm:text-base">Clean cabinet, shelf & drawer interiors</td><td className="p-2 sm:p-4 border text-center text-red-600 text-lg sm:text-xl font-bold">✗</td><td className="p-2 sm:p-4 border text-center text-red-600 text-lg sm:text-xl font-bold">✗</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td></tr>
+                  <tr><td className="p-2 sm:p-4 border text-xs sm:text-base">Dust accessible extractor fan vents</td><td className="p-2 sm:p-4 border text-center text-red-600 text-lg sm:text-xl font-bold">✗</td><td className="p-2 sm:p-4 border text-center text-red-600 text-lg sm:text-xl font-bold">✗</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td></tr>
                 </tbody>
               </table>
             </div>
 
             {/* Bedrooms & Living Areas Table */}
-            <div className="overflow-x-auto mt-12">
-              <table className="w-full border-collapse">
+            <div className="overflow-hidden mt-12">
+              <table className="w-full border-collapse text-sm sm:text-base">
                 <thead>
                   <tr>
-                    <th className="bg-teal-500 text-white p-4 text-left font-semibold border">BEDROOMS & LIVING AREAS</th>
-                    <th className="bg-teal-500 text-white p-4 text-center font-semibold border">GENERAL CLEAN</th>
-                    <th className="bg-teal-500 text-white p-4 text-center font-semibold border">DEEP CLEAN</th>
-                    <th className="bg-teal-500 text-white p-4 text-center font-semibold border">END OF LEASE</th>
+                    <th className="bg-teal-500 text-white p-2 sm:p-4 text-left font-semibold border text-xs sm:text-sm">BEDROOMS &<br className="sm:hidden"/>LIVING AREAS</th>
+                    <th className="bg-teal-500 text-white p-2 sm:p-4 text-center font-semibold border text-xs sm:text-sm">GENERAL<br className="sm:hidden"/>CLEAN</th>
+                    <th className="bg-teal-500 text-white p-2 sm:p-4 text-center font-semibold border text-xs sm:text-sm">DEEP<br className="sm:hidden"/>CLEAN</th>
+                    <th className="bg-teal-500 text-white p-2 sm:p-4 text-center font-semibold border text-xs sm:text-sm">END OF<br className="sm:hidden"/>LEASE</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td className="p-4 border bg-gray-50">Tidy beds</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td><td className="p-4 border text-center text-red-600 text-xl font-bold">✗</td></tr>
-                  <tr><td className="p-4 border">Dust & wipe down furniture</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td><td className="p-4 border text-center text-red-600 text-xl font-bold">✗</td></tr>
-                  <tr><td className="p-4 border bg-gray-50">Dust & wipe down electronics</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td><td className="p-4 border text-center text-red-600 text-xl font-bold">✗</td></tr>
-                  <tr><td className="p-4 border">Tidy up shoes, clothes & toys</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td><td className="p-4 border text-center text-red-600 text-xl font-bold">✗</td></tr>
-                  <tr><td className="p-4 border bg-gray-50">Wipe down exteriors of wardrobe & cupboards</td><td className="p-4 border text-center text-red-600 text-xl font-bold">✗</td><td className="p-4 border text-center text-red-600 text-xl font-bold">✗</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td></tr>
-                  <tr><td className="p-4 border">Clean interior of wardrobe & cupboards</td><td className="p-4 border text-center text-red-600 text-xl font-bold">✗</td><td className="p-4 border text-center text-red-600 text-xl font-bold">✗</td><td className="p-4 border text-center text-green-600 text-xl font-bold">✓</td></tr>
+                  <tr><td className="p-2 sm:p-4 border bg-gray-50 text-xs sm:text-base">Tidy beds</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td><td className="p-2 sm:p-4 border text-center text-red-600 text-lg sm:text-xl font-bold">✗</td></tr>
+                  <tr><td className="p-2 sm:p-4 border text-xs sm:text-base">Dust & wipe down furniture</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td><td className="p-2 sm:p-4 border text-center text-red-600 text-lg sm:text-xl font-bold">✗</td></tr>
+                  <tr><td className="p-2 sm:p-4 border bg-gray-50 text-xs sm:text-base">Dust & wipe down electronics</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td><td className="p-2 sm:p-4 border text-center text-red-600 text-lg sm:text-xl font-bold">✗</td></tr>
+                  <tr><td className="p-2 sm:p-4 border text-xs sm:text-base">Tidy up shoes, clothes & toys</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td><td className="p-2 sm:p-4 border text-center text-red-600 text-lg sm:text-xl font-bold">✗</td></tr>
+                  <tr><td className="p-2 sm:p-4 border bg-gray-50 text-xs sm:text-base">Wipe down exteriors of wardrobe & cupboards</td><td className="p-2 sm:p-4 border text-center text-red-600 text-lg sm:text-xl font-bold">✗</td><td className="p-2 sm:p-4 border text-center text-red-600 text-lg sm:text-xl font-bold">✗</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td></tr>
+                  <tr><td className="p-2 sm:p-4 border text-xs sm:text-base">Clean interior of wardrobe & cupboards</td><td className="p-2 sm:p-4 border text-center text-red-600 text-lg sm:text-xl font-bold">✗</td><td className="p-2 sm:p-4 border text-center text-red-600 text-lg sm:text-xl font-bold">✗</td><td className="p-2 sm:p-4 border text-center text-green-600 text-lg sm:text-xl font-bold">✓</td></tr>
                 </tbody>
               </table>
             </div>
 
             {/* Optional Extras Table */}
-            <div className="overflow-x-auto mt-12">
-              <table className="w-full border-collapse">
+            <div className="overflow-hidden mt-12">
+              <table className="w-full border-collapse text-sm sm:text-base">
                 <thead>
                   <tr>
-                    <th className="bg-teal-500 text-white p-4 text-left font-semibold border">OPTIONAL EXTRAS</th>
-                    <th className="bg-teal-500 text-white p-4 text-center font-semibold border">GENERAL CLEAN*</th>
-                    <th className="bg-teal-500 text-white p-4 text-center font-semibold border">DEEP CLEAN</th>
-                    <th className="bg-teal-500 text-white p-4 text-center font-semibold border">END OF LEASE</th>
+                    <th className="bg-teal-500 text-white p-2 sm:p-4 text-left font-semibold border text-xs sm:text-sm">OPTIONAL EXTRAS</th>
+                    <th className="bg-teal-500 text-white p-2 sm:p-4 text-center font-semibold border text-xs sm:text-sm">GENERAL<br className="sm:hidden"/>CLEAN*</th>
+                    <th className="bg-teal-500 text-white p-2 sm:p-4 text-center font-semibold border text-xs sm:text-sm">DEEP<br className="sm:hidden"/>CLEAN</th>
+                    <th className="bg-teal-500 text-white p-2 sm:p-4 text-center font-semibold border text-xs sm:text-sm">END OF<br className="sm:hidden"/>LEASE</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td className="p-4 border bg-gray-50">Carpet Steam Cleaning</td><td className="p-4 border text-center">$69 per area</td><td className="p-4 border text-center">$69 per area</td><td className="p-4 border text-center">$69 per area</td></tr>
-                  <tr><td className="p-4 border">Wall Washing</td><td className="p-4 border text-center">N/A</td><td className="p-4 border text-center">$69/hr</td><td className="p-4 border text-center">$69/hr</td></tr>
-                  <tr><td className="p-4 border bg-gray-50">Oven Cleaning</td><td className="p-4 border text-center">$64</td><td className="p-4 border text-center">$64</td><td className="p-4 border text-center font-semibold text-green-600">Included</td></tr>
-                  <tr><td className="p-4 border">Rangehood</td><td className="p-4 border text-center">$64</td><td className="p-4 border text-center">$64</td><td className="p-4 border text-center font-semibold text-green-600">Included</td></tr>
-                  <tr><td className="p-4 border bg-gray-50">Window Interiors (1-3 bedroom home)</td><td className="p-4 border text-center">$64<br/>(1 hour of labour)</td><td className="p-4 border text-center">$64<br/>(1 hour of labour)</td><td className="p-4 border text-center font-semibold text-green-600">Included<br/>(1 hour of labour)</td></tr>
-                  <tr><td className="p-4 border">Window Interiors (4 bedroom home)</td><td className="p-4 border text-center">$99<br/>(1.5 hours of labour)</td><td className="p-4 border text-center">$99<br/>(1.5 hours of labour)</td><td className="p-4 border text-center font-semibold text-green-600">Included<br/>(1.5 hours of labour)</td></tr>
-                  <tr><td className="p-4 border bg-gray-50">Window Interiors (5 bedroom home)</td><td className="p-4 border text-center">$129<br/>(2 hours of labour)</td><td className="p-4 border text-center">$129<br/>(2 hours of labour)</td><td className="p-4 border text-center font-semibold text-green-600">Included<br/>(2 hours of labour)</td></tr>
-                  <tr><td className="p-4 border">Window Interiors (6 bedroom home)</td><td className="p-4 border text-center">$159<br/>(2.5 hours of labour)</td><td className="p-4 border text-center">$159<br/>(2.5 hours of labour)</td><td className="p-4 border text-center font-semibold text-green-600">Included<br/>(2.5 hours of labour)</td></tr>
-                  <tr><td className="p-4 border bg-gray-50">Sliding Glass Doors</td><td className="p-4 border text-center">$34 per set</td><td className="p-4 border text-center">$34 per set</td><td className="p-4 border text-center font-semibold text-green-600">1 set Included<br/>$34 per extra set</td></tr>
-                  <tr><td className="p-4 border">Blind Cleaning</td><td className="p-4 border text-center">$33 per set</td><td className="p-4 border text-center">$33 per set</td><td className="p-4 border text-center">$33 per set</td></tr>
-                  <tr><td className="p-4 border bg-gray-50">Fridge Interior (must be empty)</td><td className="p-4 border text-center">N/A</td><td className="p-4 border text-center">$34</td><td className="p-4 border text-center">$34</td></tr>
-                  <tr><td className="p-4 border">Dishwasher Interior</td><td className="p-4 border text-center">N/A</td><td className="p-4 border text-center">$34</td><td className="p-4 border text-center">$34</td></tr>
-                  <tr><td className="p-4 border bg-gray-50">Tumble Dryer</td><td className="p-4 border text-center">N/A</td><td className="p-4 border text-center">$34</td><td className="p-4 border text-center">$34</td></tr>
-                  <tr><td className="p-4 border">Cupboard Interiors</td><td className="p-4 border text-center">N/A</td><td className="p-4 border text-center">$64/hr</td><td className="p-4 border text-center font-semibold text-green-600">Included<br/>(1 hour of labour)</td></tr>
-                  <tr><td className="p-4 border bg-gray-50">Small Balcony / Deck / Patio</td><td className="p-4 border text-center">$34 each</td><td className="p-4 border text-center">$34 each</td><td className="p-4 border text-center">$34 each</td></tr>
-                  <tr><td className="p-4 border">Large Balcony / Deck / Patio</td><td className="p-4 border text-center">$64 each</td><td className="p-4 border text-center">$64 each</td><td className="p-4 border text-center">$64 each</td></tr>
-                  <tr><td className="p-4 border bg-gray-50">Garage Sweep & Tidy</td><td className="p-4 border text-center">N/A</td><td className="p-4 border text-center">$34 per car spot</td><td className="p-4 border text-center">$34 per car spot</td></tr>
-                  <tr><td className="p-4 border">Changing Bedsheets</td><td className="p-4 border text-center">$17 per bed</td><td className="p-4 border text-center">$17 per bed</td><td className="p-4 border text-center">N/A</td></tr>
-                  <tr><td className="p-4 border bg-gray-50">End of Lease Flea Treatment (pest control)</td><td className="p-4 border text-center">N/A</td><td className="p-4 border text-center">N/A</td><td className="p-4 border text-center">$199</td></tr>
+                  <tr><td className="p-2 sm:p-4 border bg-gray-50 text-xs sm:text-base">Carpet Steam Cleaning</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$69 per area</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$69 per area</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$69 per area</td></tr>
+                  <tr><td className="p-2 sm:p-4 border text-xs sm:text-base">Wall Washing</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">N/A</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$69/hr</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$69/hr</td></tr>
+                  <tr><td className="p-2 sm:p-4 border bg-gray-50 text-xs sm:text-base">Oven Cleaning</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$64</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$64</td><td className="p-2 sm:p-4 border text-center font-semibold text-green-600 text-xs sm:text-sm">Included</td></tr>
+                  <tr><td className="p-2 sm:p-4 border text-xs sm:text-base">Rangehood</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$64</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$64</td><td className="p-2 sm:p-4 border text-center font-semibold text-green-600 text-xs sm:text-sm">Included</td></tr>
+                  <tr><td className="p-2 sm:p-4 border bg-gray-50 text-xs sm:text-base">Window Interiors (1-3 bedroom home)</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$64<br/>(1 hour of labour)</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$64<br/>(1 hour of labour)</td><td className="p-2 sm:p-4 border text-center font-semibold text-green-600 text-xs sm:text-sm">Included<br/>(1 hour of labour)</td></tr>
+                  <tr><td className="p-2 sm:p-4 border text-xs sm:text-base">Window Interiors (4 bedroom home)</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$99<br/>(1.5 hours of labour)</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$99<br/>(1.5 hours of labour)</td><td className="p-2 sm:p-4 border text-center font-semibold text-green-600 text-xs sm:text-sm">Included<br/>(1.5 hours of labour)</td></tr>
+                  <tr><td className="p-2 sm:p-4 border bg-gray-50 text-xs sm:text-base">Window Interiors (5 bedroom home)</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$129<br/>(2 hours of labour)</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$129<br/>(2 hours of labour)</td><td className="p-2 sm:p-4 border text-center font-semibold text-green-600 text-xs sm:text-sm">Included<br/>(2 hours of labour)</td></tr>
+                  <tr><td className="p-2 sm:p-4 border text-xs sm:text-base">Window Interiors (6 bedroom home)</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$159<br/>(2.5 hours of labour)</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$159<br/>(2.5 hours of labour)</td><td className="p-2 sm:p-4 border text-center font-semibold text-green-600 text-xs sm:text-sm">Included<br/>(2.5 hours of labour)</td></tr>
+                  <tr><td className="p-2 sm:p-4 border bg-gray-50 text-xs sm:text-base">Sliding Glass Doors</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$34 per set</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$34 per set</td><td className="p-2 sm:p-4 border text-center font-semibold text-green-600 text-xs sm:text-sm">1 set Included<br/>$34 per extra set</td></tr>
+                  <tr><td className="p-2 sm:p-4 border text-xs sm:text-base">Blind Cleaning</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$33 per set</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$33 per set</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$33 per set</td></tr>
+                  <tr><td className="p-2 sm:p-4 border bg-gray-50 text-xs sm:text-base">Fridge Interior (must be empty)</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">N/A</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$34</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$34</td></tr>
+                  <tr><td className="p-2 sm:p-4 border text-xs sm:text-base">Dishwasher Interior</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">N/A</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$34</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$34</td></tr>
+                  <tr><td className="p-2 sm:p-4 border bg-gray-50 text-xs sm:text-base">Tumble Dryer</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">N/A</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$34</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$34</td></tr>
+                  <tr><td className="p-2 sm:p-4 border text-xs sm:text-base">Cupboard Interiors</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">N/A</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$64/hr</td><td className="p-2 sm:p-4 border text-center font-semibold text-green-600 text-xs sm:text-sm">Included<br/>(1 hour of labour)</td></tr>
+                  <tr><td className="p-2 sm:p-4 border bg-gray-50 text-xs sm:text-base">Small Balcony / Deck / Patio</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$34 each</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$34 each</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$34 each</td></tr>
+                  <tr><td className="p-2 sm:p-4 border text-xs sm:text-base">Large Balcony / Deck / Patio</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$64 each</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$64 each</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$64 each</td></tr>
+                  <tr><td className="p-2 sm:p-4 border bg-gray-50 text-xs sm:text-base">Garage Sweep & Tidy</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">N/A</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$34 per car spot</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$34 per car spot</td></tr>
+                  <tr><td className="p-2 sm:p-4 border text-xs sm:text-base">Changing Bedsheets</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$17 per bed</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$17 per bed</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">N/A</td></tr>
+                  <tr><td className="p-2 sm:p-4 border bg-gray-50 text-xs sm:text-base">End of Lease Flea Treatment (pest control)</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">N/A</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">N/A</td><td className="p-2 sm:p-4 border text-center text-xs sm:text-sm">$199</td></tr>
                 </tbody>
               </table>
             </div>
