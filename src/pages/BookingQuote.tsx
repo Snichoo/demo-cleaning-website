@@ -190,6 +190,35 @@ const PaymentForm = ({ bookingData, onSuccess, onError, onBack, onCouponApply }:
   return (
     <div className="max-w-2xl mx-auto">
       <div className="bg-white p-8 rounded-lg border">
+        {/* Coupon/Gift Voucher Code Section */}
+        <div className="mb-6">
+          <h3 className="text-lg font-semibold mb-2">Coupon/Gift Voucher Code</h3>
+          <p className="text-sm text-gray-600 mb-4">
+            Got a coupon, special offer, or gift voucher code? Enter it here
+          </p>
+          <div className="flex gap-2">
+            <input
+              type="text"
+              placeholder="Insert code"
+              value={localCouponCode}
+              onChange={(e) => setLocalCouponCode(e.target.value)}
+              className="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            />
+            <button
+              type="button"
+              onClick={() => {
+                onCouponApply(localCouponCode);
+                if (localCouponCode.toUpperCase() === "META10") {
+                  setLocalCouponCode(localCouponCode); // Keep the code visible
+                }
+              }}
+              className="px-4 py-2 bg-gray-100 text-gray-700 border border-gray-300 rounded-md hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            >
+              Apply
+            </button>
+          </div>
+        </div>
+
         {/* Your card information Section */}
         <div className="mb-6">
           <h3 className="text-lg font-semibold mb-2">Your card information</h3>
