@@ -137,14 +137,23 @@ export const generateEmailTemplate = (
                                                     ${booking.preferred_date || 'TBD'} at ${booking.preferred_time || 'TBD'}
                                                 </td>
                                             </tr>
-                                            <tr>
-                                                <td width="50%" style="color: #666666; font-size: 14px; padding: 5px 0;">
-                                                    <strong>Property Details:</strong>
-                                                </td>
-                                                <td width="50%" style="color: #333333; font-size: 14px; padding: 5px 0;">
-                                                    ${booking.bedrooms || '0'} Bed, ${booking.bathrooms || '0'} Bath, ${booking.laundries || '0'} Laundry, ${booking.storeys || '1'} Storey
-                                                </td>
-                                            </tr>
+                            ${booking.service_type === "Hourly Clean" ? `
+                            <tr>
+                                <td width="50%" style="color: #666666; font-size: 14px; padding: 5px 0;">
+                                    <strong>Hours Booked:</strong>
+                                </td>
+                                <td width="50%" style="color: #333333; font-size: 14px; padding: 5px 0;">
+                                    ${booking.bedrooms || '0'} hours
+                                </td>
+                            </tr>` : `
+                            <tr>
+                                <td width="50%" style="color: #666666; font-size: 14px; padding: 5px 0;">
+                                    <strong>Property Details:</strong>
+                                </td>
+                                <td width="50%" style="color: #333333; font-size: 14px; padding: 5px 0;">
+                                    ${booking.bedrooms || '0'} Bed, ${booking.bathrooms || '0'} Bath, ${booking.laundries || '0'} Laundry, ${booking.storeys || '1'} Storey
+                                </td>
+                            </tr>`}
                                         </table>
                                     </td>
                                 </tr>
@@ -152,6 +161,7 @@ export const generateEmailTemplate = (
                         </td>
                     </tr>
                     
+                    ${booking.service_type !== "Hourly Clean" && extrasList ? `
                     <tr>
                         <td class="content" style="padding: 30px 40px 0 40px;">
                             <h3 style="margin: 0 0 15px 0; color: #333333; font-size: 18px; border-bottom: 2px solid #e5e7eb; padding-bottom: 10px;">Selected Extras</h3>
@@ -159,7 +169,7 @@ export const generateEmailTemplate = (
                                 ${extrasList}
                             </div>
                         </td>
-                    </tr>
+                    </tr>` : ''}
                     
                      <tr>
                         <td class="content" style="padding: 30px 40px 0 40px;">
