@@ -28,16 +28,18 @@ import { Elements, PaymentElement, useStripe, useElements } from "@stripe/react-
 const stripePromise = loadStripe("pk_test_51PojuWP7mx4NgsI0MjxkXNdO9WeKHiMuMWBgdw8qNXqyoxHd8WioQoq2ihXmYRJxENk30ABnEWTZGv4V7ij13vgU00H3i8W1na");
 
 // PaymentForm component to handle card input
-const PaymentForm = ({ bookingData, onSuccess, onError, onBack }: {
+const PaymentForm = ({ bookingData, onSuccess, onError, onBack, onCouponApply }: {
   bookingData: any;
   onSuccess: () => void;
   onError: (error: string) => void;
   onBack: () => void;
+  onCouponApply: (code: string) => void;
 }) => {
   const stripe = useStripe();
   const elements = useElements();
   const [isProcessing, setIsProcessing] = useState(false);
   const [paymentRequest, setPaymentRequest] = useState<any>(null);
+  const [localCouponCode, setLocalCouponCode] = useState("");
 
   // Initialize Google Pay / Apple Pay
   React.useEffect(() => {
@@ -197,7 +199,7 @@ const PaymentForm = ({ bookingData, onSuccess, onError, onBack }: {
         </div>
 
         {/* Card Form */}
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form onSubmit={handleSubmit} className="space-y-6 p-6">
           <div className="w-full">
             <PaymentElement 
               options={{
@@ -305,6 +307,8 @@ const BookingQuote = () => {
   });
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
   const [showMobileDetails, setShowMobileDetails] = useState(false);
+  const [couponCode, setCouponCode] = useState("");
+  const [couponDiscount, setCouponDiscount] = useState(0);
 
   // Extras pricing configuration
   const extrasPricing = {
@@ -421,7 +425,11 @@ const BookingQuote = () => {
     else if (selectedFrequency === "Monthly") discountPercentage = 10;
 
     const discountAmount = (totalBeforeDiscount * discountPercentage) / 100;
-    const subtotal = totalBeforeDiscount - discountAmount;
+    
+    // Apply coupon discount (10% off total after frequency discount)
+    const couponDiscountAmount = couponDiscount > 0 ? ((totalBeforeDiscount - discountAmount) * couponDiscount) / 100 : 0;
+    
+    const subtotal = totalBeforeDiscount - discountAmount - couponDiscountAmount;
     const calculatedGst = subtotal * 0.1;
     const calculatedTotal = subtotal + calculatedGst;
     
@@ -440,12 +448,32 @@ const BookingQuote = () => {
       total: roundedTotal,
       totalCents: roundedTotal * 100,
       discountPercentage,
-      discountAmount: Math.round(discountAmount * 100) / 100
+      discountAmount: Math.round(discountAmount * 100) / 100,
+      couponDiscountAmount: Math.round(couponDiscountAmount * 100) / 100
     };
-  }, [selectedService, selectedBedrooms, selectedBathrooms, selectedStoreys, selectedLaundries, selectedExtras, extraQuantities, selectedFrequency]);
+  }, [selectedService, selectedBedrooms, selectedBathrooms, selectedStoreys, selectedLaundries, selectedExtras, extraQuantities, selectedFrequency, couponDiscount]);
 
   // Extras that require quantity selection
   const quantityExtras = ["carpet-steam", "sliding-doors", "blinds", "small-balcony", "large-balcony", "change-bedsheets", "garage-sweep", "extra-oven", "wall-washing"];
+
+  // Coupon validation function
+  const handleCouponApply = (code: string) => {
+    if (code.toUpperCase() === "META10") {
+      setCouponDiscount(10);
+      toast({
+        title: "Coupon Applied!",
+        description: "10% discount has been applied to your booking.",
+      });
+    } else if (code.trim() === "") {
+      setCouponDiscount(0);
+    } else {
+      toast({
+        title: "Invalid Coupon",
+        description: "The coupon code you entered is not valid.",
+        variant: "destructive",
+      });
+    }
+  };
 
   const services = [
     {
@@ -966,6 +994,12 @@ const BookingQuote = () => {
                 <div className="flex justify-between text-sm text-yellow-300">
                   <span>Discount ({pricing.discountPercentage}% off)</span>
                   <span>-$ {pricing.discountAmount.toFixed(2)}</span>
+                </div>
+              )}
+              {pricing.couponDiscountAmount > 0 && (
+                <div className="flex justify-between text-sm text-yellow-300">
+                  <span>Coupon Discount ({couponDiscount}% off)</span>
+                  <span>-$ {pricing.couponDiscountAmount.toFixed(2)}</span>
                 </div>
               )}
               <div className="flex justify-between font-bold text-lg border-t border-white/20 pt-2">
@@ -2052,6 +2086,7 @@ const BookingQuote = () => {
                          gst_cents: Math.round(pricing.gst * 100),
                          total_cents: pricing.totalCents,
                          discount_percentage: pricing.discountPercentage,
+                         coupon_discount_percentage: couponDiscount,
                          preferred_date: selectedDate?.toISOString().split('T')[0],
                          preferred_time: selectedTime,
                          is_flexible: isFlexible !== "no",
@@ -2085,6 +2120,7 @@ const BookingQuote = () => {
                          });
                        }}
                        onBack={() => setCurrentStep(4)}
+                       onCouponApply={handleCouponApply}
                      />
                   </Elements>
                 </>

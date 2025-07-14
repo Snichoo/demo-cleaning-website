@@ -8,10 +8,11 @@ export const generateEmailTemplate = (
     extrasTotal: string;
     subtotalDollars: string;
     discountAmount: string;
+    couponDiscountAmount: string;
     extrasSubtotalCents: number;
   }
 ) => {
-  const { baseServiceCost, extrasTotal, subtotalDollars, discountAmount, extrasSubtotalCents } = pricing;
+  const { baseServiceCost, extrasTotal, subtotalDollars, discountAmount, couponDiscountAmount, extrasSubtotalCents } = pricing;
 
   return `
 <html lang="en">
@@ -223,6 +224,10 @@ export const generateEmailTemplate = (
                                 ${booking.discount_percentage && booking.discount_percentage > 0 ? `<tr class="price-row">
                                     <td style="color: #666666; font-size: 14px; padding: 8px 0;">Discount (${booking.discount_percentage}%)</td>
                                     <td align="right" style="color: #16a34a; font-size: 14px; padding: 8px 0;"><span>-AUD </span>${discountAmount}</td>
+                                </tr>` : ''}
+                                ${booking.coupon_discount_percentage && booking.coupon_discount_percentage > 0 ? `<tr class="price-row">
+                                    <td style="color: #666666; font-size: 14px; padding: 8px 0;">Coupon Discount (${booking.coupon_discount_percentage}%)</td>
+                                    <td align="right" style="color: #16a34a; font-size: 14px; padding: 8px 0;"><span>-AUD </span>${couponDiscountAmount}</td>
                                 </tr>` : ''}
                                 <tr class="price-row">
                                     <td style="color: #666666; font-size: 14px; padding: 8px 0;">GST (10%)</td>

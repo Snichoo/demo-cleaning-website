@@ -59,12 +59,16 @@ export const calculatePricingBreakdown = (booking: any, extrasSubtotalCents: num
   const discountAmount = booking.discount_percentage 
     ? ((booking.subtotal_cents * booking.discount_percentage / 100) / 100).toFixed(2)
     : '0.00';
+  const couponDiscountAmount = booking.coupon_discount_percentage 
+    ? (((booking.subtotal_cents - (booking.subtotal_cents * booking.discount_percentage / 100)) * booking.coupon_discount_percentage / 100) / 100).toFixed(2)
+    : '0.00';
 
   return {
     baseServiceCost,
     extrasTotal,
     subtotalDollars,
     discountAmount,
+    couponDiscountAmount,
     extrasSubtotalCents
   };
 };
