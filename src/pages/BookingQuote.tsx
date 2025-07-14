@@ -674,9 +674,6 @@ const BookingQuote = () => {
   );
 
   const handleNext = () => {
-    // Scroll to top when changing steps
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    
     if (currentStep === 1) {
       // For hourly clean, only require service selection and hours (stored in selectedBedrooms)
       if (selectedService === "Hourly Clean") {
@@ -692,6 +689,9 @@ const BookingQuote = () => {
         }
       }
       
+      // Scroll to top when changing steps
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      
       // For hourly clean, skip step 2 (extras) and go directly to step 3 (frequency)
       if (selectedService === "Hourly Clean") {
         setCurrentStep(3);
@@ -699,6 +699,8 @@ const BookingQuote = () => {
         setCurrentStep(2);
       }
     } else if (currentStep === 2) {
+      // Scroll to top when changing steps
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       setCurrentStep(3);
     } else if (currentStep === 3) {
       if (!selectedFrequency) {
@@ -711,6 +713,8 @@ const BookingQuote = () => {
         return;
       }
       setSelectedFrequencyError(false);
+      // Scroll to top when changing steps
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       setCurrentStep(4);
     } else if (currentStep === 4) {
       // Validate required fields and set errors
@@ -736,6 +740,8 @@ const BookingQuote = () => {
         });
         return;
       }
+      // Scroll to top when changing steps
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       setCurrentStep(5);
     }
   };
