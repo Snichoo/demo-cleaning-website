@@ -1048,6 +1048,17 @@ const BookingQuote = () => {
                 <span>$ {pricing.total.toFixed(2)}</span>
               </div>
             </div>
+            
+            {/* Hide Details Button */}
+            <div className="border-t border-white/20 pt-3">
+              <button
+                onClick={() => setShowMobileDetails(false)}
+                className="w-full flex items-center justify-center gap-2 py-2 px-4 text-sm text-white/90 hover:text-white hover:bg-white/10 rounded transition-colors"
+              >
+                <span>Hide details</span>
+                <ChevronUp className="w-4 h-4" />
+              </button>
+            </div>
           </div>
         )}
       </div>
