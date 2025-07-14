@@ -455,8 +455,8 @@ const BookingQuote = () => {
 
     const discountAmount = (totalBeforeDiscount * discountPercentage) / 100;
     
-    // Apply coupon discount (10% off total after frequency discount)
-    const couponDiscountAmount = couponDiscount > 0 ? ((totalBeforeDiscount - discountAmount) * couponDiscount) / 100 : 0;
+    // Apply coupon discount (cumulative - 10% off original total, not after frequency discount)
+    const couponDiscountAmount = couponDiscount > 0 ? (totalBeforeDiscount * couponDiscount) / 100 : 0;
     
     const subtotal = totalBeforeDiscount - discountAmount - couponDiscountAmount;
     const calculatedGst = subtotal * 0.1;
@@ -2255,6 +2255,12 @@ const BookingQuote = () => {
                       <div className="flex justify-between text-sm text-yellow-300">
                         <span>Discount ({pricing.discountPercentage}% off)</span>
                         <span>-$ {pricing.discountAmount.toFixed(2)}</span>
+                      </div>
+                    )}
+                    {pricing.couponDiscountAmount > 0 && (
+                      <div className="flex justify-between text-sm text-yellow-300">
+                        <span>Coupon Discount ({couponDiscount}% off)</span>
+                        <span>-$ {pricing.couponDiscountAmount.toFixed(2)}</span>
                       </div>
                     )}
                     <div className="flex justify-between font-bold text-lg border-t border-white/20 pt-2">
