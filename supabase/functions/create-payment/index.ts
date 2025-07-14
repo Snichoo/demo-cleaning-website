@@ -2,6 +2,8 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { StripeService } from "./stripe-service.ts";
 import { BookingService, type BookingData } from "./booking-service.ts";
 import { sendConfirmationEmail } from "./email-service.ts";
+import { formatExtrasForEmail, calculatePricingBreakdown } from "./email-utils.ts";
+import { generateEmailTemplate } from "./email-template.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -32,6 +34,15 @@ serve(async (req) => {
           return;
         }
 
+        // Format extras list with pricing and calculate total
+        const { html: extrasList, totalCents: extrasSubtotalCents } = formatExtrasForEmail(bookingData.extras || []);
+
+        // Calculate pricing breakdown
+        const pricing = calculatePricingBreakdown(bookingData, extrasSubtotalCents);
+
+        // Generate email template (same as customer email)
+        const emailTemplate = generateEmailTemplate(bookingData, extrasList, pricing);
+
         await fetch('https://api.resend.com/emails', {
           method: 'POST',
           headers: {
@@ -41,21 +52,8 @@ serve(async (req) => {
           body: JSON.stringify({
             from: "TidyStar Booking Notifications <contact@tidystarcleaning.com.au>",
             to: ["sam.s.nichols2@gmail.com"],
-            subject: `New Booking Attempt - ${status}`,
-            html: `
-              <h2>New Booking Attempt</h2>
-              <p><strong>Status:</strong> ${status}</p>
-              <p><strong>Customer:</strong> ${bookingData.first_name} ${bookingData.last_name}</p>
-              <p><strong>Email:</strong> ${bookingData.email}</p>
-              <p><strong>Service:</strong> ${bookingData.service_type}</p>
-              <p><strong>Total:</strong> $${(bookingData.total_cents / 100).toFixed(2)}</p>
-              <p><strong>Date:</strong> ${bookingData.preferred_date || 'Not specified'}</p>
-              <p><strong>Time:</strong> ${bookingData.preferred_time || 'Not specified'}</p>
-              <p><strong>Address:</strong> ${bookingData.street_address}, ${bookingData.suburb}, ${bookingData.state} ${bookingData.postcode}</p>
-              ${error ? `<p><strong>Error:</strong> ${error}</p>` : ''}
-              <hr>
-              <p><small>This email is sent for every booking attempt, regardless of success or failure.</small></p>
-            `
+            subject: `Booking Notification - ${status}`,
+            html: emailTemplate
           })
         });
         
@@ -175,36 +173,7 @@ serve(async (req) => {
 
     // Send failure notification email
     if (bookingData) {
-      try {
-        const resendApiKey = Deno.env.get("RESEND_API_KEY");
-        if (resendApiKey) {
-          await fetch('https://api.resend.com/emails', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Authorization': `Bearer ${resendApiKey}`
-            },
-            body: JSON.stringify({
-              from: "TidyStar Booking Notifications <contact@tidystarcleaning.com.au>",
-              to: ["sam.s.nichols2@gmail.com"],
-              subject: "Booking Attempt FAILED",
-              html: `
-                <h2>Booking Attempt Failed</h2>
-                <p><strong>Status:</strong> FAILED</p>
-                <p><strong>Customer:</strong> ${bookingData.first_name || 'N/A'} ${bookingData.last_name || 'N/A'}</p>
-                <p><strong>Email:</strong> ${bookingData.email || 'N/A'}</p>
-                <p><strong>Service:</strong> ${bookingData.service_type || 'N/A'}</p>
-                <p><strong>Total:</strong> $${bookingData.total_cents ? (bookingData.total_cents / 100).toFixed(2) : 'N/A'}</p>
-                <p><strong>Error:</strong> ${errorMessage}</p>
-                <hr>
-                <p><small>This booking attempt failed completely.</small></p>
-              `
-            })
-          });
-        }
-      } catch (failureEmailError) {
-        logStep("Failed to send failure notification email", { error: failureEmailError.message });
-      }
+      await sendNotificationEmail(bookingData, "FAILED", errorMessage);
     }
 
     return new Response(JSON.stringify({ error: errorMessage }), {
