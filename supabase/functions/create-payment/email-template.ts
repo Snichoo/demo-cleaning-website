@@ -229,8 +229,6 @@ export const generateEmailTemplate = (
                                     💳 How Payment Works
                                 </p>
                                 <p style="margin: 0; color: #3730A3; font-size: 14px; line-height: 1.5;">
-                                    • We'll place a <strong>hold on your card 2 days before</strong> your scheduled service<br>
-                                    • The hold amount will equal the quoted amount above<br>
                                     • You'll only be <strong>charged the day after</strong> your service has been completed<br>
                                     • Your card details are stored securely for this process
                                 </p>
