@@ -1508,16 +1508,12 @@ const BookingQuote = () => {
                           <Tooltip key={`tooltip-${extra.id}`}>
                             <TooltipTrigger asChild>
                               <div 
-                                className="absolute top-2 right-2 p-2 cursor-pointer touch-manipulation"
+                                className="absolute top-2 right-2 p-3 cursor-pointer touch-manipulation tap-highlight-transparent"
                                 style={{ minHeight: '44px', minWidth: '44px' }}
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  e.preventDefault();
-                                }}
-                                onTouchStart={(e) => {
-                                  e.stopPropagation();
-                                  e.preventDefault();
-                                }}
+                                onClick={(e) => e.stopPropagation()}
+                                onTouchEnd={(e) => e.stopPropagation()}
+                                role="button"
+                                tabIndex={0}
                               >
                                 <Info 
                                   className={`w-5 h-5 ${
@@ -1526,7 +1522,11 @@ const BookingQuote = () => {
                                 />
                               </div>
                             </TooltipTrigger>
-                            <TooltipContent side="top" className="max-w-xs z-50 bg-white border border-gray-200 shadow-lg">
+                            <TooltipContent 
+                              side="top" 
+                              className="max-w-xs z-50 bg-white border border-gray-200 shadow-lg p-3"
+                              sideOffset={8}
+                            >
                               <p className="text-sm text-gray-900">{extra.description}</p>
                             </TooltipContent>
                           </Tooltip>
