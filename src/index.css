@@ -170,3 +170,12 @@ All colors MUST be HSL.
     opacity: 1;
   }
 }
+
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
