@@ -1076,8 +1076,8 @@ const BookingQuote = () => {
                 </h1>
                 <p className="text-gray-600 mb-2">
                   Complete steps 1 & 2 to create a quote. Then complete steps 3 & 4 to create your booking. Having trouble? Call us on{" "}
-                  <a href="tel:0285524926" className="text-primary hover:underline">
-                    (02) 8552 4926
+                  <a href="tel:0423637500" className="text-primary hover:underline">
+                    0423 637 500
                   </a>
                 </p>
               </div>

@@ -32,10 +32,10 @@ const ContactUs = () => {
                 <div className="flex items-center gap-3 bg-primary/10 rounded-full px-6 py-3">
                   <Phone className="h-6 w-6 text-primary" />
                   <a 
-                    href="tel:+61234567890" 
+                    href="tel:0423637500" 
                     className="font-bold text-primary hover:text-primary/80 transition-colors"
                   >
-                    (02) 3456 7890
+                    0423 637 500
                   </a>
                 </div>
               </div>
@@ -99,10 +99,10 @@ const ContactUs = () => {
                       <div className="flex items-center gap-3">
                         <Phone className="h-5 w-5 text-primary" />
                         <a 
-                          href="tel:+61234567890" 
+                          href="tel:0423637500" 
                           className="text-foreground font-medium hover:text-primary transition-colors"
                         >
-                          (02) 3456 7890
+                          0423 637 500
                         </a>
                       </div>
                       <div className="flex items-center gap-3">
@@ -163,7 +163,7 @@ const ContactUs = () => {
                             name="phone"
                             type="tel"
                             className="mt-1 bg-background/50 border-input focus:border-primary focus:ring-primary/20"
-                            placeholder="(02) 1234 5678"
+                            placeholder="0423 637 500"
                           />
                           <ValidationError 
                             prefix="Phone" 
