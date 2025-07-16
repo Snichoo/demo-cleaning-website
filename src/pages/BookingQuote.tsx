@@ -1507,19 +1507,27 @@ const BookingQuote = () => {
                         >
                           <Tooltip key={`tooltip-${extra.id}`}>
                             <TooltipTrigger asChild>
-                              <button 
-                                className="absolute top-2 right-2 p-1"
-                                onClick={(e) => e.stopPropagation()}
+                              <div 
+                                className="absolute top-2 right-2 p-2 cursor-pointer touch-manipulation"
+                                style={{ minHeight: '44px', minWidth: '44px' }}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  e.preventDefault();
+                                }}
+                                onTouchStart={(e) => {
+                                  e.stopPropagation();
+                                  e.preventDefault();
+                                }}
                               >
                                 <Info 
-                                  className={`w-4 h-4 ${
+                                  className={`w-5 h-5 ${
                                     selectedExtras.includes(extra.id) ? 'text-white' : 'text-gray-400'
                                   }`} 
                                 />
-                              </button>
+                              </div>
                             </TooltipTrigger>
-                            <TooltipContent>
-                              <p className="max-w-xs text-sm">{extra.description}</p>
+                            <TooltipContent side="top" className="max-w-xs z-50 bg-white border border-gray-200 shadow-lg">
+                              <p className="text-sm text-gray-900">{extra.description}</p>
                             </TooltipContent>
                           </Tooltip>
                           
