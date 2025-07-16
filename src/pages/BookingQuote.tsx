@@ -338,6 +338,7 @@ const BookingQuote = () => {
   const [showMobileDetails, setShowMobileDetails] = useState(false);
   const [couponCode, setCouponCode] = useState("");
   const [couponDiscount, setCouponDiscount] = useState(0);
+  const [openTooltip, setOpenTooltip] = useState<string | null>(null);
 
   // Scroll to top when step changes (works on both desktop and mobile)
   useEffect(() => {
@@ -1505,13 +1506,15 @@ const BookingQuote = () => {
                           }`}
                           onClick={() => toggleExtra(extra.id)}
                         >
-                          <Tooltip key={`tooltip-${extra.id}`}>
+                          <Tooltip key={`tooltip-${extra.id}`} open={openTooltip === extra.id} onOpenChange={(open) => setOpenTooltip(open ? extra.id : null)}>
                             <TooltipTrigger asChild>
                               <div 
                                 className="absolute top-2 right-2 p-3 cursor-pointer touch-manipulation tap-highlight-transparent"
                                 style={{ minHeight: '44px', minWidth: '44px' }}
-                                onClick={(e) => e.stopPropagation()}
-                                onTouchEnd={(e) => e.stopPropagation()}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setOpenTooltip(openTooltip === extra.id ? null : extra.id);
+                                }}
                                 role="button"
                                 tabIndex={0}
                               >
