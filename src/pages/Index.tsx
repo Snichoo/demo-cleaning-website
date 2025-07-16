@@ -155,14 +155,40 @@ const Index = () => {
               </h1>
               
               <p className="text-base sm:text-lg lg:text-2xl text-primary-foreground/90 leading-relaxed max-w-2xl drop-shadow-sm">
-                Use our booking form to create a customised quote for a cleaning service in Sydney. 
-                Then book your home cleaning service or end of lease cleaning online in 2 minutes.
+                Use our booking form to create a customised quote for a cleaning service in Sydney. Then book your general cleaning, deep cleaning or end of lease cleaning.
               </p>
               
+              {/* Trust indicators section */}
+              <div className="bg-primary/20 backdrop-blur-sm border border-primary-foreground/20 rounded-xl p-4 sm:p-6 mb-6">
+                <div className="grid gap-3 sm:gap-4">
+                  <div className="flex items-center gap-3">
+                    <div className="flex-shrink-0 w-6 h-6 sm:w-8 sm:h-8 bg-white rounded-full flex items-center justify-center">
+                      <Check className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
+                    </div>
+                    <span className="text-primary-foreground font-medium text-sm sm:text-base lg:text-lg">Trusted by 5000+ Tenants in Sydney</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="flex-shrink-0 w-6 h-6 sm:w-8 sm:h-8 bg-white rounded-full flex items-center justify-center">
+                      <Check className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
+                    </div>
+                    <span className="text-primary-foreground font-medium text-sm sm:text-base lg:text-lg">100% Satisfaction Guarantee</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="flex-shrink-0 w-6 h-6 sm:w-8 sm:h-8 bg-white rounded-full flex items-center justify-center">
+                      <Check className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
+                    </div>
+                    <span className="text-primary-foreground font-medium text-sm sm:text-base lg:text-lg">Professional & Approachable Staff</span>
+                  </div>
+                </div>
+              </div>
+              
               <div className="flex flex-col sm:flex-row gap-4 sm:gap-6">
-                <Button size="lg" className="text-lg sm:text-2xl lg:text-5xl px-8 sm:px-12 lg:px-20 py-4 sm:py-6 lg:py-12 bg-accent text-accent-foreground hover:bg-accent/90 hover:scale-105 transition-all duration-300 shadow-2xl font-bold rounded-xl sm:rounded-2xl border-2 sm:border-4 border-accent/80" asChild>
-                  <Link to="/booking">Get Your Quote</Link>
-                </Button>
+                <div className="text-center sm:text-left">
+                  <Button size="lg" className="text-lg sm:text-2xl lg:text-5xl px-8 sm:px-12 lg:px-20 py-4 sm:py-6 lg:py-12 bg-accent text-accent-foreground hover:bg-accent/90 hover:scale-105 transition-all duration-300 shadow-2xl font-bold rounded-xl sm:rounded-2xl border-2 sm:border-4 border-accent/80" asChild>
+                    <Link to="/booking">Get Your Quote</Link>
+                  </Button>
+                  <p className="text-primary-foreground/80 font-semibold text-sm sm:text-base lg:text-lg mt-2">TAKES LESS THAN 60 SECONDS</p>
+                </div>
               </div>
             </div>
             
