@@ -176,10 +176,10 @@ const Index = () => {
               
               <div className="flex flex-col sm:flex-row gap-4 sm:gap-6">
                 <div className="text-center">
-                  <Button size="lg" className="text-2xl sm:text-3xl lg:text-6xl px-12 sm:px-16 lg:px-24 py-6 sm:py-8 lg:py-16 bg-accent text-accent-foreground hover:bg-accent/90 hover:scale-105 hover:shadow-2xl transition-all duration-300 shadow-xl font-bold rounded-xl sm:rounded-2xl border-2 sm:border-4 border-accent/80 hover:shadow-accent/50" asChild>
+                  <Button size="lg" className="text-2xl sm:text-3xl lg:text-6xl px-12 sm:px-16 lg:px-24 py-6 sm:py-8 lg:py-16 bg-accent text-accent-foreground hover:bg-accent/90 hover:scale-105 transition-all duration-300 font-bold rounded-xl sm:rounded-2xl border-2 sm:border-4 border-accent/80 shadow-lg animate-[shadow-glow_3s_ease-in-out_infinite]" asChild>
                     <Link to="/booking">Get Your Quote</Link>
                   </Button>
-                  <p className="text-accent font-bold text-lg sm:text-xl lg:text-2xl mt-3">TAKES LESS THAN 60 SECONDS</p>
+                  <p className="text-accent font-bold text-lg sm:text-xl lg:text-2xl mt-3 opacity-90 animate-[fade-glow_2s_ease-in-out_infinite]">TAKES LESS THAN 60 SECONDS</p>
                 </div>
               </div>
             </div>
