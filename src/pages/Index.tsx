@@ -190,23 +190,23 @@ const Index = () => {
             {/* Mobile rating badge - top right corner */}
             <div className="absolute top-4 right-4 lg:hidden">
               <div className="bg-white rounded-lg p-2 shadow-xl border border-gray-100 transform rotate-12 z-20">
-                <div className="flex items-center space-x-2">
-                  <div className="flex text-accent">
-                    {[...Array(4)].map((_, i) => (
-                      <Star key={i} className="w-3 h-3 fill-current" />
-                    ))}
-                    <div className="relative w-3 h-3">
-                      <Star className="w-3 h-3 text-gray-300 fill-current absolute" />
-                      <div className="absolute inset-0 overflow-hidden w-1/2">
-                        <Star className="w-3 h-3 text-accent fill-current" />
+                <div className="text-center">
+                  <div className="flex items-center justify-center space-x-2 mb-1">
+                    <div className="flex text-accent">
+                      {[...Array(4)].map((_, i) => (
+                        <Star key={i} className="w-3 h-3 fill-current" />
+                      ))}
+                      <div className="relative w-3 h-3">
+                        <Star className="w-3 h-3 text-gray-300 fill-current absolute" />
+                        <div className="absolute inset-0 overflow-hidden w-1/2">
+                          <Star className="w-3 h-3 text-accent fill-current" />
+                        </div>
                       </div>
                     </div>
-                  </div>
-                  <div>
                     <div className="font-bold text-sm text-gray-900">4.5</div>
-                    <div className="text-xs text-gray-600">Rating</div>
-                    <div className="text-xs text-gray-600">Based on 289 reviews</div>
                   </div>
+                  <div className="text-xs text-gray-600">Rating</div>
+                  <div className="text-xs text-gray-600">Based on 289 reviews</div>
                 </div>
               </div>
             </div>
