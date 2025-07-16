@@ -140,11 +140,6 @@ const Index = () => {
         <div className="container mx-auto px-4 py-12 sm:py-16 lg:py-32 relative">
           <div className="grid lg:grid-cols-2 gap-8 items-center">
             <div className="space-y-6 sm:space-y-10 relative max-w-3xl">
-              {/* Floating badge */}
-              <div className="inline-flex items-center space-x-2 sm:space-x-3 bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/20 rounded-full px-4 sm:px-8 py-2 sm:py-4 text-sm sm:text-xl font-medium text-primary-foreground">
-                <span className="w-2 h-2 sm:w-3 sm:h-3 bg-primary-foreground rounded-full animate-pulse"></span>
-                <span className="text-xs sm:text-base lg:text-xl">Sydney&apos;s #1 Rated Cleaning Service</span>
-              </div>
               
                 <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-8xl font-bold text-primary-foreground leading-tight drop-shadow-lg">
                 <span className="text-primary-foreground">The Best</span>
@@ -183,11 +178,11 @@ const Index = () => {
               </div>
               
               <div className="flex flex-col sm:flex-row gap-4 sm:gap-6">
-                <div className="text-center sm:text-left">
+                <div className="text-center">
                   <Button size="lg" className="text-lg sm:text-2xl lg:text-5xl px-8 sm:px-12 lg:px-20 py-4 sm:py-6 lg:py-12 bg-accent text-accent-foreground hover:bg-accent/90 hover:scale-105 transition-all duration-300 shadow-2xl font-bold rounded-xl sm:rounded-2xl border-2 sm:border-4 border-accent/80" asChild>
                     <Link to="/booking">Get Your Quote</Link>
                   </Button>
-                  <p className="text-primary-foreground/80 font-semibold text-sm sm:text-base lg:text-lg mt-2">TAKES LESS THAN 60 SECONDS</p>
+                  <p className="text-accent font-semibold text-sm sm:text-base lg:text-lg mt-2">TAKES LESS THAN 60 SECONDS</p>
                 </div>
               </div>
             </div>
