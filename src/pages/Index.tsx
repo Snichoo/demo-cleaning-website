@@ -205,7 +205,6 @@ const Index = () => {
                     </div>
                     <div className="font-bold text-sm text-gray-900">4.5</div>
                   </div>
-                  <div className="text-xs text-gray-600">Rating</div>
                   <div className="text-xs text-gray-600">Based on 289 reviews</div>
                 </div>
               </div>
