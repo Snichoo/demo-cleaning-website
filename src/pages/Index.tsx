@@ -149,9 +149,6 @@ const Index = () => {
                 <span className="text-primary-foreground">in <span className="text-accent drop-shadow-lg">Sydney</span></span>
               </h1>
               
-              <p className="text-base sm:text-lg lg:text-2xl text-primary-foreground/90 leading-relaxed max-w-2xl drop-shadow-sm">
-                Use our booking form to create a customised quote for a cleaning service in Sydney. Then book your general cleaning, deep cleaning or end of lease cleaning.
-              </p>
               
               {/* Trust indicators section */}
               <div className="bg-primary/20 backdrop-blur-sm border border-primary-foreground/20 rounded-xl p-4 sm:p-6 mb-6">
@@ -179,10 +176,10 @@ const Index = () => {
               
               <div className="flex flex-col sm:flex-row gap-4 sm:gap-6">
                 <div className="text-center">
-                  <Button size="lg" className="text-lg sm:text-2xl lg:text-5xl px-8 sm:px-12 lg:px-20 py-4 sm:py-6 lg:py-12 bg-accent text-accent-foreground hover:bg-accent/90 hover:scale-105 transition-all duration-300 shadow-2xl font-bold rounded-xl sm:rounded-2xl border-2 sm:border-4 border-accent/80" asChild>
+                  <Button size="lg" className="text-2xl sm:text-3xl lg:text-6xl px-12 sm:px-16 lg:px-24 py-6 sm:py-8 lg:py-16 bg-accent text-accent-foreground hover:bg-accent/90 hover:scale-110 transition-all duration-500 shadow-2xl font-bold rounded-xl sm:rounded-2xl border-2 sm:border-4 border-accent/80 animate-pulse" asChild>
                     <Link to="/booking">Get Your Quote</Link>
                   </Button>
-                  <p className="text-accent font-semibold text-sm sm:text-base lg:text-lg mt-2">TAKES LESS THAN 60 SECONDS</p>
+                  <p className="text-accent font-bold text-lg sm:text-xl lg:text-2xl mt-3 animate-bounce">TAKES LESS THAN 60 SECONDS</p>
                 </div>
               </div>
             </div>
