@@ -111,9 +111,12 @@ export class StripeService {
         amount
       });
 
-      // Create subscription with trial period that cancels 1 day after first charge
+      // Create subscription with trial period that charges full amount on trial end
       const trialEndTimestamp = Math.floor(chargeDate.getTime() / 1000);
-      const cancelAtTimestamp = trialEndTimestamp + (24 * 60 * 60); // Cancel 1 day after trial ends and charge processes
+      // Cancel at the end of the billing period to ensure full amount is charged (not prorated)
+      const nextBillingDate = new Date(chargeDate);
+      nextBillingDate.setMonth(nextBillingDate.getMonth() + 1);
+      const cancelAtTimestamp = Math.floor(nextBillingDate.getTime() / 1000);
       
       const subscription = await this.stripe.subscriptions.create({
         customer: customerId,
@@ -121,8 +124,8 @@ export class StripeService {
         default_payment_method: paymentMethodId,
         trial_period_days: delayDays,
         payment_behavior: 'allow_incomplete',
-        proration_behavior: 'none',
-        cancel_at: cancelAtTimestamp, // Cancel immediately after first charge
+        proration_behavior: 'none', // Prevent proration - charge full amount
+        cancel_at: cancelAtTimestamp, // Cancel at end of billing period to avoid proration
         metadata: {
           ...metadata,
           type: "one_time_service",
