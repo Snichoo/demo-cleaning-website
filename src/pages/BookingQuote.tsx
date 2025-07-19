@@ -30,7 +30,7 @@ const stripePromise = loadStripe("pk_live_51PojuWP7mx4NgsI0azXY2ugNdWH39sjSVcZ1I
 // PaymentForm component to handle card input
 const PaymentForm = ({ bookingData, onSuccess, onError, onBack, onCouponApply }: {
   bookingData: any;
-  onSuccess: () => void;
+  onSuccess: (data?: any) => void;
   onError: (error: string) => void;
   onBack: () => void;
   onCouponApply: (code: string) => void;
@@ -83,7 +83,7 @@ const PaymentForm = ({ bookingData, onSuccess, onError, onBack, onCouponApply }:
           // The subscription will charge after the trial period
           if (data?.status === "scheduled") {
             ev.complete('success');
-            onSuccess();
+            onSuccess(data);
           } else if (data?.clientSecret) {
             const { error: confirmError } = await stripe.confirmCardPayment(data.clientSecret);
             
@@ -92,7 +92,7 @@ const PaymentForm = ({ bookingData, onSuccess, onError, onBack, onCouponApply }:
               onError(confirmError.message || "Payment failed");
             } else {
               ev.complete('success');
-              onSuccess();
+              onSuccess(data);
             }
           } else {
             ev.complete('fail');
@@ -166,14 +166,14 @@ const PaymentForm = ({ bookingData, onSuccess, onError, onBack, onCouponApply }:
       // For delayed payments, we don't need to confirm immediately
       // The subscription will charge after the trial period
       if (data?.status === "scheduled") {
-        onSuccess();
+        onSuccess(data);
       } else if (data?.clientSecret) {
         const { error: confirmError } = await stripe.confirmCardPayment(data.clientSecret);
         
         if (confirmError) {
           onError(confirmError.message || "Payment confirmation failed");
         } else {
-          onSuccess();
+          onSuccess(data);
         }
       } else {
         throw new Error('Payment setup failed');
@@ -2168,13 +2168,18 @@ const BookingQuote = () => {
                          bond_clean_info: additionalInfo.bondClean,
                          special_notes: additionalInfo.notes
                        }}
-                        onSuccess={() => {
-                          toast({
-                            title: "Payment Successful!",
-                            description: "Your booking has been confirmed.",
-                          });
-                          navigate('/booking-success');
-                        }}
+                         onSuccess={(data?: any) => {
+                           toast({
+                             title: "Payment Successful!",
+                             description: "Your booking has been confirmed.",
+                           });
+                           const bookingId = data?.booking_id;
+                           if (bookingId) {
+                             navigate(`/booking-success?booking_id=${bookingId}`);
+                           } else {
+                             navigate('/booking-success');
+                           }
+                         }}
                        onError={(error) => {
                          toast({
                            title: "Payment Error",

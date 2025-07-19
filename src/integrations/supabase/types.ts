@@ -21,6 +21,7 @@ export type Database = {
           bedrooms: number | null
           bond_clean_info: string | null
           capture_date: string | null
+          coupon_discount_percentage: number | null
           created_at: string
           discount_percentage: number | null
           email: string
@@ -65,6 +66,7 @@ export type Database = {
           bedrooms?: number | null
           bond_clean_info?: string | null
           capture_date?: string | null
+          coupon_discount_percentage?: number | null
           created_at?: string
           discount_percentage?: number | null
           email: string
@@ -109,6 +111,7 @@ export type Database = {
           bedrooms?: number | null
           bond_clean_info?: string | null
           capture_date?: string | null
+          coupon_discount_percentage?: number | null
           created_at?: string
           discount_percentage?: number | null
           email?: string
