@@ -32,7 +32,13 @@ export class StripeService {
     // Create new customer
     const customer = await this.stripe.customers.create({
       email: email,
-      name: firstName && lastName ? `${firstName} ${lastName}` : undefined
+      name: firstName && lastName ? `${firstName} ${lastName}` : undefined,
+      invoice_settings: {
+        default_payment_method: undefined,
+        custom_fields: null,
+        rendering_options: null,
+        footer: null
+      }
     });
 
     logStep("Created new customer", { customerId: customer.id });
@@ -120,6 +126,11 @@ export class StripeService {
         payment_behavior: 'allow_incomplete',
         proration_behavior: 'none', // Prevent proration - charge full amount
         cancel_at_period_end: true, // Cancel at end of first billing period - no future charges
+        payment_settings: {
+          payment_method_options: {},
+          save_default_payment_method: 'off'
+        },
+        automatic_tax: { enabled: false },
         metadata: {
           ...metadata,
           type: "one_time_service",
@@ -190,6 +201,11 @@ export class StripeService {
         trial_period_days: delayDays,
         payment_behavior: 'allow_incomplete',
         proration_behavior: 'none',
+        payment_settings: {
+          payment_method_options: {},
+          save_default_payment_method: 'off'
+        },
+        automatic_tax: { enabled: false },
         metadata: {
           ...metadata,
           type: "recurring_service",
