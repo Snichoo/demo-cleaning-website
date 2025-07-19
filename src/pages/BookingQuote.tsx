@@ -25,7 +25,7 @@ import { useToast } from "@/hooks/use-toast";
 import { loadStripe } from "@stripe/stripe-js";
 import { Elements, PaymentElement, useStripe, useElements } from "@stripe/react-stripe-js";
 
-const stripePromise = loadStripe("pk_test_51PojuWP7mx4NgsI0MjxkXNdO9WeKHiMuMWBgdw8qNXqyoxHd8WioQoq2ihXmYRJxENk30ABnEWTZGv4V7ij13vgU00H3i8W1na");
+const stripePromise = loadStripe("pk_live_51PojuWP7mx4NgsI0oDX3pJAYk6rEYWLfGvtPxz2f7CJkBkOgFqGhXFXvfVXvPQo6qLQp8cqV7z1CWvx1XqK5qK5qK5qK");
 
 // PaymentForm component to handle card input
 const PaymentForm = ({ bookingData, onSuccess, onError, onBack, onCouponApply }: {
