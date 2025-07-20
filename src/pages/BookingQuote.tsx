@@ -1108,24 +1108,24 @@ const BookingQuote = () => {
                   <div className="mb-8">
                     <div className="flex items-center mb-4">
                       <Badge variant="default" className="mr-3 bg-primary text-primary-foreground whitespace-nowrap">Step 1</Badge>
-                      <h2 className="text-3xl font-semibold">General information</h2>
+                      <h2 className="text-2xl sm:text-3xl font-semibold mb-2 sm:mb-0">General information</h2>
                     </div>
                   </div>
 
                   {/* Service Selection */}
                   <div className="mb-8">
-                    <h3 className="text-2xl font-semibold mb-4">What kind of clean do you need?</h3>
+                    <h3 className="text-xl sm:text-2xl font-semibold mb-3 sm:mb-4">What kind of clean do you need?</h3>
                     {showValidationErrors && !selectedService && (
                       <div className="text-red-500 text-sm mb-2">Please select a service type</div>
                     )}
                     
-                    <div className="text-base text-gray-600 space-y-1 mb-4">
+                    <div className="text-sm sm:text-base text-gray-600 space-y-1 mb-3 sm:mb-4 leading-relaxed">
                       <p>General Cleaning is best suited for weekly or fortnightly services.</p>
                       <p>Deep Cleaning is more thorough.</p>
                       <p>End of Lease/Bond Cleaning is designed for people moving out of or into a property.</p>
                       <p>Hourly Cleaning is best for partial cleaning services where the whole property does not need to be cleaned.</p>
                     </div>
-                    <p className="text-base text-gray-600 mb-4">
+                    <p className="text-sm sm:text-base text-gray-600 mb-3 sm:mb-4 leading-relaxed">
                       Click to see our <Link to="/faq" className="text-primary hover:underline">Cleaning Checklists</Link>
                     </p>
                     
@@ -1167,14 +1167,14 @@ const BookingQuote = () => {
                   {/* Home Size - Only show after service selection and for non-hourly services */}
                   {selectedService && selectedService !== "Hourly Clean" && (
                     <div className="mb-8">
-                      <h3 className="text-2xl font-semibold mb-4">How big is your home?</h3>
+                      <h3 className="text-xl sm:text-2xl font-semibold mb-3 sm:mb-4">How big is your home?</h3>
                       {showValidationErrors && (!selectedBedrooms || !selectedBathrooms || selectedLaundries === null || !selectedStoreys) && (
                         <div className="text-red-500 text-sm mb-2">Please select all home size options</div>
                       )}
-                      <p className="text-base text-gray-600 mb-4">
+                      <p className="text-sm sm:text-base text-gray-600 mb-3 sm:mb-4 leading-relaxed">
                         We use this information to estimate the overall size of your property.
                       </p>
-                      <div className="text-base text-gray-600 mb-4 space-y-1">
+                      <div className="text-sm sm:text-base text-gray-600 mb-3 sm:mb-4 space-y-1 leading-relaxed">
                         <p>If you have a <strong>studio/office/sunroom</strong>, please add an additional 'bedroom'.</p>
                         <p>If you have a separate toilet/powder room, please add an additional 'bathroom' for the sake of simplicity.</p>
                         <p>This will ensure your quote is accurate.</p>
@@ -1318,13 +1318,13 @@ const BookingQuote = () => {
 
                       {/* What would you like done */}
                       <div>
-                        <h3 className="text-2xl font-semibold mb-4">What would you like done?</h3>
-                        <p className="text-base text-gray-600 mb-4">
+                        <h3 className="text-xl sm:text-2xl font-semibold mb-3 sm:mb-4">What would you like done?</h3>
+                        <p className="text-sm sm:text-base text-gray-600 mb-3 sm:mb-4 leading-relaxed">
                           For hourly services, please list what you would like done in the comments section. Cleaners will 
                           only work for the allotted time. If 2 cleaners attend then they will split the labour hours booked 
                           between them. You can approve additional time on the day if needed.
                         </p>
-                        <p className="text-base text-gray-600 mb-4">
+                        <p className="text-sm sm:text-base text-gray-600 mb-3 sm:mb-4 leading-relaxed">
                           There are certain items that we do not clean or guarantee due to health and safety risks, 
                           liability and complexity. You can familiarize yourself with the list of{" "}
                           <Link to="/faq" className="text-primary hover:underline">Service Exclusions</Link>
@@ -1447,35 +1447,35 @@ const BookingQuote = () => {
                   <div className="mb-8">
                     <div className="flex items-center mb-4">
                       <Badge variant="default" className="mr-3 bg-primary text-primary-foreground whitespace-nowrap">Step 2</Badge>
-                      <h2 className="text-3xl font-semibold">Customise your service</h2>
+                      <h2 className="text-2xl sm:text-3xl font-semibold mb-2 sm:mb-0">Customise your service</h2>
                     </div>
                     {selectedService === "Deep Clean" ? (
                       <>
-                        <p className="text-base text-gray-600 mb-4">
+                        <p className="text-sm sm:text-base text-gray-600 mb-3 sm:mb-4 leading-relaxed">
                           Customise your service by adding optional extras to your booking.
                         </p>
-                        <p className="text-base text-gray-600 mb-4">
+                        <p className="text-sm sm:text-base text-gray-600 mb-3 sm:mb-4 leading-relaxed">
                           <span className="text-gray-600">Click to see our</span> <Link to="/faq" className="text-primary hover:underline">Checklist & Optional Extras</Link>
                         </p>
                       </>
                     ) : selectedService === "End of Lease/Bond Clean" ? (
                       <>
-                        <p className="text-base text-gray-600 mb-4">
+                        <p className="text-sm sm:text-base text-gray-600 mb-3 sm:mb-4 leading-relaxed">
                           Customise your bond clean by adding optional extras and only pay for what you need. The bond cleaning package already includes your oven, rangehood, window interiors, cupboard interiors & more.
                         </p>
-                        <p className="text-base text-gray-600 mb-4">
+                        <p className="text-sm sm:text-base text-gray-600 mb-3 sm:mb-4 leading-relaxed">
                           <span className="text-gray-600">Click to see our</span> <Link to="/faq" className="text-primary hover:underline">Checklist & Optional Extras</Link>
                         </p>
                       </>
                     ) : (
                       <>
-                        <p className="text-base text-gray-600 mb-2">
+                        <p className="text-sm sm:text-base text-gray-600 mb-2 leading-relaxed">
                           Select the optional extras you wish to add to your booking.
                         </p>
-                        <p className="text-base text-gray-600 mb-2">
+                        <p className="text-sm sm:text-base text-gray-600 mb-2 leading-relaxed">
                           For homes not cleaned for 30 days and for first visits we <span className="font-bold text-primary">HIGHLY</span> recommend adding the "Deep/Initial Clean", it will need to be applied to the initial service and not all subsequent services.
                         </p>
-                        <p className="text-base text-gray-600 mb-4">
+                        <p className="text-sm sm:text-base text-gray-600 mb-3 sm:mb-4 leading-relaxed">
                           <span className="text-gray-600">Click to see our</span> <Link to="/faq" className="text-primary hover:underline">Checklist & Optional Extras</Link>
                         </p>
                       </>
@@ -1484,13 +1484,13 @@ const BookingQuote = () => {
 
                   {/* Optional Extras */}
                   <div className="mb-8">
-                    <h3 className="text-2xl font-semibold mb-4">What extra options do you wish to add?</h3>
+                    <h3 className="text-xl sm:text-2xl font-semibold mb-3 sm:mb-4">What extra options do you wish to add?</h3>
                     {selectedService === "End of Lease/Bond Clean" ? (
-                      <p className="text-base text-gray-600 mb-6">
+                      <p className="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6 leading-relaxed">
                         Do you need any of the options below? Customise your service by adding optional extras and only pay for the ones you need.
                       </p>
                     ) : (
-                      <p className="text-base text-gray-600 mb-6">
+                      <p className="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6 leading-relaxed">
                         Changing of bedsheets & cleaning a balcony/deck/patio will be added to all future bookings but the other extras will only be applied to your 1st service if you book a weekly or fortnightly clean.
                       </p>
                     )}
