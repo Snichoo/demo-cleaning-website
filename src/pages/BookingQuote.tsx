@@ -1069,18 +1069,20 @@ const BookingQuote = () => {
           {/* Main Content */}
           <div className="lg:col-span-2">
             <div className="bg-white rounded-lg shadow-sm p-8">
-              {/* Header */}
-              <div className="mb-8">
-                <h1 className="text-4xl font-bold text-gray-900 mb-4">
-                  Create a quote & complete your booking
-                </h1>
-                <p className="text-gray-600 mb-2">
-                  Complete steps 1 & 2 to create a quote. Then complete steps 3 & 4 to create your booking. Having trouble? Call us on{" "}
-                  <a href="tel:0423637500" className="text-primary hover:underline">
-                    0423 637 500
-                  </a>
-                </p>
-              </div>
+              {/* Header - Only show on step 1 */}
+              {currentStep === 1 && (
+                <div className="mb-8">
+                  <h1 className="text-4xl font-bold text-gray-900 mb-4">
+                    Create a quote & complete your booking
+                  </h1>
+                  <p className="text-gray-600 mb-2">
+                    Complete steps 1 & 2 to create a quote. Then complete steps 3 & 4 to create your booking. Having trouble? Call us on{" "}
+                    <a href="tel:0423637500" className="text-primary hover:underline">
+                      0423 637 500
+                    </a>
+                  </p>
+                </div>
+              )}
 
               {/* Progress Steps */}
               <div className="mb-8">
@@ -1509,8 +1511,8 @@ const BookingQuote = () => {
                           <Tooltip key={`tooltip-${extra.id}`} open={openTooltip === extra.id} onOpenChange={(open) => setOpenTooltip(open ? extra.id : null)}>
                             <TooltipTrigger asChild>
                               <div 
-                                className="absolute top-2 left-2 md:top-2 md:right-2 p-3 cursor-pointer touch-manipulation tap-highlight-transparent z-10"
-                                style={{ minHeight: '44px', minWidth: '44px' }}
+                                className="absolute top-2 right-2 p-2 cursor-pointer touch-manipulation tap-highlight-transparent z-10"
+                                style={{ minHeight: '40px', minWidth: '40px' }}
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   setOpenTooltip(openTooltip === extra.id ? null : extra.id);
@@ -1537,27 +1539,27 @@ const BookingQuote = () => {
                           <div className="flex flex-col items-center space-y-3">
                             {/* Show counter interface if this is a quantity extra and it's selected */}
                             {selectedExtras.includes(extra.id) && quantityExtras.includes(extra.id) ? (
-                              <div className="flex items-center space-x-3">
+                              <div className="flex items-center space-x-2 mt-2">
                                 <button
                                   onClick={(e) => {
                                     e.stopPropagation();
                                     updateQuantity(extra.id, -1);
                                   }}
-                                  className="w-8 h-8 bg-white/20 rounded flex items-center justify-center hover:bg-white/30 transition-colors"
+                                   className="w-7 h-7 bg-white/20 rounded flex items-center justify-center hover:bg-white/30 transition-colors"
                                 >
                                   <Minus className="w-4 h-4" />
                                 </button>
                                 
-                                <div className="bg-white/20 px-4 py-2 rounded min-w-[40px] text-center font-medium">
-                                  {extraQuantities[extra.id] || 0}
-                                </div>
+                                 <div className="bg-white/20 px-3 py-1 rounded min-w-[35px] text-center font-medium text-sm">
+                                   {extraQuantities[extra.id] || 0}
+                                 </div>
                                 
                                 <button
                                   onClick={(e) => {
                                     e.stopPropagation();
                                     updateQuantity(extra.id, 1);
                                   }}
-                                  className="w-8 h-8 bg-white/20 rounded flex items-center justify-center hover:bg-white/30 transition-colors"
+                                  className="w-7 h-7 bg-white/20 rounded flex items-center justify-center hover:bg-white/30 transition-colors"
                                 >
                                   <Plus className="w-4 h-4" />
                                 </button>
