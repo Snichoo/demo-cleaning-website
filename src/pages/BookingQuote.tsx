@@ -1539,8 +1539,8 @@ const BookingQuote = () => {
       <div className="flex flex-col items-center justify-center flex-1 pt-4">
         {/* Show counter interface if this is a quantity extra and it's selected */}
         {selectedExtras.includes(extra.id) && quantityExtras.includes(extra.id) ? (
-          <>
-            <div className="flex items-center space-x-2 mb-3">
+          <div className="w-full">
+            <div className="flex items-center justify-center space-x-2 mb-3">
               <button
                 onClick={(e) => {
                   e.stopPropagation();
@@ -1566,10 +1566,10 @@ const BookingQuote = () => {
               </button>
             </div>
             <span className="text-sm font-medium leading-tight text-center px-2">{extra.name}</span>
-          </>
+          </div>
         ) : (
           /* Show regular icon if not selected or not a quantity extra */
-          <>
+          <div className="flex flex-col items-center">
             <img 
               src={extra.icon} 
               alt={extra.name} 
@@ -1582,7 +1582,7 @@ const BookingQuote = () => {
               decoding="async"
             />
             <span className="text-sm font-medium leading-tight px-2">{extra.name}</span>
-          </>
+          </div>
         )}
       </div>
     </div>
