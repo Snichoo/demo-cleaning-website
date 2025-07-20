@@ -23,8 +23,13 @@ import Footer from "@/components/Footer";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { loadStripe } from "@stripe/stripe-js";
-import { Elements, PaymentElement, useStripe, useElements } from "@stripe/react-stripe-js";
-
+import {
+  Elements,
+  PaymentElement,
+  PaymentRequestButtonElement,
+  useStripe,
+  useElements,
+} from "@stripe/react-stripe-js";
 const stripePromise = loadStripe("pk_live_51PojuWP7mx4NgsI0azXY2ugNdWH39sjSVcZ1IluYqPiqpPrdlqEkOJDulCAd8DnY44xZKVxA4noBKYzqhieiwJ0R00mvUVF9a1");
 
 // PaymentForm component to handle card input
@@ -228,6 +233,19 @@ const PaymentForm = ({ bookingData, onSuccess, onError, onBack, onCouponApply }:
         </div>
 
         {/* Card Form */}
+        {/* Apple Pay / Google Pay button */}
+{paymentRequest && (
+  <div className="mb-6">
+    <PaymentRequestButtonElement
+      id="payment-request-button"
+      options={{ paymentRequest }}           // <- hook it up
+      className="w-full h-12"                // style as you like
+    />
+    <p className="text-xs text-center text-gray-500 mt-2">
+      Or pay with card below
+    </p>
+  </div>
+)}
         <form onSubmit={handleSubmit} className="space-y-6 p-6">
           <div className="w-full">
             <PaymentElement 
@@ -246,7 +264,7 @@ const PaymentForm = ({ bookingData, onSuccess, onError, onBack, onCouponApply }:
                 },
                 wallets: {
                   googlePay: 'auto',
-                  applePay: 'never'
+                  applePay: 'auto'
                 }
               }}
             />
