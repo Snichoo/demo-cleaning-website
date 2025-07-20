@@ -1509,7 +1509,7 @@ const BookingQuote = () => {
                           <Tooltip key={`tooltip-${extra.id}`} open={openTooltip === extra.id} onOpenChange={(open) => setOpenTooltip(open ? extra.id : null)}>
                             <TooltipTrigger asChild>
                               <div 
-                                className="absolute top-2 right-2 p-3 cursor-pointer touch-manipulation tap-highlight-transparent"
+                                className="absolute top-2 left-2 md:top-2 md:right-2 p-3 cursor-pointer touch-manipulation tap-highlight-transparent z-10"
                                 style={{ minHeight: '44px', minWidth: '44px' }}
                                 onClick={(e) => {
                                   e.stopPropagation();
