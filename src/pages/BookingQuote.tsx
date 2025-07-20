@@ -1483,112 +1483,107 @@ const BookingQuote = () => {
                       </>
                     )}
                   </div>
+
+                  {/* Optional Extras */}
+                  <div className="mb-8">
+                    <h3 className="text-xl sm:text-2xl font-semibold mb-3 sm:mb-4">What extra options do you wish to add?</h3>
+                    {selectedService === "End of Lease/Bond Clean" ? (
+                      <p className="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6 leading-relaxed">
+                        Do you need any of the options below? Customise your service by adding optional extras and only pay for the ones you need.
+                      </p>
+                    ) : (
+                      <p className="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6 leading-relaxed">
+                        Changing of bedsheets & cleaning a balcony/deck/patio will be added to all future bookings but the other extras will only be applied to your 1st service if you book a weekly or fortnightly clean.
+                      </p>
+                    )}
                     
-{/* Optional Extras */}
-<div className="mb-8">
-  <h3 className="text-xl sm:text-2xl font-semibold mb-3 sm:mb-4">What extra options do you wish to add?</h3>
-  {selectedService === "End of Lease/Bond Clean" ? (
-    <p className="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6 leading-relaxed">
-      Do you need any of the options below? Customise your service by adding optional extras and only pay for the ones you need.
-    </p>
-  ) : (
-    <p className="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6 leading-relaxed">
-      Changing of bedsheets & cleaning a balcony/deck/patio will be added to all future bookings but the other extras will only be applied to your 1st service if you book a weekly or fortnightly clean.
-    </p>
-  )}
-  
-  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-    {extrasOptions.map((extra) => (
-      <div
-        key={extra.id}
-        className={`relative p-4 rounded-lg border-2 transition-all text-center flex flex-col justify-between cursor-pointer ${
-          selectedExtras.includes(extra.id)
-            ? "border-primary bg-primary text-white"
-            : "border-gray-200 hover:border-gray-300"
-        } ${selectedExtras.includes(extra.id) && quantityExtras.includes(extra.id) ? 'h-40' : 'h-32'}`}
-        onClick={() => toggleExtra(extra.id)}
-      >
-        <Tooltip key={`tooltip-${extra.id}`} open={openTooltip === extra.id} onOpenChange={(open) => setOpenTooltip(open ? extra.id : null)}>
-          <TooltipTrigger asChild>
-            <div 
-              className="absolute top-1 right-1 p-1 cursor-pointer touch-manipulation tap-highlight-transparent z-10"
-              style={{ minHeight: '24px', minWidth: '24px' }}
-              onClick={(e) => {
-                e.stopPropagation();
-                setOpenTooltip(openTooltip === extra.id ? null : extra.id);
-              }}
-              role="button"
-              tabIndex={0}
-            >
-              <Info 
-                className={`w-4 h-4 ${
-                  selectedExtras.includes(extra.id) ? 'text-white' : 'text-gray-400'
-                }`} 
-              />
-            </div>
-          </TooltipTrigger>
-          <TooltipContent 
-            side="top" 
-            className="max-w-xs z-50 bg-white border border-gray-200 shadow-lg p-3"
-            sideOffset={8}
-          >
-            <p className="text-sm text-gray-900">{extra.description}</p>
-          </TooltipContent>
-        </Tooltip>
-        
-        <div className="flex flex-col items-center justify-center flex-1 pt-4">
-          {/* Show counter interface if this is a quantity extra and it's selected */}
-          {selectedExtras.includes(extra.id) && quantityExtras.includes(extra.id) ? (
-            <div className="w-full">
-              <div className="flex items-center justify-center space-x-2 mb-3">
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    updateQuantity(extra.id, -1);
-                  }}
-                  className="w-8 h-8 bg-white/20 rounded flex items-center justify-center hover:bg-white/30 transition-colors"
-                >
-                  <Minus className="w-4 h-4" />
-                </button>
-                
-                <div className="bg-white/20 px-3 py-1 rounded min-w-[40px] text-center font-medium">
-                  {extraQuantities[extra.id] || 0}
-                </div>
-                
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    updateQuantity(extra.id, 1);
-                  }}
-                  className="w-8 h-8 bg-white/20 rounded flex items-center justify-center hover:bg-white/30 transition-colors"
-                >
-                  <Plus className="w-4 h-4" />
-                </button>
-              </div>
-              <span className="text-sm font-medium leading-tight text-center px-2">{extra.name}</span>
-            </div>
-          ) : (
-            /* Show regular icon if not selected or not a quantity extra */
-            <div className="flex flex-col items-center">
-              <img 
-                src={extra.icon} 
-                alt={extra.name} 
-                className={`w-12 h-12 mb-3 ${
-                  selectedExtras.includes(extra.id) 
-                    ? 'brightness-0 invert' 
-                    : ''
-                }`}
-                loading="lazy"
-                decoding="async"
-              />
-              <span className="text-sm font-medium leading-tight px-2">{extra.name}</span>
-            </div>
-          )}
-        </div>
-      </div>
-    ))}
-  </div>
-</div>
+                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                      {extrasOptions.map((extra) => (
+                        <div
+                          key={extra.id}
+                          className={`relative p-4 rounded-lg border-2 transition-all text-center h-32 flex flex-col justify-center cursor-pointer ${
+                            selectedExtras.includes(extra.id)
+                              ? "border-primary bg-primary text-white"
+                              : "border-gray-200 hover:border-gray-300"
+                          }`}
+                          onClick={() => toggleExtra(extra.id)}
+                        >
+                          <Tooltip key={`tooltip-${extra.id}`} open={openTooltip === extra.id} onOpenChange={(open) => setOpenTooltip(open ? extra.id : null)}>
+                            <TooltipTrigger asChild>
+                              <div 
+                                className="absolute top-2 right-2 p-2 cursor-pointer touch-manipulation tap-highlight-transparent z-10"
+                                style={{ minHeight: '40px', minWidth: '40px' }}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setOpenTooltip(openTooltip === extra.id ? null : extra.id);
+                                }}
+                                role="button"
+                                tabIndex={0}
+                              >
+                                <Info 
+                                  className={`w-5 h-5 ${
+                                    selectedExtras.includes(extra.id) ? 'text-white' : 'text-gray-400'
+                                  }`} 
+                                />
+                              </div>
+                            </TooltipTrigger>
+                            <TooltipContent 
+                              side="top" 
+                              className="max-w-xs z-50 bg-white border border-gray-200 shadow-lg p-3"
+                              sideOffset={8}
+                            >
+                              <p className="text-sm text-gray-900">{extra.description}</p>
+                            </TooltipContent>
+                          </Tooltip>
+                          
+                          <div className="flex flex-col items-center space-y-3">
+                            {/* Show counter interface if this is a quantity extra and it's selected */}
+                            {selectedExtras.includes(extra.id) && quantityExtras.includes(extra.id) ? (
+                              <div className="flex items-center space-x-2 mt-2">
+                                <button
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    updateQuantity(extra.id, -1);
+                                  }}
+                                   className="w-7 h-7 bg-white/20 rounded flex items-center justify-center hover:bg-white/30 transition-colors"
+                                >
+                                  <Minus className="w-4 h-4" />
+                                </button>
+                                
+                                 <div className="bg-white/20 px-3 py-1 rounded min-w-[35px] text-center font-medium text-sm">
+                                   {extraQuantities[extra.id] || 0}
+                                 </div>
+                                
+                                <button
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    updateQuantity(extra.id, 1);
+                                  }}
+                                  className="w-7 h-7 bg-white/20 rounded flex items-center justify-center hover:bg-white/30 transition-colors"
+                                >
+                                  <Plus className="w-4 h-4" />
+                                </button>
+                              </div>
+                            ) : (
+                              /* Show regular icon if not selected or not a quantity extra */
+                              <img 
+                                src={extra.icon} 
+                                alt={extra.name} 
+                                className={`w-12 h-12 ${
+                                  selectedExtras.includes(extra.id) 
+                                    ? 'brightness-0 invert' 
+                                    : ''
+                                }`}
+                                loading="lazy"
+                                decoding="async"
+                              />
+                            )}
+                            <span className="text-sm font-medium leading-tight">{extra.name}</span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
 
                   {/* Navigation Buttons */}
                   <div className="flex gap-4">
