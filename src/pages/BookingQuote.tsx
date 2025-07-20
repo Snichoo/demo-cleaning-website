@@ -233,19 +233,6 @@ const PaymentForm = ({ bookingData, onSuccess, onError, onBack, onCouponApply }:
         </div>
 
         {/* Card Form */}
-        {/* Apple Pay / Google Pay button */}
-{paymentRequest && (
-  <div className="mb-6">
-    <PaymentRequestButtonElement
-      id="payment-request-button"
-      options={{ paymentRequest }}           // <- hook it up
-      className="w-full h-12"                // style as you like
-    />
-    <p className="text-xs text-center text-gray-500 mt-2">
-      Or pay with card below
-    </p>
-  </div>
-)}
         <form onSubmit={handleSubmit} className="space-y-6 p-6">
           <div className="w-full">
             <PaymentElement 
