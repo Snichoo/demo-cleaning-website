@@ -1483,19 +1483,6 @@ const BookingQuote = () => {
                       </>
                     )}
                   </div>
-
-                  {/* Optional Extras */}
-                  <div className="mb-8">
-                    <h3 className="text-xl sm:text-2xl font-semibold mb-3 sm:mb-4">What extra options do you wish to add?</h3>
-                    {selectedService === "End of Lease/Bond Clean" ? (
-                      <p className="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6 leading-relaxed">
-                        Do you need any of the options below? Customise your service by adding optional extras and only pay for the ones you need.
-                      </p>
-                    ) : (
-                      <p className="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6 leading-relaxed">
-                        Changing of bedsheets & cleaning a balcony/deck/patio will be added to all future bookings but the other extras will only be applied to your 1st service if you book a weekly or fortnightly clean.
-                      </p>
-                    )}
                     
 {/* Optional Extras */}
 <div className="mb-8">
