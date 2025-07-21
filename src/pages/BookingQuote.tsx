@@ -193,8 +193,8 @@ const PaymentForm = ({ bookingData, onSuccess, onError, onBack, onCouponApply }:
   };
 
   return (
-    <div className="max-w-2xl mx-auto px-2 md:px-4">
-      <div className="bg-white p-4 md:p-8 rounded-lg border mx-auto">
+    <div className="max-w-2xl mx-auto px-1 md:px-4">
+      <div className="bg-white p-3 md:p-8 rounded-lg border mx-auto">
         {/* Coupon/Gift Voucher Code Section */}
         <div className="mb-6">
           <h3 className="text-lg font-semibold mb-2">Coupon/Gift Voucher Code</h3>
@@ -1069,11 +1069,11 @@ const BookingQuote = () => {
         )}
       </div>
 
-      <div className="container mx-auto px-4 py-8 pt-32 lg:pt-24 max-w-7xl">
-        <div className="grid lg:grid-cols-3 gap-8">
+      <div className="container mx-auto px-2 md:px-4 py-8 pt-28 lg:pt-24 max-w-7xl">
+        <div className="grid lg:grid-cols-3 gap-4 lg:gap-8">
           {/* Main Content */}
           <div className="lg:col-span-2">
-            <div className="bg-white rounded-lg shadow-sm p-8">
+            <div className="bg-white rounded-lg shadow-sm p-4 md:p-8">
               {/* Header - Only show on step 1 */}
               {currentStep === 1 && (
                 <div className="mb-8">
