@@ -193,8 +193,8 @@ const PaymentForm = ({ bookingData, onSuccess, onError, onBack, onCouponApply }:
   };
 
   return (
-    <div className="max-w-2xl mx-auto">
-      <div className="bg-white p-8 rounded-lg border">
+    <div className="max-w-2xl mx-auto px-2 md:px-4">
+      <div className="bg-white p-4 md:p-8 rounded-lg border mx-auto">
         {/* Coupon/Gift Voucher Code Section */}
         <div className="mb-6">
           <h3 className="text-lg font-semibold mb-2">Coupon/Gift Voucher Code</h3>
@@ -1077,15 +1077,15 @@ const BookingQuote = () => {
               {/* Header - Only show on step 1 */}
               {currentStep === 1 && (
                 <div className="mb-8">
-                  <h1 className="text-4xl font-bold text-gray-900 mb-4">
-                    Create a quote & complete your booking
-                  </h1>
-                  <p className="text-gray-600 mb-2">
-                    Complete steps 1 & 2 to create a quote. Then complete steps 3 & 4 to create your booking. Having trouble? Call us on{" "}
-                    <a href="tel:0423637500" className="text-primary hover:underline">
-                      0423 637 500
-                    </a>
-                  </p>
+                   <h1 className="text-2xl md:text-4xl font-bold text-gray-900 mb-4">
+                     Create a quote & complete your booking
+                   </h1>
+                   <p className="text-sm md:text-base text-gray-600 mb-2">
+                     Complete steps 1 & 2 to create a quote. Then complete steps 3 & 4 to create your booking. Having trouble? Call us on{" "}
+                     <a href="tel:0423637500" className="text-primary hover:underline">
+                       0423 637 500
+                     </a>
+                   </p>
                 </div>
               )}
 
@@ -1115,7 +1115,7 @@ const BookingQuote = () => {
                   <div className="mb-8">
                     <div className="flex items-center mb-4">
                       <Badge variant="default" className="mr-3 bg-primary text-primary-foreground whitespace-nowrap">Step 1</Badge>
-                      <h2 className="text-2xl sm:text-3xl font-semibold mb-2 sm:mb-0">General information</h2>
+                      <h2 className="text-xl md:text-2xl lg:text-3xl font-semibold mb-2 sm:mb-0">General information</h2>
                     </div>
                   </div>
 
@@ -1454,7 +1454,7 @@ const BookingQuote = () => {
                   <div className="mb-8">
                     <div className="flex items-center mb-4">
                       <Badge variant="default" className="mr-3 bg-primary text-primary-foreground whitespace-nowrap">Step 2</Badge>
-                      <h2 className="text-2xl sm:text-3xl font-semibold mb-2 sm:mb-0">Customise your service</h2>
+                      <h2 className="text-xl md:text-2xl lg:text-3xl font-semibold mb-2 sm:mb-0">Customise your service</h2>
                     </div>
                     {selectedService === "Deep Clean" ? (
                       <>
@@ -1619,14 +1619,14 @@ const BookingQuote = () => {
                   <div className="mb-8">
                     <div className="flex items-center mb-4">
                       <Badge variant="default" className="mr-3 bg-primary text-primary-foreground whitespace-nowrap">Step 3</Badge>
-                      <h2 className="text-3xl font-semibold">How often?</h2>
+                      <h2 className="text-xl md:text-2xl lg:text-3xl font-semibold">How often?</h2>
                     </div>
-                    <p className="text-base text-gray-600 mb-2">
-                      Loyal customers get discounts on every clean (minimum 3 cleans required).
-                    </p>
-                    <p className="text-base text-gray-600">
-                      Scheduling is flexible. Cancel or reschedule any time.
-                    </p>
+                     <p className="text-sm md:text-base text-gray-600 mb-2">
+                       Loyal customers get discounts on every clean (minimum 3 cleans required).
+                     </p>
+                     <p className="text-sm md:text-base text-gray-600">
+                       Scheduling is flexible. Cancel or reschedule any time.
+                     </p>
                   </div>
 
                   {/* Recurring Service */}
@@ -1752,11 +1752,11 @@ const BookingQuote = () => {
                   <div className="mb-8">
                     <div className="flex items-center mb-4">
                       <Badge variant="default" className="mr-3 bg-primary text-primary-foreground whitespace-nowrap">Step 4</Badge>
-                      <h2 className="text-3xl font-semibold">Order details</h2>
+                      <h2 className="text-xl md:text-2xl lg:text-3xl font-semibold">Order details</h2>
                     </div>
-                    <p className="text-base text-gray-600">
-                      Choose a date and time you would like us to come. Scheduling is flexible. Cancel or reschedule for free up to 24 hours in advance.
-                    </p>
+                     <p className="text-sm md:text-base text-gray-600">
+                       Choose a date and time you would like us to come. Scheduling is flexible. Cancel or reschedule for free up to 24 hours in advance.
+                     </p>
                   </div>
 
                   {/* When would you like us to come? */}
