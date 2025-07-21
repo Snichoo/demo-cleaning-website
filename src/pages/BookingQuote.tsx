@@ -237,7 +237,7 @@ const PaymentForm = ({ bookingData, onSuccess, onError, onBack, onCouponApply }:
           <div className="w-full">
             <PaymentElement 
               options={{
-                layout: "tabs",
+                layout: "accordion",
                 defaultValues: {
                   billingDetails: {
                     name: `${bookingData.first_name} ${bookingData.last_name}`,
