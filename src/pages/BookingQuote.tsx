@@ -1069,7 +1069,7 @@ const BookingQuote = () => {
         )}
       </div>
 
-      <div className="container mx-auto px-2 md:px-4 py-8 pt-20 lg:pt-24 max-w-7xl">
+      <div className="container mx-auto px-4 md:px-4 py-8 pt-20 lg:pt-24 max-w-7xl">
         <div className="grid lg:grid-cols-3 gap-4 lg:gap-8">
           {/* Main Content */}
           <div className="lg:col-span-2">
