@@ -88,7 +88,7 @@ serve(async (req) => {
         // Find booking by subscription ID
         const { data: bookings, error: bookingError } = await supabase
           .from("bookings")
-          .select("id, email, service_type")
+          .select("id, email, service_type, frequency")
           .eq("stripe_subscription_id", subscriptionId)
           .limit(1);
 
@@ -118,8 +118,24 @@ serve(async (req) => {
           logStep("Booking payment completed", { 
             bookingId: booking.id,
             email: booking.email,
-            service: booking.service_type
+            service: booking.service_type,
+            frequency: booking.frequency
           });
+
+          // Cancel subscription if it's a one-time service
+          if (isOneTime || booking.frequency === "one-time") {
+            try {
+              logStep("Cancelling one-time subscription", { subscriptionId });
+              await stripe.subscriptions.cancel(subscriptionId);
+              logStep("One-time subscription cancelled successfully", { subscriptionId });
+            } catch (cancelError) {
+              logStep("Error cancelling subscription", { 
+                subscriptionId, 
+                error: cancelError.message 
+              });
+              // Don't throw here as the payment was successful
+            }
+          }
 
           // TODO: Send confirmation email here if needed
           // await sendConfirmationEmail(booking);
