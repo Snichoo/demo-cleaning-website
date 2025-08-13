@@ -946,7 +946,7 @@ const Index = () => {
                 <div className="border-l-4 border-primary pl-4 py-3">
                   <h4 className="font-bold text-lg text-primary mb-2">Dishwasher Interior</h4>
                   <p className="text-muted-foreground">
-                    Simply Spotless is here to offer additional dishwasher cleaning service. We'll make sure the doors and linings are cared for, after you add this extra to your order.
+                    TidyStar Cleaning is here to offer additional dishwasher cleaning service. We'll make sure the doors and linings are cared for, after you add this extra to your order.
                   </p>
                 </div>
                 
@@ -1023,7 +1023,7 @@ const Index = () => {
         <div className="container mx-auto px-4">
           <h2 className="text-4xl lg:text-5xl font-bold text-center mb-6">Areas We Service</h2>
           <p className="text-lg text-center text-muted-foreground mb-8 max-w-3xl mx-auto">
-            Simply Spotless provides home cleaning services to most of Sydney. The map below shows the areas of Sydney 
+            TidyStar Cleaning provides home cleaning services to most of Sydney. The map below shows the areas of Sydney 
             that we service in Green. If your home is located within one of the areas shown in green, 
             then you can be certain that we currently service your area.
           </p>

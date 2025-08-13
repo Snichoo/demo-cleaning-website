@@ -39,7 +39,7 @@ const FAQ = () => {
                     What's included in a general home cleaning service?
                   </AccordionTrigger>
                   <AccordionContent className="text-base text-gray-700 pt-4">
-                    <p className="mb-4">When you book a cleaning service with Simply Spotless, you will get a thorough clean of your whole home, including your kitchen, bathrooms, bedrooms, and living areas.</p>
+                    <p className="mb-4">When you book a cleaning service with TidyStar Cleaning, you will get a thorough clean of your whole home, including your kitchen, bathrooms, bedrooms, and living areas.</p>
                     <p className="mb-4">Our cleaners follow a checklist system to ensure that all the areas of your home are properly clean. To see the full checklist, just scroll down.</p>
                     <p className="mb-4">We also offer extras that you can add to your cleaning service, including:</p>
                     <ul className="list-disc pl-6 space-y-2 mb-4">

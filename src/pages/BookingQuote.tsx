@@ -905,13 +905,13 @@ const BookingQuote = () => {
       name: "Clare W.",
       suburb: "Enmore",
       rating: 5,
-      text: "Friendly, reliable, & affordable. Have used Simply Spotless 5 times and have been extremely satisfied with the attention to detail and professionalism of their cleaners. Highly recommend."
+      text: "Friendly, reliable, & affordable. Have used TidyStar Cleaning 5 times and have been extremely satisfied with the attention to detail and professionalism of their cleaners. Highly recommend."
     },
     {
       name: "Matt K.", 
       suburb: "Coogee",
       rating: 5,
-      text: "Fantastic! I used Simply Spotless for my last end of lease clean and had an awesome experience then too. In the last month I tried 2 other cleaning services and was massively disappointed with both of them. I should have just paid the extra 10 bucks and used Simply Spotless from the beginning."
+      text: "Fantastic! I used TidyStar Cleaning for my last end of lease clean and had an awesome experience then too. In the last month I tried 2 other cleaning services and was massively disappointed with both of them. I should have just paid the extra 10 bucks and used TidyStar Cleaning from the beginning."
     },
     {
       name: "Allison S.",
