@@ -15,7 +15,7 @@ const Footer = () => {
               />
             </div>
             <p className="text-muted-foreground leading-relaxed">
-              Sydney's most trusted cleaning service with 100% satisfaction guarantee. Professional, reliable, and affordable.
+              Tidy Star Cleaning - Sydney's most trusted cleaning service with 100% satisfaction guarantee. Professional, reliable, and affordable home cleaning solutions across Sydney.
             </p>
           </div>
 
@@ -61,7 +61,7 @@ const Footer = () => {
         <div className="border-t border-border pt-6">
           <div className="flex flex-col md:flex-row justify-center items-center gap-4">
             <p className="text-muted-foreground text-center">
-              © 2025 TidyStar Cleaning. All rights reserved.
+              © 2025 Tidy Star Cleaning (TidyStar Cleaning). All rights reserved. Sydney's premier house cleaning service.
             </p>
           </div>
         </div>

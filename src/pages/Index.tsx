@@ -157,7 +157,7 @@ const Index = () => {
                     <div className="flex-shrink-0 w-6 h-6 sm:w-8 sm:h-8 bg-white rounded-full flex items-center justify-center">
                       <Check className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
                     </div>
-                    <span className="text-primary-foreground font-medium text-sm sm:text-base lg:text-lg">Trusted by 5000+ Tenants in Sydney</span>
+                    <span className="text-primary-foreground font-medium text-sm sm:text-base lg:text-lg">Tidy Star Cleaning - Trusted by 5000+ Tenants in Sydney</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <div className="flex-shrink-0 w-6 h-6 sm:w-8 sm:h-8 bg-white rounded-full flex items-center justify-center">
@@ -946,7 +946,7 @@ const Index = () => {
                 <div className="border-l-4 border-primary pl-4 py-3">
                   <h4 className="font-bold text-lg text-primary mb-2">Dishwasher Interior</h4>
                   <p className="text-muted-foreground">
-                    TidyStar Cleaning is here to offer additional dishwasher cleaning service. We'll make sure the doors and linings are cared for, after you add this extra to your order.
+                    Tidy Star Cleaning is here to offer additional dishwasher cleaning service. We'll make sure the doors and linings are cared for, after you add this extra to your order.
                   </p>
                 </div>
                 

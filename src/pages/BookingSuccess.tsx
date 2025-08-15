@@ -33,7 +33,7 @@ const BookingSuccess = () => {
                   Booking Confirmed!
                 </h1>
                 <p className="text-lg text-gray-600">
-                  Thank you for booking with TidyStar Cleaning
+                  Thank you for booking with Tidy Star Cleaning (TidyStar Cleaning) - Sydney's trusted home cleaning service
                 </p>
               </div>
 

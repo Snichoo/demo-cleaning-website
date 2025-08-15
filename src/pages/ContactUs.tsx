@@ -26,7 +26,7 @@ const ContactUs = () => {
                 Get In Touch
               </h1>
               <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-                Ready to experience the cleanest home of your life? We're here to help make it happen.
+                Ready to experience the cleanest home of your life? Tidy Star Cleaning is here to help make it happen with our professional Sydney cleaning services.
               </p>
               <div className="flex items-center justify-center gap-3 text-2xl">
                 <div className="flex items-center gap-3 bg-primary/10 rounded-full px-6 py-3">
