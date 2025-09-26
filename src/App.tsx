@@ -11,8 +11,8 @@ import ContactUs from "./pages/ContactUs";
 import PaymentSuccess from "./pages/PaymentSuccess";
 import BookingSuccess from "./pages/BookingSuccess";
 import NotFound from "./pages/NotFound";
-import HouseCleaning from "./pages/HouseCleaning";
-import BondCleaning from "./pages/BondCleaning";
+import HouseCleaningSuburb from "./pages/HouseCleaningSuburb";
+import BondCleaningSuburb from "./pages/BondCleaningSuburb";
 
 const queryClient = new QueryClient();
 
@@ -41,8 +41,8 @@ const App = () => (
           <Route path="/payment-success" element={<PaymentSuccess />} />
           <Route path="/booking-success" element={<BookingSuccess />} />
           {/* Dynamic suburb pages */}
-          <Route path="/house-cleaning-:suburb" element={<HouseCleaning />} />
-          <Route path="/bond-cleaning-:suburb" element={<BondCleaning />} />
+          <Route path="/house-cleaning/:suburb" element={<HouseCleaningSuburb />} />
+          <Route path="/bond-cleaning/:suburb" element={<BondCleaningSuburb />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

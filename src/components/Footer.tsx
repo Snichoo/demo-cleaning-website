@@ -1,10 +1,8 @@
 import { Mail, Phone, MapPin } from "lucide-react";
-import SuburbLinks from "./SuburbLinks";
 
 const Footer = () => {
   return (
     <footer className="bg-slate-50 text-foreground border-t border-border">
-      <SuburbLinks />
       <div className="container mx-auto px-4 py-8">
         <div className="grid md:grid-cols-2 gap-6 mb-8">
           {/* Brand Column */}
