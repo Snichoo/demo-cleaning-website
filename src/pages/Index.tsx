@@ -179,14 +179,7 @@ const Index = ({ suburbName = "Sydney" }: IndexProps = {}) => {
                 </div>
               </div>
               
-              <div className="flex flex-col sm:flex-row gap-4 sm:gap-6">
-                <div className="text-center">
-                  <Button size="lg" className="text-2xl sm:text-3xl lg:text-6xl px-12 sm:px-16 lg:px-24 py-6 sm:py-8 lg:py-16 bg-accent text-accent-foreground hover:bg-accent/90 hover:scale-105 transition-all duration-300 font-bold rounded-xl sm:rounded-2xl border-2 sm:border-4 border-accent/80 shadow-lg animate-[gentle-float_4s_ease-in-out_infinite]" asChild>
-                    <Link to="/booking">Get Your Quote</Link>
-                  </Button>
-                  <p className="text-accent font-bold text-lg sm:text-xl lg:text-2xl mt-3">TAKES LESS THAN 60 SECONDS</p>
-                </div>
-              </div>
+              
             </div>
             
             {/* Mobile rating badge removed per request */}
@@ -478,7 +471,7 @@ const Index = ({ suburbName = "Sydney" }: IndexProps = {}) => {
             <span className="sm:hidden"> </span>then book it online instantly!
           </h2>
           <Button size="lg" className="text-base sm:text-xl px-6 sm:px-8 py-3 sm:py-4 bg-accent text-accent-foreground hover:bg-accent/90 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-lg" asChild>
-            <Link to="/booking">Get Your Free Quote Now</Link>
+            <Link to="/booking">Book my clean</Link>
           </Button>
         </div>
       </section>
@@ -726,10 +719,10 @@ const Index = ({ suburbName = "Sydney" }: IndexProps = {}) => {
               </div>
             </div>
             
-            {/* Quote Button */}
+            {/* CTA Button */}
             <div className="text-center mt-12">
               <Button size="lg" className="text-2xl px-12 py-6 bg-accent text-accent-foreground hover:bg-accent/90 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-xl" asChild>
-                <Link to="/booking">Quote Me</Link>
+                <Link to="/booking">Book my clean</Link>
               </Button>
             </div>
           </div>
@@ -909,10 +902,10 @@ const Index = ({ suburbName = "Sydney" }: IndexProps = {}) => {
               </div>
             </div>
             
-            {/* Quote Button */}
+            {/* CTA Button */}
             <div className="text-center mt-12">
               <Button size="lg" className="text-2xl px-12 py-6 bg-accent text-accent-foreground hover:bg-accent/90 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-xl" asChild>
-                <Link to="/booking">Quote Me</Link>
+                <Link to="/booking">Book my clean</Link>
               </Button>
             </div>
           </div>
@@ -927,7 +920,7 @@ const Index = ({ suburbName = "Sydney" }: IndexProps = {}) => {
             <span className="text-accent">TidyStar</span> experience
           </h2>
           <Button size="lg" className="text-xl px-8 py-4 bg-accent text-accent-foreground hover:bg-accent/90 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-lg" asChild>
-            <Link to="/booking">Get Started Now</Link>
+            <Link to="/booking">Book my clean</Link>
           </Button>
         </div>
       </section>

@@ -34,7 +34,7 @@ const Header = () => {
               <span>0423 637 500</span>
             </a>
             <Button variant="default" className="text-base" asChild>
-              <Link to="/booking">Get A Quote</Link>
+              <Link to="/booking">Book my clean</Link>
             </Button>
           </nav>
 
@@ -48,7 +48,7 @@ const Header = () => {
               <span>0423 637 500</span>
             </a>
             <Button variant="default" size="sm" className="text-sm" asChild>
-              <Link to="/booking">Get a Quote</Link>
+              <Link to="/booking">Book my clean</Link>
             </Button>
           </div>
 
@@ -62,7 +62,7 @@ const Header = () => {
               <span>0423 637 500</span>
             </a>
             <Button variant="default" size="sm" className="text-xs px-3 py-2" asChild>
-              <Link to="/booking">Get a Quote</Link>
+              <Link to="/booking">Book my clean</Link>
             </Button>
           </div>
 
