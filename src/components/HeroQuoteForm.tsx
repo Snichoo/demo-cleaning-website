@@ -541,6 +541,7 @@ const HeroQuoteForm = () => {
           <div className="flex gap-3 mt-6">
             {currentStep > 1 && (
               <Button 
+                type="button"
                 variant="outline" 
                 onClick={handlePrevious}
                 className="flex items-center justify-center min-w-[100px]"
@@ -552,6 +553,7 @@ const HeroQuoteForm = () => {
             
             {currentStep < 4 ? (
               <Button 
+                type="button"
                 onClick={handleNext}
                 className="bg-accent hover:bg-accent/90 text-white px-6 py-5 text-base sm:text-lg font-semibold flex-1"
               >
@@ -559,6 +561,7 @@ const HeroQuoteForm = () => {
               </Button>
             ) : (
               <Button 
+                type="button"
                 onClick={handleSubmit}
                 disabled={isSubmitting}
                 className="bg-accent hover:bg-accent/90 text-white px-6 py-5 text-base sm:text-lg font-semibold flex-1"
