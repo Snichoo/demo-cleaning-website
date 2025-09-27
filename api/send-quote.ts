@@ -93,7 +93,7 @@ export default async function handler(req: any, res: any) {
       <h2>Thank you for your quote request!</h2>
       <p>Dear ${formData.firstName},</p>
       
-      <p>We've received your cleaning service quote request for your property in ${formData.suburb}. Our team will review your requirements and get back to you shortly with a personalized quote.</p>
+      <p>We've received your cleaning service quote request for your property in ${formData.suburb}. Our team will review your requirements and get back to you shortly with a personalised quote.</p>
       
       <h3>Your Request Summary:</h3>
       <p><strong>Service Type:</strong> ${formData.serviceType}</p>

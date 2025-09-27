@@ -53,7 +53,7 @@ const HeroQuoteForm = () => {
   const { toast } = useToast();
   const [successMessage, setSuccessMessage] = useState<string>("");
   
-  const [formData, setFormData] = useState<FormData>({
+  const getInitialFormData = (): FormData => ({
     // Step 1
     serviceType: "",
     bedrooms: "",
@@ -88,6 +88,8 @@ const HeroQuoteForm = () => {
     suburb: "",
     additionalInfo: ""
   });
+
+  const [formData, setFormData] = useState<FormData>(getInitialFormData());
 
   const progressPercentage = (currentStep / 4) * 100;
 
@@ -136,6 +138,12 @@ const HeroQuoteForm = () => {
     }
   };
 
+  const handleReset = () => {
+    setFormData(getInitialFormData());
+    setCurrentStep(1);
+    setSuccessMessage("");
+  };
+
   const handleSubmit = async () => {
     // Validate final step
     if (!formData.serviceDate || !formData.suburb) {
@@ -159,7 +167,7 @@ const HeroQuoteForm = () => {
       });
 
       if (response.ok) {
-        setSuccessMessage("Message sent! We'll contact you soon with your personalized quote.");
+        setSuccessMessage("Message sent! We'll contact you soon with your personalised quote.");
         toast({
           title: "Message sent",
           description: "Thanks! We'll be in touch shortly.",
@@ -189,10 +197,15 @@ const HeroQuoteForm = () => {
       <Card className="bg-white/95 backdrop-blur-sm shadow-2xl border-0">
         <CardContent className="p-4 sm:p-6 lg:p-8">
           {successMessage && (
-            <div className="mb-4 rounded-md border border-green-200 bg-green-50 p-3 text-green-800">
-              {successMessage}
+            <div className="py-10 text-center">
+              <h3 className="text-2xl font-bold mb-2">Message sent</h3>
+              <p className="text-muted-foreground mb-6">Thanks! We'll contact you soon with your personalised quote.</p>
+              <Button type="button" onClick={handleReset} className="bg-accent hover:bg-accent/90 text-white px-6 py-5 text-base sm:text-lg font-semibold">
+                Go back
+              </Button>
             </div>
           )}
+          <div className={successMessage ? "hidden" : ""}>
           {/* Header */}
           <div className="mb-6">
             <h2 className="text-2xl font-bold text-center mb-4">Get Instant Quote</h2>
@@ -582,6 +595,7 @@ const HeroQuoteForm = () => {
             <p className="text-sm text-muted-foreground italic">
               "Our home has never looked better. The team was so efficient and paid attention to every detail. We'll definitely be booking with TidyStar again!" — <strong>Chloe R. </strong>
             </p>
+          </div>
           </div>
         </CardContent>
       </Card>
