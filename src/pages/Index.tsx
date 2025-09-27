@@ -12,6 +12,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import HeroQuoteForm from "@/components/HeroQuoteForm";
 
 // Import images
 import heroImage from "/lovable-uploads/f95aaec9-9081-472d-8441-55ad3aa6ff51.png";
@@ -141,11 +142,11 @@ const Index = ({ suburbName = "Sydney" }: IndexProps = {}) => {
           }}></div>
         </div>
         
-        <div className="container mx-auto px-4 py-12 sm:py-16 lg:py-32 relative">
-          <div className="grid lg:grid-cols-2 gap-8 items-center">
+        <div className="container mx-auto px-4 py-12 sm:py-16 lg:py-32 relative overflow-x-hidden">
+          <div className="grid md:grid-cols-2 gap-8 items-center">
             <div className="space-y-6 sm:space-y-10 relative max-w-3xl">
               
-                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-8xl font-bold text-primary-foreground leading-tight drop-shadow-lg">
+                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-primary-foreground leading-tight drop-shadow-lg">
                 <span className="text-primary-foreground">The Best</span>
                 <br />
                 <span className="text-primary-foreground">Cleaning&nbsp;Service</span>
@@ -161,7 +162,7 @@ const Index = ({ suburbName = "Sydney" }: IndexProps = {}) => {
                     <div className="flex-shrink-0 w-6 h-6 sm:w-8 sm:h-8 bg-white rounded-full flex items-center justify-center">
                       <Check className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
                     </div>
-                    <span className="text-primary-foreground font-medium text-sm sm:text-base lg:text-lg">Tidy Star Cleaning - Trusted by 5000+ Tenants in {suburbName}</span>
+                    <span className="text-primary-foreground font-medium text-sm sm:text-base lg:text-lg">Tidy Star Cleaning - Trusted by 1000+ Tenants in {suburbName}</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <div className="flex-shrink-0 w-6 h-6 sm:w-8 sm:h-8 bg-white rounded-full flex items-center justify-center">
@@ -188,73 +189,11 @@ const Index = ({ suburbName = "Sydney" }: IndexProps = {}) => {
               </div>
             </div>
             
-            {/* Mobile rating badge - top right corner */}
-            <div className="absolute top-4 right-4 lg:hidden">
-              <div className="bg-white rounded-lg p-2 shadow-xl border border-gray-100 transform rotate-12 z-20">
-                <div className="text-center">
-                  <div className="flex items-center justify-center space-x-2 mb-1">
-                    <div className="flex text-accent">
-                      {[...Array(4)].map((_, i) => (
-                        <Star key={i} className="w-3 h-3 fill-current" />
-                      ))}
-                      <div className="relative w-3 h-3">
-                        <Star className="w-3 h-3 text-gray-300 fill-current absolute" />
-                        <div className="absolute inset-0 overflow-hidden w-1/2">
-                          <Star className="w-3 h-3 text-accent fill-current" />
-                        </div>
-                      </div>
-                    </div>
-                    <div className="font-bold text-sm text-gray-900">4.5</div>
-                  </div>
-                  <div className="text-xs text-gray-600">Based on 289 reviews</div>
-                </div>
-              </div>
-            </div>
+            {/* Mobile rating badge removed per request */}
             
-            <div className="relative lg:justify-self-end mt-8 lg:mt-0 hidden lg:block">
-              {/* Decorative elements - hidden on mobile */}
-              <div className="absolute -top-8 -right-8 w-32 h-32 bg-white/10 rounded-full blur-3xl hidden sm:block"></div>
-              <div className="absolute -bottom-8 -left-8 w-24 h-24 bg-accent/20 rounded-full blur-2xl hidden sm:block"></div>
-              
-              {/* Main image container */}
-              <div className="relative flex justify-center">
-                <img 
-                  src={heroImage} 
-                  alt="Professional cleaner with cleaning supplies" 
-                  className="relative w-full max-w-xs sm:max-w-md h-auto object-contain"
-                  loading="eager"
-                  decoding="async"
-                />
-                
-                {/* Floating stats card */}
-                <div className="absolute bottom-4 sm:bottom-8 left-2 sm:left-4 bg-white rounded-lg sm:rounded-xl p-2 sm:p-4 shadow-xl border border-gray-100 z-10">
-                  <div className="flex items-center space-x-2 sm:space-x-3">
-                     <div className="flex text-accent">
-                      {[...Array(4)].map((_, i) => (
-                        <Star key={i} className="w-3 h-3 sm:w-5 sm:h-5 fill-current" />
-                      ))}
-                      <div className="relative w-3 h-3 sm:w-5 sm:h-5">
-                        <Star className="w-3 h-3 sm:w-5 sm:h-5 text-gray-300 fill-current absolute" />
-                        <div className="absolute inset-0 overflow-hidden w-1/2">
-                          <Star className="w-3 h-3 sm:w-5 sm:h-5 text-accent fill-current" />
-                        </div>
-                      </div>
-                    </div>
-                    <div>
-                      <div className="font-bold text-sm sm:text-lg text-gray-900">4.5 Rating</div>
-                      <div className="text-xs sm:text-sm text-gray-600">Based on 289 reviews</div>
-                    </div>
-                  </div>
-                </div>
-                
-                {/* Floating guarantee badge */}
-                <div className="absolute top-4 sm:top-8 right-2 sm:right-4 bg-accent text-white rounded-full p-2 sm:p-4 shadow-lg transform rotate-12 z-10">
-                  <div className="text-center">
-                    <div className="font-bold text-sm sm:text-lg">100%</div>
-                    <div className="text-xs sm:text-sm">Guarantee</div>
-                  </div>
-                </div>
-              </div>
+            {/* Hero Quote Form - positioned beside the hero text */}
+            <div className="relative md:justify-self-end mt-8 md:mt-0">
+              <HeroQuoteForm />
             </div>
           </div>
         </div>
@@ -287,7 +226,7 @@ const Index = ({ suburbName = "Sydney" }: IndexProps = {}) => {
                   </div>
                 </div>
               </div>
-              <p className="text-xs sm:text-sm text-muted-foreground mb-3">Based on 293 reviews</p>
+              {/* Removed review count line per request */}
               <img src={googleTextLogo} alt="Google" className="h-6 sm:h-8 mx-auto" loading="eager" decoding="async" />
             </div>
             

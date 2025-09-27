@@ -114,6 +114,8 @@ All colors MUST be HSL.
     margin: 0 !important;
     padding: 0 !important;
     height: 100%;
+    /* Reserve scrollbar width across platforms */
+    scrollbar-gutter: stable;
   }
 
   body {
@@ -122,12 +124,31 @@ All colors MUST be HSL.
     padding: 0 !important;
     min-height: 100%;
     position: relative;
+    /* Prevent layout shift when scrollbars appear/disappear */
+    overflow-y: scroll;
   }
+
+  /* Ensure the overlay/root draws full-bleed background so no white is visible */
+  [data-radix-scroll-lock], .radix-portal, .radix-themes { background-color: hsl(var(--background)); }
 
   #root {
     margin: 0 !important;
     padding: 0 !important;
     min-height: 100vh;
+  }
+
+  /* Align fixed header with body when react-remove-scroll adds compensation padding */
+  body.react-remove-scroll-bar header {
+    padding-right: var(--removed-body-scroll-bar-size, 0px) !important;
+  }
+
+  /* Actively neutralize scroll locking to avoid layout width changes */
+  body.react-remove-scroll-bar {
+    padding-right: 0 !important;
+  }
+  .react-remove-scroll {
+    overflow: auto !important;
+    --removed-body-scroll-bar-size: 0px !important;
   }
 }
 
