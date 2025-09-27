@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -9,7 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Progress } from "@/components/ui/progress";
 import { Star, ChevronLeft } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
-import { useNavigate } from "react-router-dom";
+ 
 
 interface FormData {
   // Step 1
@@ -51,7 +51,7 @@ const HeroQuoteForm = () => {
   const [currentStep, setCurrentStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
-  const navigate = useNavigate();
+  const [successMessage, setSuccessMessage] = useState<string>("");
   
   const [formData, setFormData] = useState<FormData>({
     // Step 1
@@ -159,12 +159,12 @@ const HeroQuoteForm = () => {
       });
 
       if (response.ok) {
+        setSuccessMessage("Message sent! We'll contact you soon with your personalized quote.");
         toast({
-          title: "Quote Submitted!",
-          description: "We'll contact you soon with your personalized quote.",
+          title: "Message sent",
+          description: "Thanks! We'll be in touch shortly.",
         });
-        // Navigate to success page or reset form
-        navigate('/booking-success');
+        // Do not navigate; stay on page and show inline banner
       } else {
         throw new Error('Failed to submit quote');
       }
@@ -188,6 +188,11 @@ const HeroQuoteForm = () => {
     <div className="w-full max-w-xl lg:max-w-2xl mx-auto">
       <Card className="bg-white/95 backdrop-blur-sm shadow-2xl border-0">
         <CardContent className="p-4 sm:p-6 lg:p-8">
+          {successMessage && (
+            <div className="mb-4 rounded-md border border-green-200 bg-green-50 p-3 text-green-800">
+              {successMessage}
+            </div>
+          )}
           {/* Header */}
           <div className="mb-6">
             <h2 className="text-2xl font-bold text-center mb-4">Get Instant Quote</h2>

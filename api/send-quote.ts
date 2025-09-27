@@ -20,7 +20,22 @@ export default async function handler(req: any, res: any) {
   }
 
   try {
-    const formData = req.body;
+    let formData: any = req.body;
+    if (!formData) {
+      formData = {};
+    } else if (typeof formData === 'string') {
+      try {
+        formData = JSON.parse(formData);
+      } catch {
+        // keep as string if not JSON
+      }
+    } else if (Buffer.isBuffer(formData)) {
+      try {
+        formData = JSON.parse(formData.toString('utf8'));
+      } catch {
+        formData = { raw: formData.toString('utf8') };
+      }
+    }
     if (!resendApiKey) {
       return res.status(500).json({ success: false, error: 'Missing RESEND_API_KEY on server' });
     }
