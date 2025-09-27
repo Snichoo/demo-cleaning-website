@@ -86,7 +86,7 @@ const ContactUs = () => {
                     >
                       <Link to="/booking">
                         <CheckCircle className="mr-2 h-5 w-5" />
-                        Book my clean
+                        Book My Clean
                       </Link>
                     </Button>
                   </CardContent>

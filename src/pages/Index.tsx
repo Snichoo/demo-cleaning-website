@@ -471,7 +471,7 @@ const Index = ({ suburbName = "Sydney" }: IndexProps = {}) => {
             <span className="sm:hidden"> </span>then book it online instantly!
           </h2>
           <Button size="lg" className="text-base sm:text-xl px-6 sm:px-8 py-3 sm:py-4 bg-accent text-accent-foreground hover:bg-accent/90 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-lg" asChild>
-            <Link to="/booking">Book my clean</Link>
+            <Link to="/booking">Book My Clean</Link>
           </Button>
         </div>
       </section>
@@ -722,7 +722,7 @@ const Index = ({ suburbName = "Sydney" }: IndexProps = {}) => {
             {/* CTA Button */}
             <div className="text-center mt-12">
               <Button size="lg" className="text-2xl px-12 py-6 bg-accent text-accent-foreground hover:bg-accent/90 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-xl" asChild>
-                <Link to="/booking">Book my clean</Link>
+                <Link to="/booking">Book My Clean</Link>
               </Button>
             </div>
           </div>
@@ -905,7 +905,7 @@ const Index = ({ suburbName = "Sydney" }: IndexProps = {}) => {
             {/* CTA Button */}
             <div className="text-center mt-12">
               <Button size="lg" className="text-2xl px-12 py-6 bg-accent text-accent-foreground hover:bg-accent/90 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-xl" asChild>
-                <Link to="/booking">Book my clean</Link>
+                <Link to="/booking">Book My Clean</Link>
               </Button>
             </div>
           </div>
@@ -920,7 +920,7 @@ const Index = ({ suburbName = "Sydney" }: IndexProps = {}) => {
             <span className="text-accent">TidyStar</span> experience
           </h2>
           <Button size="lg" className="text-xl px-8 py-4 bg-accent text-accent-foreground hover:bg-accent/90 hover:scale-105 transition-all duration-300 shadow-lg font-bold rounded-lg" asChild>
-            <Link to="/booking">Book my clean</Link>
+            <Link to="/booking">Book My Clean</Link>
           </Button>
         </div>
       </section>
