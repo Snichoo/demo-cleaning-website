@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -10,7 +10,6 @@ import { Progress } from "@/components/ui/progress";
 import { Star, ChevronLeft } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 import { useNavigate } from "react-router-dom";
-import { supabase } from "@/integrations/supabase/client";
 
 interface FormData {
   // Step 1
@@ -151,45 +150,31 @@ const HeroQuoteForm = () => {
     setIsSubmitting(true);
 
     try {
-      const { data, error } = await supabase.functions.invoke('send-quote', {
-        body: formData
+      const response = await fetch('/api/send-quote', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
       });
 
-      if (!error) {
+      if (response.ok) {
         toast({
           title: "Quote Submitted!",
           description: "We'll contact you soon with your personalized quote.",
         });
+        // Navigate to success page or reset form
         navigate('/booking-success');
-        return;
+      } else {
+        throw new Error('Failed to submit quote');
       }
-
-      throw new Error(error.message || 'Failed to submit quote via Edge Function');
-    } catch (edgeError) {
-      try {
-        const response = await fetch('/api/send-quote', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(formData),
-        });
-
-        if (response.ok) {
-          toast({
-            title: "Quote Submitted!",
-            description: "We'll contact you soon with your personalized quote.",
-          });
-          navigate('/booking-success');
-        } else {
-          throw new Error('Failed to submit quote via dev API');
-        }
-      } catch (fallbackError) {
-        console.error('Error submitting quote:', fallbackError);
-        toast({
-          title: "Submission Error",
-          description: "There was an error submitting your quote. Please try again.",
-          variant: "destructive"
-        });
-      }
+    } catch (error) {
+      console.error('Error submitting quote:', error);
+      toast({
+        title: "Submission Error",
+        description: "There was an error submitting your quote. Please try again.",
+        variant: "destructive"
+      });
     } finally {
       setIsSubmitting(false);
     }

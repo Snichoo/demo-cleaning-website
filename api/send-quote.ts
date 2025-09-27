@@ -1,6 +1,8 @@
 import { Resend } from 'resend';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+// Allow fallback API key via RESEND_API_KEY or RESEND_KEY for convenience
+const resendApiKey = process.env.RESEND_API_KEY || process.env.RESEND_KEY || '';
+const resend = new Resend(resendApiKey);
 
 export default async function handler(req: any, res: any) {
   // Enable CORS
@@ -19,6 +21,9 @@ export default async function handler(req: any, res: any) {
 
   try {
     const formData = req.body;
+    if (!resendApiKey) {
+      return res.status(500).json({ success: false, error: 'Missing RESEND_API_KEY on server' });
+    }
     
     // Format add-ons list
     const selectedAddons: string[] = [];
@@ -91,14 +96,15 @@ export default async function handler(req: any, res: any) {
 
     // Send emails using Resend
     const adminEmail = await resend.emails.send({
-      from: 'TidyStar Quotes <quotes@tidystar.com.au>',
+      // Use a Resend-provided domain to avoid domain verification issues
+      from: 'TidyStar Quotes <onboarding@resend.dev>',
       to: 'sam.s.nichols2@gmail.com',
       subject: `New Quote Request - ${formData.firstName} ${formData.lastName} - ${formData.suburb}`,
       html: adminEmailHtml,
     });
 
     const customerEmail = await resend.emails.send({
-      from: 'TidyStar Cleaning <no-reply@tidystar.com.au>',
+      from: 'TidyStar Cleaning <onboarding@resend.dev>',
       to: formData.email,
       subject: 'Your TidyStar Cleaning Quote Request',
       html: customerEmailHtml,

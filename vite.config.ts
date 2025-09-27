@@ -33,7 +33,8 @@ export default defineConfig(({ mode }) => {
             });
             const data = JSON.parse(body || "{}");
             const { Resend } = await import("resend");
-            const resend = new Resend(env.RESEND_API_KEY);
+            const resendKey = env.RESEND_API_KEY || env.RESEND_KEY || process.env.RESEND_API_KEY || process.env.RESEND_KEY;
+            const resend = new Resend(resendKey);
 
             const selectedAddons: string[] = [];
             if (data.insideOven) selectedAddons.push("Inside Oven");
@@ -73,14 +74,14 @@ export default defineConfig(({ mode }) => {
               <p>${data.additionalInfo || 'None provided'}</p>
             `;
 
-            if (!env.RESEND_API_KEY) {
+            if (!resendKey) {
               res.statusCode = 500;
               res.end(JSON.stringify({ success: false, error: "Missing RESEND_API_KEY in .env" }));
               return;
             }
 
             const adminEmail = await resend.emails.send({
-              from: 'TidyStar Quotes <quotes@tidystar.com.au>',
+              from: 'TidyStar Quotes <onboarding@resend.dev>',
               to: 'sam.s.nichols2@gmail.com',
               subject: `New Quote Request - ${data.firstName} ${data.lastName} - ${data.suburb}`,
               html: adminEmailHtml,
@@ -94,7 +95,7 @@ export default defineConfig(({ mode }) => {
             `;
 
             await resend.emails.send({
-              from: 'TidyStar Cleaning <no-reply@tidystar.com.au>',
+              from: 'TidyStar Cleaning <onboarding@resend.dev>',
               to: data.email,
               subject: 'Your TidyStar Cleaning Quote Request',
               html: customerEmailHtml,
