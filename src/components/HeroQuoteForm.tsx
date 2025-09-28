@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Progress } from "@/components/ui/progress";
 import { Star, ChevronLeft } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
+import { useNavigate } from "react-router-dom";
  
 
 interface FormData {
@@ -52,6 +53,7 @@ const HeroQuoteForm = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
   const [successMessage, setSuccessMessage] = useState<string>("");
+  const navigate = useNavigate();
   
   const getInitialFormData = (): FormData => ({
     // Step 1
@@ -167,12 +169,11 @@ const HeroQuoteForm = () => {
       });
 
       if (response.ok) {
-        setSuccessMessage("Message sent! We'll contact you soon with your personalised quote.");
         toast({
           title: "Message sent",
           description: "Thanks! We'll be in touch shortly.",
         });
-        // Do not navigate; stay on page and show inline banner
+        navigate("/quote-submitted");
       } else {
         throw new Error('Failed to submit quote');
       }

@@ -11,6 +11,7 @@ import ContactUs from "./pages/ContactUs";
 import PaymentSuccess from "./pages/PaymentSuccess";
 import BookingSuccess from "./pages/BookingSuccess";
 import NotFound from "./pages/NotFound";
+import QuoteSubmitted from "./pages/QuoteSubmitted";
 import HouseCleaningSuburb from "./pages/HouseCleaningSuburb";
 import BondCleaningSuburb from "./pages/BondCleaningSuburb";
 
@@ -40,6 +41,7 @@ const App = () => (
           <Route path="/contact" element={<ContactUs />} />
           <Route path="/payment-success" element={<PaymentSuccess />} />
           <Route path="/booking-success" element={<BookingSuccess />} />
+          <Route path="/quote-submitted" element={<QuoteSubmitted />} />
           {/* Dynamic suburb pages */}
           <Route path="/house-cleaning/:suburb" element={<HouseCleaningSuburb />} />
           <Route path="/bond-cleaning/:suburb" element={<BondCleaningSuburb />} />
