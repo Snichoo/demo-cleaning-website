@@ -23,18 +23,7 @@ const Footer = () => {
           <div>
             <h4 className="text-lg font-semibold mb-4 text-foreground">Contact Info</h4>
             <ul className="space-y-3">
-              <li className="flex items-center gap-3">
-                <Mail className="h-5 w-5 text-muted-foreground" />
-                <div>
-                  <a 
-                    href="mailto:contact@tidystarcleaning.com.au" 
-                    className="text-muted-foreground hover:text-foreground transition-colors duration-300"
-                  >
-                    contact@tidystarcleaning.com.au
-                  </a>
-                  <p className="text-sm text-muted-foreground">24/7 support</p>
-                </div>
-              </li>
+              
               <li className="flex items-center gap-3">
                 <Phone className="h-5 w-5 text-muted-foreground" />
                 <div>
@@ -47,12 +36,7 @@ const Footer = () => {
                   <p className="text-sm text-muted-foreground">7 days a week</p>
                 </div>
               </li>
-              <li className="flex items-center gap-3">
-                <MapPin className="h-5 w-5 text-muted-foreground" />
-                <div>
-                  <span className="text-muted-foreground">477 Pitt St, Haymarket, NSW</span>
-                </div>
-              </li>
+              
             </ul>
           </div>
         </div>
