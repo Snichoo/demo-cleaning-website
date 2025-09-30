@@ -471,11 +471,8 @@ const BookingQuote = () => {
 
     const totalBeforeDiscount = basePrice + extrasPrice;
     
-    // Apply frequency discounts
-    let discountPercentage = 0;
-    if (selectedFrequency === "Weekly") discountPercentage = 20;
-    else if (selectedFrequency === "Fortnightly") discountPercentage = 15;
-    else if (selectedFrequency === "Monthly") discountPercentage = 10;
+    // Apply a flat 20% discount on all bookings (sitewide promo)
+    let discountPercentage = 20;
 
     const discountAmount = (totalBeforeDiscount * discountPercentage) / 100;
     
@@ -1020,21 +1017,17 @@ const BookingQuote = () => {
                   <span>Frequency</span>
                   <div className="text-right">
                     <div>{selectedFrequency}</div>
-                    {selectedFrequency === "Weekly" && <div className="text-yellow-300 font-medium">20% discount</div>}
-                    {selectedFrequency === "Fortnightly" && <div className="text-yellow-300 font-medium">15% discount</div>}
-                    {selectedFrequency === "Monthly" && <div className="text-yellow-300 font-medium">10% discount</div>}
+                    <div className="text-yellow-300 font-medium">20% discount</div>
                   </div>
                 </div>
               )}
             </div>
 
             <div className="border-t border-white/20 pt-4 space-y-2">
-              {pricing.discountAmount > 0 && (
-                <div className="flex justify-between text-sm text-yellow-300">
-                  <span>Discount ({pricing.discountPercentage}% off)</span>
-                  <span>-$ {pricing.discountAmount.toFixed(2)}</span>
-                </div>
-              )}
+              <div className="flex justify-between text-sm text-yellow-300">
+                <span>Discount ({pricing.discountPercentage}% off)</span>
+                <span>-$ {pricing.discountAmount.toFixed(2)}</span>
+              </div>
               {pricing.couponDiscountAmount > 0 && (
                 <div className="flex justify-between text-sm text-yellow-300">
                   <span>Coupon Discount ({couponDiscount}% off)</span>
