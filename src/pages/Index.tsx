@@ -151,7 +151,16 @@ const Index = ({ suburbName = "Sydney" }: IndexProps = {}) => {
                 <br />
                 <span className="text-primary-foreground">Cleaning&nbsp;Service</span>
                 <br />
-                <span className="text-primary-foreground">in <span className="text-accent drop-shadow-lg">{suburbName}</span></span>
+                <span className="text-primary-foreground">in <span className="text-accent drop-shadow-lg">
+                  {suburbName.split(' ').map((word, idx) => {
+                    const isAnd = word.toLowerCase() === 'and';
+                    return (
+                      <span key={idx} className={isAnd ? "text-primary-foreground" : ""}>
+                        {idx > 0 && ' '}{word}
+                      </span>
+                    );
+                  })}
+                </span></span>
               </h1>
               
               

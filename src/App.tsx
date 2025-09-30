@@ -14,6 +14,7 @@ import NotFound from "./pages/NotFound";
 import QuoteSubmitted from "./pages/QuoteSubmitted";
 import HouseCleaningSuburb from "./pages/HouseCleaningSuburb";
 import BondCleaningSuburb from "./pages/BondCleaningSuburb";
+import BondCleaningPenrith from "./pages/BondCleaningPenrith";
 
 const queryClient = new QueryClient();
 
@@ -45,6 +46,8 @@ const App = () => (
           {/* Dynamic suburb pages */}
           <Route path="/house-cleaning/:suburb" element={<HouseCleaningSuburb />} />
           <Route path="/bond-cleaning/:suburb" element={<BondCleaningSuburb />} />
+          {/* Static area page for Penrith and Surrounding Area */}
+          <Route path="/bond-cleaning/penrith-and-surrounding-area" element={<BondCleaningPenrith />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
