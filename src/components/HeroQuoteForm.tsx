@@ -7,7 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Checkbox } from "@/components/ui/checkbox";
 import { Textarea } from "@/components/ui/textarea";
 import { Progress } from "@/components/ui/progress";
-import { Star, ChevronLeft } from "lucide-react";
+import { Star, ChevronLeft, Home, Bed, Bath, WashingMachine, Building2, ChefHat, Plus } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 import { useNavigate } from "react-router-dom";
  
@@ -220,7 +220,10 @@ const HeroQuoteForm = () => {
           {currentStep === 1 && (
             <div className="space-y-4">
               <div>
-                <Label htmlFor="serviceType">Type of Service</Label>
+                <Label htmlFor="serviceType" className="flex items-center gap-2">
+                  <Home className="w-4 h-4" />
+                  Type of Service
+                </Label>
                 <Select value={formData.serviceType} onValueChange={(value) => updateFormData('serviceType', value)}>
                   <SelectTrigger id="serviceType">
                     <SelectValue placeholder="Select service type" />
@@ -235,7 +238,10 @@ const HeroQuoteForm = () => {
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <Label htmlFor="bedrooms">Bedrooms</Label>
+                  <Label htmlFor="bedrooms" className="flex items-center gap-2">
+                    <Bed className="w-4 h-4" />
+                    Bedrooms
+                  </Label>
                   <Select value={formData.bedrooms} onValueChange={(value) => updateFormData('bedrooms', value)}>
                     <SelectTrigger id="bedrooms">
                       <SelectValue placeholder="Select" />
@@ -252,7 +258,10 @@ const HeroQuoteForm = () => {
                 </div>
 
                 <div>
-                  <Label htmlFor="bathrooms">Bathrooms</Label>
+                  <Label htmlFor="bathrooms" className="flex items-center gap-2">
+                    <Bath className="w-4 h-4" />
+                    Bathrooms
+                  </Label>
                   <Select value={formData.bathrooms} onValueChange={(value) => updateFormData('bathrooms', value)}>
                     <SelectTrigger id="bathrooms">
                       <SelectValue placeholder="Select" />
@@ -271,7 +280,10 @@ const HeroQuoteForm = () => {
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <Label htmlFor="laundry">Laundries</Label>
+                  <Label htmlFor="laundry" className="flex items-center gap-2">
+                    <WashingMachine className="w-4 h-4" />
+                    Laundries
+                  </Label>
                   <Select value={formData.laundry} onValueChange={(value) => updateFormData('laundry', value)}>
                     <SelectTrigger id="laundry">
                       <SelectValue placeholder="Select" />
@@ -285,7 +297,10 @@ const HeroQuoteForm = () => {
                 </div>
 
                 <div>
-                  <Label htmlFor="levels">Levels</Label>
+                  <Label htmlFor="levels" className="flex items-center gap-2">
+                    <Building2 className="w-4 h-4" />
+                    Levels
+                  </Label>
                   <Select value={formData.levels} onValueChange={(value) => updateFormData('levels', value)}>
                     <SelectTrigger id="levels">
                       <SelectValue placeholder="Select" />
@@ -307,10 +322,17 @@ const HeroQuoteForm = () => {
           {/* Step 2: Add-ons */}
           {currentStep === 2 && (
             <div className="space-y-4">
-              <h3 className="font-semibold text-lg mb-4">Add-ons</h3>
+              <h3 className="font-semibold text-lg mb-4 flex items-center gap-2">
+                <Plus className="w-5 h-5" />
+                Optional Add-ons
+              </h3>
               
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-3">
+                  <div className="text-xs text-muted-foreground uppercase tracking-wider mb-2 flex items-center gap-1">
+                    <ChefHat className="w-3 h-3" />
+                    Kitchen
+                  </div>
                   <div className="flex items-center space-x-2">
                     <Checkbox 
                       id="insideOven" 
@@ -349,6 +371,15 @@ const HeroQuoteForm = () => {
                   
                   <div className="flex items-center space-x-2">
                     <Checkbox 
+                      id="insideFridge" 
+                      checked={formData.insideFridge}
+                      onCheckedChange={(checked) => updateFormData('insideFridge', checked)}
+                    />
+                    <Label htmlFor="insideFridge" className="text-sm font-normal cursor-pointer">Inside Fridge</Label>
+                  </div>
+                  
+                  <div className="flex items-center space-x-2">
+                    <Checkbox 
                       id="insideCupboards" 
                       checked={formData.insideCupboards}
                       onCheckedChange={(checked) => updateFormData('insideCupboards', checked)}
@@ -376,14 +407,7 @@ const HeroQuoteForm = () => {
                 </div>
 
                 <div className="space-y-3">
-                  <div className="flex items-center space-x-2">
-                    <Checkbox 
-                      id="insideFridge" 
-                      checked={formData.insideFridge}
-                      onCheckedChange={(checked) => updateFormData('insideFridge', checked)}
-                    />
-                    <Label htmlFor="insideFridge" className="text-sm font-normal cursor-pointer">Inside Fridge</Label>
-                  </div>
+                  <div className="text-xs text-muted-foreground uppercase tracking-wider mb-2">Extras</div>
                   
                   <div className="flex items-center space-x-2">
                     <Checkbox 

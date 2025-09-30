@@ -611,6 +611,11 @@ const Index = ({ suburbName = "Sydney" }: IndexProps = {}) => {
       {/* General Home Cleaning Section */}
       <section className="container mx-auto px-4 py-16">
           <div className="max-w-4xl mx-auto text-center">
+            <div className="inline-flex items-center justify-center mb-6">
+              <div className="p-3 bg-primary/10 rounded-full">
+                <img src="/lovable-uploads/520cddf8-6493-4dd0-a2c7-d9053b8a89cb.png" alt="General Clean" className="w-10 h-10" loading="lazy" decoding="async" />
+              </div>
+            </div>
             <h2 className="text-4xl lg:text-5xl font-bold mb-6">General Home Cleaning</h2>
             <p className="text-2xl text-muted-foreground mb-16 font-medium">
               All general residential cleaning services in {suburbName} include the following:
@@ -619,9 +624,9 @@ const Index = ({ suburbName = "Sydney" }: IndexProps = {}) => {
             {/* Simple Grid Layout */}
             <div className="grid md:grid-cols-2 gap-12 mb-16 text-left">
               <div className="space-y-8">
-                <div className="bg-card p-8 rounded-xl shadow-sm border">
+                <div className="bg-card p-8 rounded-xl shadow-sm border hover:shadow-md transition-shadow">
                   <h3 className="text-2xl font-bold mb-4 text-primary flex items-center">
-                    <div className="w-2 h-8 bg-primary rounded-full mr-4"></div>
+                    <img src="/lovable-uploads/177ce7eb-66ca-4077-b4ad-b885a7f2c6b1.png" alt="Kitchen" className="w-10 h-10 mr-3" loading="lazy" decoding="async" />
                     Kitchen
                   </h3>
                   <p className="text-lg text-muted-foreground leading-relaxed">
@@ -629,9 +634,9 @@ const Index = ({ suburbName = "Sydney" }: IndexProps = {}) => {
                   </p>
                 </div>
                 
-                <div className="bg-card p-8 rounded-xl shadow-sm border">
+                <div className="bg-card p-8 rounded-xl shadow-sm border hover:shadow-md transition-shadow">
                   <h3 className="text-2xl font-bold mb-4 text-primary flex items-center">
-                    <div className="w-2 h-8 bg-primary rounded-full mr-4"></div>
+                    <img src="/lovable-uploads/46bd0414-e98c-4f13-9adf-6edb2dad264f.png" alt="Bedrooms & Living Areas" className="w-10 h-10 mr-3" loading="lazy" decoding="async" />
                     Bedrooms & Living Areas
                   </h3>
                   <p className="text-lg text-muted-foreground leading-relaxed">
@@ -641,9 +646,9 @@ const Index = ({ suburbName = "Sydney" }: IndexProps = {}) => {
               </div>
               
               <div className="space-y-8">
-                <div className="bg-card p-8 rounded-xl shadow-sm border">
+                <div className="bg-card p-8 rounded-xl shadow-sm border hover:shadow-md transition-shadow">
                   <h3 className="text-2xl font-bold mb-4 text-primary flex items-center">
-                    <div className="w-2 h-8 bg-primary rounded-full mr-4"></div>
+                    <img src="/lovable-uploads/5f6fde4d-07c0-4540-9443-d1eafe15df2a.png" alt="Bathrooms & Laundry" className="w-10 h-10 mr-3" loading="lazy" decoding="async" />
                     Bathrooms & Laundry
                   </h3>
                   <p className="text-lg text-muted-foreground leading-relaxed">
@@ -651,9 +656,9 @@ const Index = ({ suburbName = "Sydney" }: IndexProps = {}) => {
                   </p>
                 </div>
                 
-                <div className="bg-card p-8 rounded-xl shadow-sm border">
+                <div className="bg-card p-8 rounded-xl shadow-sm border hover:shadow-md transition-shadow">
                   <h3 className="text-2xl font-bold mb-4 text-primary flex items-center">
-                    <div className="w-2 h-8 bg-primary rounded-full mr-4"></div>
+                    <img src="/lovable-uploads/76b18715-b3e4-45e3-ac4a-f2c3db3ae095.png" alt="All Rooms" className="w-10 h-10 mr-3" loading="lazy" decoding="async" />
                     All Rooms
                   </h3>
                   <p className="text-lg text-muted-foreground leading-relaxed">
@@ -665,66 +670,93 @@ const Index = ({ suburbName = "Sydney" }: IndexProps = {}) => {
 
           {/* Optional Extras - Simple List */}
           <div className="border-t pt-16">
-            <h3 className="text-3xl font-bold mb-8 text-primary">Optional Extras</h3>
-            <p className="text-lg text-muted-foreground mb-8">
+            <div className="flex items-center justify-center mb-4">
+                <img src="/lovable-uploads/4726f548-05ad-433c-95fc-4aa9d2d7bc8b.png" alt="Extras" className="w-9 h-9 mr-2" loading="lazy" decoding="async" />
+              <h3 className="text-3xl font-bold text-primary">Optional Extras</h3>
+            </div>
+            <p className="text-lg text-muted-foreground mb-12 text-center">
               Add extras and customise your cleaning service to meet your needs:
             </p>
             
             <div className="grid md:grid-cols-2 gap-6 text-left max-w-5xl mx-auto">
-              <div className="border-l-4 border-primary pl-4 py-3">
-                <h4 className="font-bold text-lg text-primary mb-2">Deep Cleaning</h4>
+              <div className="flex bg-card rounded-lg p-6 border hover:shadow-sm transition-shadow">
+                <img src="/lovable-uploads/4726f548-05ad-433c-95fc-4aa9d2d7bc8b.png" alt="Deep Cleaning" className="w-6 h-6 mt-1 mr-3 flex-shrink-0" loading="lazy" decoding="async" />
+                <div>
+                  <h4 className="font-bold text-lg text-primary mb-2">Deep Cleaning</h4>
                 <p className="text-muted-foreground">
                   For properties that need a bit of extra attention, our home cleaners will remove built-up dust, and scrub mineral deposits or mould.
                 </p>
+                </div>
               </div>
               
-              <div className="border-l-4 border-primary pl-4 py-3">
-                <h4 className="font-bold text-lg text-primary mb-2">Oven Cleaning</h4>
+              <div className="flex bg-card rounded-lg p-6 border hover:shadow-sm transition-shadow">
+                <img src="/lovable-uploads/e7a9e249-e754-449a-a183-e562543efc85.png" alt="Oven Cleaning" className="w-6 h-6 mt-1 mr-3 flex-shrink-0" loading="lazy" decoding="async" />
+                <div>
+                  <h4 className="font-bold text-lg text-primary mb-2">Oven Cleaning</h4>
                 <p className="text-muted-foreground">
                   Need the oven cleaned? We can clean the inside of the oven, including the oven trays and oven racks.
                 </p>
+                </div>
               </div>
               
-              <div className="border-l-4 border-primary pl-4 py-3">
-                <h4 className="font-bold text-lg text-primary mb-2">Changing Bedsheets</h4>
+              <div className="flex bg-card rounded-lg p-6 border hover:shadow-sm transition-shadow">
+                <img src="/lovable-uploads/ac6f1a79-771d-4d79-b33a-5784419d88b3.png" alt="Changing Bedsheets" className="w-6 h-6 mt-1 mr-3 flex-shrink-0" loading="lazy" decoding="async" />
+                <div>
+                  <h4 className="font-bold text-lg text-primary mb-2">Changing Bedsheets</h4>
                 <p className="text-muted-foreground">
                   Want your cleaners to change your bedsheets too? No worries, there's an extra for that too.
                 </p>
+                </div>
               </div>
               
-              <div className="border-l-4 border-primary pl-4 py-3">
-                <h4 className="font-bold text-lg text-primary mb-2">Sliding Glass Doors</h4>
+              <div className="flex bg-card rounded-lg p-6 border hover:shadow-sm transition-shadow">
+                <img src="/lovable-uploads/5d746d37-4048-47d7-a05d-b5d04e9c86c6.png" alt="Sliding Glass Doors" className="w-6 h-6 mt-1 mr-3 flex-shrink-0" loading="lazy" decoding="async" />
+                <div>
+                  <h4 className="font-bold text-lg text-primary mb-2">Sliding Glass Doors</h4>
                 <p className="text-muted-foreground">
                   If you need window cleaning, then you may also need cleaning of glass doors.
                 </p>
+                </div>
               </div>
               
-              <div className="border-l-4 border-primary pl-4 py-3">
-                <h4 className="font-bold text-lg text-primary mb-2">Window Interiors</h4>
+              <div className="flex bg-card rounded-lg p-6 border hover:shadow-sm transition-shadow">
+                <img src="/lovable-uploads/27360c90-5161-4d0f-a91a-51b322c50a31.png" alt="Window Interiors" className="w-6 h-6 mt-1 mr-3 flex-shrink-0" loading="lazy" decoding="async" />
+                <div>
+                  <h4 className="font-bold text-lg text-primary mb-2">Window Interiors</h4>
                 <p className="text-muted-foreground">
                   Streak-free cleaning of window interiors, tracks, and windows sills. Add interiors and exteriors of glass doors as well if required.
                 </p>
+                </div>
               </div>
               
-              <div className="border-l-4 border-primary pl-4 py-3">
-                <h4 className="font-bold text-lg text-primary mb-2">Blind Cleaning</h4>
+              <div className="flex bg-card rounded-lg p-6 border hover:shadow-sm transition-shadow">
+                <img src="/lovable-uploads/99788c32-4c37-42c0-abcf-268eee38195f.png" alt="Blind Cleaning" className="w-6 h-6 mt-1 mr-3 flex-shrink-0" loading="lazy" decoding="async" />
+                <div>
+                  <h4 className="font-bold text-lg text-primary mb-2">Blind Cleaning</h4>
                 <p className="text-muted-foreground">
                   Got blinds on your windows that need to be cleaned? Simply add the blind cleaning extra to your domestic cleaning service and tell us how many blinds you have.
                 </p>
+                </div>
               </div>
               
-              <div className="border-l-4 border-primary pl-4 py-3">
-                <h4 className="font-bold text-lg text-primary mb-2">Balcony/Deck/Patio Cleaning</h4>
+              <div className="flex bg-card rounded-lg p-6 border hover:shadow-sm transition-shadow">
+                <img src="/lovable-uploads/42a2ba34-c494-485a-a10c-866cdd631131.png" alt="Balcony/Deck/Patio Cleaning" className="w-6 h-6 mt-1 mr-3 flex-shrink-0" loading="lazy" decoding="async" />
+                <div>
+                  <h4 className="font-bold text-lg text-primary mb-2">Balcony/Deck/Patio Cleaning</h4>
                 <p className="text-muted-foreground">
                   Got a balcony, deck, patio, or veranda? Customise your service and we can clean that for you too.
                 </p>
+                </div>
               </div>
               
-              <div className="border-l-4 border-primary pl-4 py-3">
-                <h4 className="font-bold text-lg text-primary mb-2">Garage Sweep & Tidy</h4>
+              <div className="flex bg-card rounded-lg p-6 border hover:shadow-sm transition-shadow">
+                <img src="/lovable-uploads/42a2ba34-c494-485a-a10c-866cdd631131.png" alt="Garage Sweep & Tidy" className="w-6 h-6 mt-1 mr-3 flex-shrink-0" loading="lazy" decoding="async" />
+                <div>
+                  <h4 className="font-bold text-lg text-primary mb-2">Garage Sweep & Tidy</h4>
                 <p className="text-muted-foreground">
                   Feel like spring cleaning your home? Our domestic cleaners can even sweep out and tidy your garage.
                 </p>
+                </div>
               </div>
             </div>
             
@@ -742,6 +774,11 @@ const Index = ({ suburbName = "Sydney" }: IndexProps = {}) => {
       <section className="bg-secondary/20 py-16">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
+            <div className="inline-flex items-center justify-center mb-6">
+              <div className="p-3 bg-primary/10 rounded-full">
+                <img src="/lovable-uploads/5410d5ea-434c-4c92-82dc-66b657a9fb52.png" alt="End of Lease" className="w-10 h-10" loading="lazy" decoding="async" />
+              </div>
+            </div>
             <h2 className="text-4xl lg:text-5xl font-bold mb-6">End of Lease (Bond) Cleaning</h2>
             <p className="text-2xl text-muted-foreground mb-16 font-medium">
               Our bond cleaning AKA end of lease cleaning service will include the following:
@@ -750,9 +787,9 @@ const Index = ({ suburbName = "Sydney" }: IndexProps = {}) => {
             {/* Main Services Grid */}
             <div className="grid md:grid-cols-2 gap-12 mb-16 text-left">
               <div className="space-y-8">
-                <div className="bg-card p-8 rounded-xl shadow-sm border">
+                <div className="bg-card p-8 rounded-xl shadow-sm border hover:shadow-md transition-shadow">
                   <h3 className="text-2xl font-bold mb-4 text-primary flex items-center">
-                    <div className="w-2 h-8 bg-primary rounded-full mr-4"></div>
+                    <img src="/lovable-uploads/177ce7eb-66ca-4077-b4ad-b885a7f2c6b1.png" alt="Kitchen" className="w-10 h-10 mr-3" loading="lazy" decoding="async" />
                     Kitchen
                   </h3>
                   <p className="text-lg text-muted-foreground leading-relaxed">
@@ -760,9 +797,9 @@ const Index = ({ suburbName = "Sydney" }: IndexProps = {}) => {
                   </p>
                 </div>
                 
-                <div className="bg-card p-8 rounded-xl shadow-sm border">
+                <div className="bg-card p-8 rounded-xl shadow-sm border hover:shadow-md transition-shadow">
                   <h3 className="text-2xl font-bold mb-4 text-primary flex items-center">
-                    <div className="w-2 h-8 bg-primary rounded-full mr-4"></div>
+                    <img src="/lovable-uploads/e7a9e249-e754-449a-a183-e562543efc85.png" alt="Oven Cleaning" className="w-10 h-10 mr-3" loading="lazy" decoding="async" />
                     Oven Cleaning
                   </h3>
                   <p className="text-lg text-muted-foreground leading-relaxed">
@@ -770,9 +807,9 @@ const Index = ({ suburbName = "Sydney" }: IndexProps = {}) => {
                   </p>
                 </div>
                 
-                <div className="bg-card p-8 rounded-xl shadow-sm border">
+                <div className="bg-card p-8 rounded-xl shadow-sm border hover:shadow-md transition-shadow">
                   <h3 className="text-2xl font-bold mb-4 text-primary flex items-center">
-                    <div className="w-2 h-8 bg-primary rounded-full mr-4"></div>
+                    <img src="/lovable-uploads/27360c90-5161-4d0f-a91a-51b322c50a31.png" alt="Windows & Glass Doors" className="w-10 h-10 mr-3" loading="lazy" decoding="async" />
                     Windows Interiors and Glass Doors
                   </h3>
                   <p className="text-lg text-muted-foreground leading-relaxed">
@@ -780,9 +817,9 @@ const Index = ({ suburbName = "Sydney" }: IndexProps = {}) => {
                   </p>
                 </div>
                 
-                <div className="bg-card p-8 rounded-xl shadow-sm border">
+                <div className="bg-card p-8 rounded-xl shadow-sm border hover:shadow-md transition-shadow">
                   <h3 className="text-2xl font-bold mb-4 text-primary flex items-center">
-                    <div className="w-2 h-8 bg-primary rounded-full mr-4"></div>
+                    <img src="/lovable-uploads/9b5787f1-366f-460f-9524-850258d3a0ec.png" alt="Plus More" className="w-10 h-10 mr-3" loading="lazy" decoding="async" />
                     Plus More
                   </h3>
                   <p className="text-lg text-muted-foreground leading-relaxed">
@@ -792,9 +829,9 @@ const Index = ({ suburbName = "Sydney" }: IndexProps = {}) => {
               </div>
               
               <div className="space-y-8">
-                <div className="bg-card p-8 rounded-xl shadow-sm border">
+                <div className="bg-card p-8 rounded-xl shadow-sm border hover:shadow-md transition-shadow">
                   <h3 className="text-2xl font-bold mb-4 text-primary flex items-center">
-                    <div className="w-2 h-8 bg-primary rounded-full mr-4"></div>
+                    <img src="/lovable-uploads/76b18715-b3e4-45e3-ac4a-f2c3db3ae095.png" alt="All Rooms" className="w-10 h-10 mr-3" loading="lazy" decoding="async" />
                     Thorough Cleaning of All Rooms
                   </h3>
                   <p className="text-lg text-muted-foreground leading-relaxed">
@@ -802,9 +839,9 @@ const Index = ({ suburbName = "Sydney" }: IndexProps = {}) => {
                   </p>
                 </div>
                 
-                <div className="bg-card p-8 rounded-xl shadow-sm border">
+                <div className="bg-card p-8 rounded-xl shadow-sm border hover:shadow-md transition-shadow">
                   <h3 className="text-2xl font-bold mb-4 text-primary flex items-center">
-                    <div className="w-2 h-8 bg-primary rounded-full mr-4"></div>
+                    <img src="/lovable-uploads/5f6fde4d-07c0-4540-9443-d1eafe15df2a.png" alt="Bathrooms & Laundry" className="w-10 h-10 mr-3" loading="lazy" decoding="async" />
                     Bathrooms and Laundry
                   </h3>
                   <p className="text-lg text-muted-foreground leading-relaxed">
@@ -812,9 +849,9 @@ const Index = ({ suburbName = "Sydney" }: IndexProps = {}) => {
                   </p>
                 </div>
                 
-                <div className="bg-card p-8 rounded-xl shadow-sm border">
+                <div className="bg-card p-8 rounded-xl shadow-sm border hover:shadow-md transition-shadow">
                   <h3 className="text-2xl font-bold mb-4 text-primary flex items-center">
-                    <div className="w-2 h-8 bg-primary rounded-full mr-4"></div>
+                    <img src="/lovable-uploads/a1f17203-154b-4b93-98e3-f952b1b634ad.png" alt="Cupboards & Drawers" className="w-10 h-10 mr-3" loading="lazy" decoding="async" />
                     Interiors of Cupboards and Drawers
                   </h3>
                   <p className="text-lg text-muted-foreground leading-relaxed">
@@ -826,87 +863,123 @@ const Index = ({ suburbName = "Sydney" }: IndexProps = {}) => {
 
             {/* Optional Extras */}
             <div className="border-t pt-16">
-              <h3 className="text-3xl font-bold mb-8 text-primary">Optional Extras</h3>
-              <p className="text-lg text-muted-foreground mb-8">
+              <div className="flex items-center justify-center mb-4">
+                <img src="/lovable-uploads/4726f548-05ad-433c-95fc-4aa9d2d7bc8b.png" alt="Extras" className="w-9 h-9 mr-2" loading="lazy" decoding="async" />
+                <h3 className="text-3xl font-bold text-primary">Optional Extras</h3>
+              </div>
+              <p className="text-lg text-muted-foreground mb-12 text-center">
                 Add extras and customise your end of lease cleaning service to meet your needs:
               </p>
               
               <div className="grid md:grid-cols-2 gap-6 text-left max-w-5xl mx-auto">
-                <div className="border-l-4 border-primary pl-4 py-3">
-                  <h4 className="font-bold text-lg text-primary mb-2">Carpet Steam Cleaning</h4>
+                <div className="flex bg-card rounded-lg p-6 border hover:shadow-sm transition-shadow">
+                <img src="/lovable-uploads/4dc7e5fd-c47b-4742-bdbe-ea5315ed566a.png" alt="Carpet Steam Cleaning" className="w-8 h-8 mt-1 mr-3 flex-shrink-0" loading="lazy" decoding="async" />
+                  <div>
+                    <h4 className="font-bold text-lg text-primary mb-2">Carpet Steam Cleaning</h4>
                   <p className="text-muted-foreground">
                     Select the number of areas that need carpet steam cleaning cleaning and our end of lease cleaners will add it to their list.
                   </p>
+                  </div>
                 </div>
                 
-                <div className="border-l-4 border-primary pl-4 py-3">
-                  <h4 className="font-bold text-lg text-primary mb-2">Wall Washing</h4>
+                <div className="flex bg-card rounded-lg p-6 border hover:shadow-sm transition-shadow">
+                <img src="/lovable-uploads/aa5c047c-4f24-454a-803c-ee109b47e4db.png" alt="Wall Washing" className="w-8 h-8 mt-1 mr-3 flex-shrink-0" loading="lazy" decoding="async" />
+                  <div>
+                    <h4 className="font-bold text-lg text-primary mb-2">Wall Washing</h4>
                   <p className="text-muted-foreground">
                     If your walls need washing, we'll gladly invest up to a 1 hour extra on this task. We'lll let you know if more time is needed. Doesn't include skirting boards.
                   </p>
+                  </div>
                 </div>
                 
-                <div className="border-l-4 border-primary pl-4 py-3">
-                  <h4 className="font-bold text-lg text-primary mb-2">Blind Cleaning</h4>
+                <div className="flex bg-card rounded-lg p-6 border hover:shadow-sm transition-shadow">
+                <img src="/lovable-uploads/99788c32-4c37-42c0-abcf-268eee38195f.png" alt="Blind Cleaning" className="w-8 h-8 mt-1 mr-3 flex-shrink-0" loading="lazy" decoding="async" />
+                  <div>
+                    <h4 className="font-bold text-lg text-primary mb-2">Blind Cleaning</h4>
                   <p className="text-muted-foreground">
                     Do you need the blinds to be cleaned? Add this extra to your order for thorough blind cleaning.
                   </p>
+                  </div>
                 </div>
                 
-                <div className="border-l-4 border-primary pl-4 py-3">
-                  <h4 className="font-bold text-lg text-primary mb-2">Tumble Dryer Cleaning</h4>
+                <div className="flex bg-card rounded-lg p-6 border hover:shadow-sm transition-shadow">
+                <img src="/lovable-uploads/62742e78-4485-4924-b7ee-accf5b690676.png" alt="Tumble Dryer Cleaning" className="w-8 h-8 mt-1 mr-3 flex-shrink-0" loading="lazy" decoding="async" />
+                  <div>
+                    <h4 className="font-bold text-lg text-primary mb-2">Tumble Dryer Cleaning</h4>
                   <p className="text-muted-foreground">
                     Is there a tumbler dryer in need of a thorough scrub? We will clean tumbler dryers for you in a matter of minutes. Add this extra to your bundle and we'll get right on it.
                   </p>
+                  </div>
                 </div>
                 
-                <div className="border-l-4 border-primary pl-4 py-3">
-                  <h4 className="font-bold text-lg text-primary mb-2">Deep Cleaning</h4>
+                <div className="flex bg-card rounded-lg p-6 border hover:shadow-sm transition-shadow">
+                <img src="/lovable-uploads/4726f548-05ad-433c-95fc-4aa9d2d7bc8b.png" alt="Deep Cleaning" className="w-8 h-8 mt-1 mr-3 flex-shrink-0" loading="lazy" decoding="async" />
+                  <div>
+                    <h4 className="font-bold text-lg text-primary mb-2">Deep Cleaning</h4>
                   <p className="text-muted-foreground">
                     If your property requires additional attention, simply include this extra service to ensure our bond cleaners have ample time to address all your needs.
                   </p>
+                  </div>
                 </div>
                 
-                <div className="border-l-4 border-primary pl-4 py-3">
-                  <h4 className="font-bold text-lg text-primary mb-2">End of Lease Flea Treatment (pest control)</h4>
+                <div className="flex bg-card rounded-lg p-6 border hover:shadow-sm transition-shadow">
+                <img src="/lovable-uploads/4f37f118-6180-45f8-a06b-27b9cb6f7e70.png" alt="Flea Treatment" className="w-8 h-8 mt-1 mr-3 flex-shrink-0" loading="lazy" decoding="async" />
+                  <div>
+                    <h4 className="font-bold text-lg text-primary mb-2">End of Lease Flea Treatment (pest control)</h4>
                   <p className="text-muted-foreground">
                     If pets resided in your rental property, a pest control certificate confirming completion of flea treatment is required. Add it to your order and we'll provide the treatment.
                   </p>
+                  </div>
                 </div>
                 
-                <div className="border-l-4 border-primary pl-4 py-3">
-                  <h4 className="font-bold text-lg text-primary mb-2">Garage Sweep & Tidy</h4>
+                <div className="flex bg-card rounded-lg p-6 border hover:shadow-sm transition-shadow">
+                <img src="/lovable-uploads/42a2ba34-c494-485a-a10c-866cdd631131.png" alt="Garage Sweep & Tidy" className="w-8 h-8 mt-1 mr-3 flex-shrink-0" loading="lazy" decoding="async" />
+                  <div>
+                    <h4 className="font-bold text-lg text-primary mb-2">Garage Sweep & Tidy</h4>
                   <p className="text-muted-foreground">
                     Does your garage need a little bit of sprucing up? Our professionals will sweep and tidy up your garage too. Just make sure you select the number of car spots in your garage.
                   </p>
+                  </div>
                 </div>
                 
-                <div className="border-l-4 border-primary pl-4 py-3">
-                  <h4 className="font-bold text-lg text-primary mb-2">Fridge Interior</h4>
+                <div className="flex bg-card rounded-lg p-6 border hover:shadow-sm transition-shadow">
+                <img src="/lovable-uploads/c9110605-cdb9-48eb-be4f-2dc20fade7f4.png" alt="Fridge Interior" className="w-8 h-8 mt-1 mr-3 flex-shrink-0" loading="lazy" decoding="async" />
+                  <div>
+                    <h4 className="font-bold text-lg text-primary mb-2">Fridge Interior</h4>
                   <p className="text-muted-foreground">
                     Add fridge interior cleaning to your cleaning order and we'll make sure your fridge is squeaky clean for the next tenant to use it carefree.
                   </p>
+                  </div>
                 </div>
                 
-                <div className="border-l-4 border-primary pl-4 py-3">
-                  <h4 className="font-bold text-lg text-primary mb-2">Dishwasher Interior</h4>
+                <div className="flex bg-card rounded-lg p-6 border hover:shadow-sm transition-shadow">
+                <img src="/lovable-uploads/423350d3-6551-4baf-96d8-c0e8823fc17a.png" alt="Dishwasher Interior" className="w-8 h-8 mt-1 mr-3 flex-shrink-0" loading="lazy" decoding="async" />
+                  <div>
+                    <h4 className="font-bold text-lg text-primary mb-2">Dishwasher Interior</h4>
                   <p className="text-muted-foreground">
                     Tidy Star Cleaning is here to offer additional dishwasher cleaning service. We'll make sure the doors and linings are cared for, after you add this extra to your order.
                   </p>
+                  </div>
                 </div>
                 
-                <div className="border-l-4 border-primary pl-4 py-3">
-                  <h4 className="font-bold text-lg text-primary mb-2">Sliding Glass Doors</h4>
+                <div className="flex bg-card rounded-lg p-6 border hover:shadow-sm transition-shadow">
+                <img src="/lovable-uploads/5d746d37-4048-47d7-a05d-b5d04e9c86c6.png" alt="Sliding Glass Doors" className="w-8 h-8 mt-1 mr-3 flex-shrink-0" loading="lazy" decoding="async" />
+                  <div>
+                    <h4 className="font-bold text-lg text-primary mb-2">Sliding Glass Doors</h4>
                   <p className="text-muted-foreground">
                     Should you possess multiple sets of glass doors, kindly inform us of the quantity needing cleaning. We'll diligently clean both the interior and exterior surfaces of the glass doors, along with their tracks, guaranteeing an exhaustive and meticulous cleaning service.
                   </p>
+                  </div>
                 </div>
                 
-                <div className="border-l-4 border-primary pl-4 py-3">
-                  <h4 className="font-bold text-lg text-primary mb-2">Balcony/Deck/Patio Cleaning</h4>
-                  <p className="text-muted-foreground">
-                    Don't worry about your balcony, deck, or patio because we will pay attention to those areas too if you add them to your initial order. Don't forget to tell us the number of areas you'd like to be cleaned.
-                  </p>
+                <div className="flex bg-card rounded-lg p-6 border hover:shadow-sm transition-shadow">
+                  <img src="/lovable-uploads/42a2ba34-c494-485a-a10c-866cdd631131.png" alt="Balcony/Deck/Patio Cleaning" className="w-8 h-8 mt-1 mr-3 flex-shrink-0" loading="lazy" decoding="async" />
+                  <div>
+                    <h4 className="font-bold text-lg text-primary mb-2">Balcony/Deck/Patio Cleaning</h4>
+                    <p className="text-muted-foreground">
+                      Don't worry about your balcony, deck, or patio because we will pay attention to those areas too if you add them to your initial order. Don't forget to tell us the number of areas you'd like to be cleaned.
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
