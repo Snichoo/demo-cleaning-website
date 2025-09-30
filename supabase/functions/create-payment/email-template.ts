@@ -46,7 +46,7 @@ export const generateEmailTemplate = (
                 <table class="container" border="0" cellpadding="0" cellspacing="0" width="600" style="background-color: #ffffff; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
                     <tr>
                         <td align="center" style="background-color: #f8f9fa; padding: 40px 20px; border-radius: 8px 8px 0 0; border-bottom: 3px solid #3C83F6;">
-                            <img src="https://tidystarcleaning.com.au/lovable-uploads/1ed2297d-7264-473a-8ff6-5e76a56948df.png" alt="TidyStar Cleaning" width="240" style="display: block; margin: 0 auto 15px auto; max-width: 240px; height: auto;">
+                            <img src="https://tidystarcleaning.com.au/lovable-uploads/Untitled%20design%20-%202025-10-01T000355.896.png" alt="TidyStar Cleaning" width="240" style="display: block; margin: 0 auto 15px auto; max-width: 240px; height: auto;">
                             <p style="margin: 10px 0 0 0; color: #6b7280; font-size: 16px;">Professional Cleaning Services</p>
                         </td>
                     </tr>
