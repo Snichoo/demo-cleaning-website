@@ -28,10 +28,10 @@ const Footer = () => {
                 <Phone className="h-5 w-5 text-muted-foreground" />
                 <div>
                   <a 
-                    href="tel:0423637500" 
+                    href="tel:0410043321" 
                     className="text-muted-foreground hover:text-foreground transition-colors duration-300 font-medium"
                   >
-                    0423 637 500
+                    0410 043 321
                   </a>
                   <p className="text-sm text-muted-foreground">7 days a week</p>
                 </div>
