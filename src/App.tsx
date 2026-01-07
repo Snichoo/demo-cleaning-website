@@ -5,8 +5,11 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import Index from "./pages/Index";
+import BookingQuote from "./pages/BookingQuote";
 import FAQ from "./pages/FAQ";
 import ContactUs from "./pages/ContactUs";
+import PaymentSuccess from "./pages/PaymentSuccess";
+import BookingSuccess from "./pages/BookingSuccess";
 import NotFound from "./pages/NotFound";
 import QuoteSubmitted from "./pages/QuoteSubmitted";
 import HouseCleaningSuburb from "./pages/HouseCleaningSuburb";
@@ -16,22 +19,11 @@ import BondCleaningPenrith from "./pages/BondCleaningPenrith";
 const queryClient = new QueryClient();
 
 const ScrollToTop = () => {
-  const { pathname, hash } = useLocation();
+  const { pathname } = useLocation();
 
   useEffect(() => {
-    if (hash) {
-      // Allow the DOM to paint before attempting to scroll to the anchor.
-      window.setTimeout(() => {
-        const el = document.getElementById(hash.slice(1));
-        if (el) {
-          el.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      }, 0);
-      return;
-    }
-
     window.scrollTo(0, 0);
-  }, [pathname, hash]);
+  }, [pathname]);
 
   return null;
 };
@@ -45,8 +37,11 @@ const App = () => (
         <ScrollToTop />
         <Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/booking" element={<BookingQuote />} />
           <Route path="/faq" element={<FAQ />} />
           <Route path="/contact" element={<ContactUs />} />
+          <Route path="/payment-success" element={<PaymentSuccess />} />
+          <Route path="/booking-success" element={<BookingSuccess />} />
           <Route path="/quote-submitted" element={<QuoteSubmitted />} />
           {/* Dynamic suburb pages */}
           <Route path="/house-cleaning/:suburb" element={<HouseCleaningSuburb />} />
