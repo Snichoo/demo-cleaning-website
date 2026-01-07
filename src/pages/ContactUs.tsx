@@ -26,7 +26,7 @@ const ContactUs = () => {
                 Get In Touch
               </h1>
               <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-                Ready to experience the cleanest home of your life? Tidy Star Cleaning is here to help make it happen with our professional Sydney cleaning services.
+                Ready for a spotless space? Clean2Go is here to help with professional cleaning services across Sydney.
               </p>
               <div className="flex items-center justify-center gap-3 text-2xl">
                 <div className="flex items-center gap-3 bg-primary/10 rounded-full px-6 py-3">
@@ -84,9 +84,9 @@ const ContactUs = () => {
                       asChild 
                       className="w-full bg-accent text-accent-foreground hover:bg-accent/90 font-bold text-lg py-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
                     >
-                      <Link to="/booking">
+                      <Link to="/#contact">
                         <CheckCircle className="mr-2 h-5 w-5" />
-                        Book My Clean
+                        Go to Contact Form
                       </Link>
                     </Button>
                   </CardContent>

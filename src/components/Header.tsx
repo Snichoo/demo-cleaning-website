@@ -12,9 +12,9 @@ const Header = () => {
         <div className="flex justify-between items-center">
           <Link to="/" className="flex items-center">
             <img 
-              src="/lovable-uploads/Untitled%20design%20-%202025-10-01T000355.896.png" 
-              alt="TidyStar Cleaning" 
-              className="h-12 sm:h-16 md:h-20 lg:h-20 w-auto"
+              src="/icon.png" 
+              alt="Clean2Go" 
+              className="h-14 sm:h-18 md:h-24 lg:h-24 w-auto"
             />
           </Link>
           
@@ -23,7 +23,7 @@ const Header = () => {
             <Link to="/faq" className="text-base font-medium text-foreground hover:text-primary transition-colors">
               FAQ & Checklists
             </Link>
-            <Link to="/contact" className="text-base font-medium text-foreground hover:text-primary transition-colors">
+            <Link to="/#contact" className="text-base font-medium text-foreground hover:text-primary transition-colors">
               Contact
             </Link>
             <a 
@@ -34,7 +34,7 @@ const Header = () => {
               <span>0410 043 321</span>
             </a>
             <Button variant="default" className="text-base" asChild>
-              <Link to="/booking">Book My Clean</Link>
+              <Link to="/#contact">Contact Us</Link>
             </Button>
           </nav>
 
@@ -48,7 +48,7 @@ const Header = () => {
               <span>0410 043 321</span>
             </a>
             <Button variant="default" size="sm" className="text-sm" asChild>
-              <Link to="/booking">Book My Clean</Link>
+              <Link to="/#contact">Contact Us</Link>
             </Button>
           </div>
 
@@ -62,7 +62,7 @@ const Header = () => {
               <span>0410 043 321</span>
             </a>
             <Button variant="default" size="sm" className="text-xs px-3 py-2" asChild>
-              <Link to="/booking">Book My Clean</Link>
+              <Link to="/#contact">Contact Us</Link>
             </Button>
           </div>
 
@@ -91,7 +91,7 @@ const Header = () => {
               FAQ & Checklists
             </Link>
             <Link 
-              to="/contact" 
+              to="/#contact" 
               className="block text-base text-foreground hover:text-primary transition-colors"
               onClick={() => setIsMobileMenuOpen(false)}
             >

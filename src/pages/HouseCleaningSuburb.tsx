@@ -17,10 +17,10 @@ const HouseCleaningSuburb = () => {
   }
 
   // SEO metadata
-  const pageTitle = `House Cleaning - ${suburbName}, NSW | TidyStar Cleaning`;
-  const pageDescription = `House cleaning in ${suburbName} made easy with TidyStar Cleaning. Regular cleaning, end of lease cleaning & deep cleaning are available. Book Now.`;
+  const pageTitle = `House Cleaning - ${suburbName}, NSW | Clean2Go`;
+  const pageDescription = `Cleaning services in ${suburbName} made easy with Clean2Go. End of lease cleaning, commercial cleaning, and high pressure cleaning available. Contact us for a quote.`;
   const canonicalUrl = `https://tidystarcleaning.com.au/house-cleaning/${suburbSlug}/`;
-  const keywords = `house cleaning ${suburbName}, home cleaning ${suburbName}, domestic cleaning ${suburbName}, cleaning services ${suburbName}, professional cleaners ${suburbName}, TidyStar ${suburbName}`;
+  const keywords = `house cleaning ${suburbName}, home cleaning ${suburbName}, domestic cleaning ${suburbName}, cleaning services ${suburbName}, professional cleaners ${suburbName}, Clean2Go ${suburbName}`;
 
   return (
     <>

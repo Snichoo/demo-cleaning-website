@@ -17,8 +17,8 @@ const BondCleaningSuburb = () => {
   }
 
   // SEO metadata for bond cleaning
-  const pageTitle = `Bond Cleaning - ${suburbName}, NSW | TidyStar Cleaning`;
-  const pageDescription = `Professional bond cleaning in ${suburbName} with 100% bond back guarantee. End of lease cleaning experts serving ${suburbName}. Book online for instant quote.`;
+  const pageTitle = `Bond Cleaning - ${suburbName}, NSW | Clean2Go`;
+  const pageDescription = `Professional bond cleaning in ${suburbName} with 100% bond back guarantee. End of lease cleaning experts serving ${suburbName}. Contact us for a quote.`;
   const canonicalUrl = `https://tidystarcleaning.com.au/bond-cleaning/${suburbSlug}/`;
   const keywords = `bond cleaning ${suburbName}, end of lease cleaning ${suburbName}, vacate cleaning ${suburbName}, move out cleaning ${suburbName}, rental cleaning ${suburbName}, bond back guarantee ${suburbName}`;
 

@@ -31,7 +31,7 @@ const QuoteSubmitted = () => {
                   <Link to="/">Return Home</Link>
                 </Button>
                 <Button asChild>
-                  <Link to="/booking">Book My Clean</Link>
+                  <Link to="/#contact">Send another enquiry</Link>
                 </Button>
               </div>
             </CardContent>

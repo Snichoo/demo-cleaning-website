@@ -9,13 +9,13 @@ const Footer = () => {
           <div className="space-y-4">
             <div className="flex items-center gap-2 mb-4">
               <img 
-                src="/lovable-uploads/Untitled%20design%20-%202025-10-01T000355.896.png" 
-                alt="TidyStar Cleaning" 
+                src="/icon.png" 
+                alt="Clean2Go" 
                 className="h-16 md:h-20 lg:h-20 w-auto"
               />
             </div>
             <p className="text-muted-foreground leading-relaxed">
-              Tidy Star Cleaning - Sydney's most trusted cleaning service with 100% satisfaction guarantee. Professional, reliable, and affordable home cleaning solutions across Sydney.
+              Clean2Go - Trusted cleaning services with a 100% satisfaction guarantee. Professional, reliable, and affordable cleaning solutions across Sydney.
             </p>
           </div>
 
@@ -45,7 +45,7 @@ const Footer = () => {
         <div className="border-t border-border pt-6">
           <div className="flex flex-col md:flex-row justify-center items-center gap-4">
             <p className="text-muted-foreground text-center">
-              © 2025 Tidy Star Cleaning (TidyStar Cleaning). All rights reserved. Sydney's premier house cleaning service.
+              © 2025 Clean2Go. All rights reserved.
             </p>
           </div>
         </div>

@@ -40,6 +40,20 @@ export default async function handler(req: any, res: any) {
       return res.status(500).json({ success: false, error: 'Missing RESEND_API_KEY on server' });
     }
     
+    const serviceTypeLabel =
+      formData.serviceType === "commercial"
+        ? "Commercial Cleaning"
+        : formData.serviceType === "highPressure"
+          ? "High Pressure Cleaning"
+          : formData.serviceType === "endOfLease"
+            ? "End of Lease Cleaning"
+            : (formData.serviceType || "Not specified");
+
+    const bedroomsText = formData.bedrooms || "N/A";
+    const bathroomsText = formData.bathrooms || "N/A";
+    const laundryText = formData.laundry || "N/A";
+    const levelsText = formData.levels || "N/A";
+
     // Format add-ons list
     const selectedAddons: string[] = [];
     if (formData.insideOven) selectedAddons.push("Inside Oven");
@@ -70,11 +84,11 @@ export default async function handler(req: any, res: any) {
       <p><strong>Phone:</strong> ${formData.mobile}</p>
       
       <h3>Service Details:</h3>
-      <p><strong>Service Type:</strong> ${formData.serviceType}</p>
-      <p><strong>Bedrooms:</strong> ${formData.bedrooms}</p>
-      <p><strong>Bathrooms:</strong> ${formData.bathrooms}</p>
-      <p><strong>Laundry:</strong> ${formData.laundry}</p>
-      <p><strong>Levels:</strong> ${formData.levels}</p>
+      <p><strong>Service Type:</strong> ${serviceTypeLabel}</p>
+      <p><strong>Bedrooms:</strong> ${bedroomsText}</p>
+      <p><strong>Bathrooms:</strong> ${bathroomsText}</p>
+      <p><strong>Laundry:</strong> ${laundryText}</p>
+      <p><strong>Levels:</strong> ${levelsText}</p>
       
       <h3>Add-ons:</h3>
       <p>${addonsText}</p>
@@ -88,6 +102,8 @@ export default async function handler(req: any, res: any) {
       <p>${formData.additionalInfo || 'None provided'}</p>
     `;
 
+    const isResidentialSized = formData.serviceType === "endOfLease";
+
     // Send email to customer
     const customerEmailHtml = `
       <h2>Thank you for your quote request!</h2>
@@ -96,8 +112,8 @@ export default async function handler(req: any, res: any) {
       <p>We've received your cleaning service quote request for your property in ${formData.suburb}. Our team will review your requirements and get back to you shortly with a personalised quote.</p>
       
       <h3>Your Request Summary:</h3>
-      <p><strong>Service Type:</strong> ${formData.serviceType}</p>
-      <p><strong>Property Size:</strong> ${formData.bedrooms} bedroom(s), ${formData.bathrooms} bathroom(s)</p>
+      <p><strong>Service Type:</strong> ${serviceTypeLabel}</p>
+      ${isResidentialSized ? `<p><strong>Property Size:</strong> ${bedroomsText} bedroom(s), ${bathroomsText} bathroom(s)</p>` : ``}
       <p><strong>Add-ons:</strong> ${addonsText}</p>
       <p><strong>Preferred Service Date:</strong> ${formData.serviceDate}</p>
       
@@ -106,22 +122,22 @@ export default async function handler(req: any, res: any) {
       <p>If you have any questions in the meantime, please don't hesitate to contact us.</p>
       
       <p>Best regards,<br>
-      TidyStar Cleaning Team</p>
+      Clean2Go Team</p>
     `;
 
     // Send emails using Resend
     const adminEmail = await resend.emails.send({
       // Use a Resend-provided domain to avoid domain verification issues
-      from: 'TidyStar Quotes <onboarding@resend.dev>',
+      from: 'Clean2Go Quotes <onboarding@resend.dev>',
       to: 'sam.s.nichols2@gmail.com',
       subject: `New Quote Request - ${formData.firstName} ${formData.lastName} - ${formData.suburb}`,
       html: adminEmailHtml,
     });
 
     const customerEmail = await resend.emails.send({
-      from: 'TidyStar Cleaning <onboarding@resend.dev>',
+      from: 'Clean2Go <onboarding@resend.dev>',
       to: formData.email,
-      subject: 'Your TidyStar Cleaning Quote Request',
+      subject: 'Your Clean2Go Quote Request',
       html: customerEmailHtml,
     });
 
