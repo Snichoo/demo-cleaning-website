@@ -112,14 +112,14 @@ export default async function handler(req: any, res: any) {
     // Send emails using Resend
     const adminEmail = await resend.emails.send({
       // Use a Resend-provided domain to avoid domain verification issues
-      from: 'TidyStar Quotes <onboarding@resend.dev>',
+      from: 'TidyStar Cleaning <contact@tidystarcleaning.com.au>',
       to: 'sam.s.nichols2@gmail.com',
       subject: `New Quote Request - ${formData.firstName} ${formData.lastName} - ${formData.suburb}`,
       html: adminEmailHtml,
     });
 
     const customerEmail = await resend.emails.send({
-      from: 'TidyStar Cleaning <onboarding@resend.dev>',
+      from: 'TidyStar Cleaning <contact@tidystarcleaning.com.au>',
       to: formData.email,
       subject: 'Your TidyStar Cleaning Quote Request',
       html: customerEmailHtml,

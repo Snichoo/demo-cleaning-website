@@ -1,5 +1,4 @@
-import React from "react";
-import { useForm, ValidationError } from '@formspree/react';
+import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -11,12 +10,48 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
 const ContactUs = () => {
-  const [state, handleSubmit] = useForm("myzjqlon");
+  const [submitting, setSubmitting] = useState(false);
+  const [succeeded, setSucceeded] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setSubmitting(true);
+    setError(null);
+
+    const form = e.currentTarget;
+    const formData = {
+      name: (form.elements.namedItem("name") as HTMLInputElement).value,
+      phone: (form.elements.namedItem("phone") as HTMLInputElement).value,
+      email: (form.elements.namedItem("email") as HTMLInputElement).value,
+      message: (form.elements.namedItem("message") as HTMLTextAreaElement).value,
+    };
+
+    try {
+      const res = await fetch("/api/send-contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await res.json();
+
+      if (res.ok && data.success) {
+        setSucceeded(true);
+      } else {
+        setError(data.error || "Something went wrong. Please try again.");
+      }
+    } catch {
+      setError("Failed to send message. Please try again or call us directly.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background to-muted/20 pt-20 sm:pt-24 lg:pt-28">
       <Header />
-      
+
       <main>
         <div className="container mx-auto px-4 py-12">
           <div className="max-w-6xl mx-auto">
@@ -31,8 +66,8 @@ const ContactUs = () => {
               <div className="flex items-center justify-center gap-3 text-2xl">
                 <div className="flex items-center gap-3 bg-primary/10 rounded-full px-6 py-3">
                   <Phone className="h-6 w-6 text-primary" />
-                  <a 
-                    href="tel:0410043321" 
+                  <a
+                    href="tel:0410043321"
                     className="font-bold text-primary hover:text-primary/80 transition-colors"
                   >
                     0410 043 321
@@ -79,9 +114,9 @@ const ContactUs = () => {
                         </div>
                       </div>
                     </div>
-                    
-                    <Button 
-                      asChild 
+
+                    <Button
+                      asChild
                       className="w-full bg-accent text-accent-foreground hover:bg-accent/90 font-bold text-lg py-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
                     >
                       <Link to="/booking">
@@ -98,16 +133,12 @@ const ContactUs = () => {
                     <div className="grid gap-4">
                       <div className="flex items-center gap-3">
                         <Phone className="h-5 w-5 text-primary" />
-                        <a 
-                          href="tel:0410043321" 
+                        <a
+                          href="tel:0410043321"
                           className="text-foreground font-medium hover:text-primary transition-colors"
                         >
                           0410 043 321
                         </a>
-                      </div>
-                      <div className="flex items-center gap-3">
-                        <Mail className="h-5 w-5 text-primary" />
-                        <span className="text-foreground font-medium">contact@tidystarcleaning.com.au</span>
                       </div>
                     </div>
                   </CardContent>
@@ -130,7 +161,7 @@ const ContactUs = () => {
                   </p>
                 </CardHeader>
                 <CardContent>
-                  {state.succeeded ? (
+                  {succeeded ? (
                     <div className="text-center py-8">
                       <CheckCircle className="h-16 w-16 text-green-500 mx-auto mb-4" />
                       <h3 className="text-2xl font-semibold text-green-700 mb-2">Thank you!</h3>
@@ -149,12 +180,6 @@ const ContactUs = () => {
                             className="mt-1 bg-background/50 border-input focus:border-primary focus:ring-primary/20"
                             placeholder="Your full name"
                           />
-                          <ValidationError 
-                            prefix="Name" 
-                            field="name"
-                            errors={state.errors}
-                            className="text-red-500 text-sm mt-1"
-                          />
                         </div>
                         <div>
                           <Label htmlFor="phone" className="text-sm font-medium text-foreground">Phone Number</Label>
@@ -164,12 +189,6 @@ const ContactUs = () => {
                             type="tel"
                             className="mt-1 bg-background/50 border-input focus:border-primary focus:ring-primary/20"
                             placeholder="0410 043 321"
-                          />
-                          <ValidationError 
-                            prefix="Phone" 
-                            field="phone"
-                            errors={state.errors}
-                            className="text-red-500 text-sm mt-1"
                           />
                         </div>
                       </div>
@@ -184,12 +203,6 @@ const ContactUs = () => {
                           className="mt-1 bg-background/50 border-input focus:border-primary focus:ring-primary/20"
                           placeholder="your.email@example.com"
                         />
-                        <ValidationError 
-                          prefix="Email" 
-                          field="email"
-                          errors={state.errors}
-                          className="text-red-500 text-sm mt-1"
-                        />
                       </div>
 
                       <div>
@@ -201,21 +214,19 @@ const ContactUs = () => {
                           className="mt-1 bg-background/50 border-input focus:border-primary focus:ring-primary/20 min-h-[120px] resize-none"
                           placeholder="Tell us about your cleaning needs or any questions you have..."
                         />
-                        <ValidationError 
-                          prefix="Message" 
-                          field="message"
-                          errors={state.errors}
-                          className="text-red-500 text-sm mt-1"
-                        />
                       </div>
 
-                      <Button 
-                        type="submit" 
-                        disabled={state.submitting}
+                      {error && (
+                        <p className="text-red-500 text-sm">{error}</p>
+                      )}
+
+                      <Button
+                        type="submit"
+                        disabled={submitting}
                         className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold py-3 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:transform-none"
                       >
                         <Mail className="mr-2 h-5 w-5" />
-                        {state.submitting ? "Sending..." : "Send Message"}
+                        {submitting ? "Sending..." : "Send Message"}
                       </Button>
                     </form>
                   )}

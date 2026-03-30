@@ -11,6 +11,47 @@ export default defineConfig(({ mode }) => {
     return {
       name: "dev-email-api",
       configureServer(server) {
+        // Contact form handler
+        server.middlewares.use("/api/send-contact", async (req, res) => {
+          res.setHeader("Access-Control-Allow-Origin", "*");
+          res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+          res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+          if (req.method === "OPTIONS") { res.statusCode = 200; res.end(); return; }
+          if (req.method !== "POST") { res.statusCode = 405; res.end(JSON.stringify({ message: "Method not allowed" })); return; }
+          try {
+            let body = "";
+            await new Promise<void>((resolve) => { req.on("data", (chunk) => (body += chunk)); req.on("end", () => resolve()); });
+            const data = JSON.parse(body || "{}");
+            const { Resend } = await import("resend");
+            const resendKey = env.RESEND_API_KEY || env.RESEND_KEY || process.env.RESEND_API_KEY || process.env.RESEND_KEY;
+            if (!resendKey) { res.statusCode = 500; res.end(JSON.stringify({ success: false, error: "Missing RESEND_API_KEY in .env" })); return; }
+            const resend = new Resend(resendKey);
+
+            await resend.emails.send({
+              from: 'TidyStar Cleaning <contact@tidystarcleaning.com.au>',
+              to: 'sam.s.nichols2@gmail.com',
+              replyTo: data.email,
+              subject: `New Contact Message - ${data.name}`,
+              html: `<h2>New Contact Form Message</h2><p><strong>Name:</strong> ${data.name}</p><p><strong>Email:</strong> ${data.email}</p><p><strong>Phone:</strong> ${data.phone || 'Not provided'}</p><h3>Message:</h3><p>${data.message}</p>`,
+            });
+
+            await resend.emails.send({
+              from: 'TidyStar Cleaning <contact@tidystarcleaning.com.au>',
+              to: data.email,
+              subject: 'We received your message - TidyStar Cleaning',
+              html: `<h2>Thanks for reaching out!</h2><p>Hi ${data.name},</p><p>We've received your message and will get back to you as soon as possible.</p><p>Best regards,<br>TidyStar Cleaning Team</p>`,
+            });
+
+            res.statusCode = 200;
+            res.setHeader("Content-Type", "application/json");
+            res.end(JSON.stringify({ success: true }));
+          } catch (err: any) {
+            res.statusCode = 500;
+            res.end(JSON.stringify({ success: false, error: err?.message || 'Failed' }));
+          }
+        });
+
+        // Quote form handler
         server.middlewares.use("/api/send-quote", async (req, res) => {
           res.setHeader("Access-Control-Allow-Origin", "*");
           res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
@@ -81,7 +122,7 @@ export default defineConfig(({ mode }) => {
             }
 
             const adminEmail = await resend.emails.send({
-              from: 'TidyStar Quotes <onboarding@resend.dev>',
+              from: 'TidyStar Cleaning <contact@tidystarcleaning.com.au>',
               to: 'sam.s.nichols2@gmail.com',
               subject: `New Quote Request - ${data.firstName} ${data.lastName} - ${data.suburb}`,
               html: adminEmailHtml,
@@ -95,7 +136,7 @@ export default defineConfig(({ mode }) => {
             `;
 
             await resend.emails.send({
-              from: 'TidyStar Cleaning <onboarding@resend.dev>',
+              from: 'TidyStar Cleaning <contact@tidystarcleaning.com.au>',
               to: data.email,
               subject: 'Your TidyStar Cleaning Quote Request',
               html: customerEmailHtml,

@@ -8,11 +8,15 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Star, Check, X, Plus } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import HeroQuoteForm from "@/components/HeroQuoteForm";
+
+// Import videos
+import heroVideo1 from "@/assets/6496242-uhd_3840_2160_30fps.mp4";
+import heroVideo2 from "@/assets/6197071-uhd_3840_2160_25fps.mp4";
 
 // Import images
 import heroImage from "/lovable-uploads/f95aaec9-9081-472d-8441-55ad3aa6ff51.png";
@@ -36,6 +40,33 @@ interface IndexProps {
 
 const Index = ({ suburbName = "Sydney" }: IndexProps = {}) => {
   const [activeTab, setActiveTab] = useState("standard");
+  const [activeVideo, setActiveVideo] = useState(0);
+  const video1Ref = useRef<HTMLVideoElement>(null);
+  const video2Ref = useRef<HTMLVideoElement>(null);
+
+  const playNextVideo = useCallback(() => {
+    setActiveVideo((prev) => {
+      const next = prev === 0 ? 1 : 0;
+      const nextVideo = next === 0 ? video1Ref.current : video2Ref.current;
+      if (nextVideo) {
+        nextVideo.currentTime = 0;
+        nextVideo.play();
+      }
+      const duration = next === 0 ? 5000 : 4000;
+      setTimeout(() => playNextVideo(), duration);
+      return next;
+    });
+  }, []);
+
+  useEffect(() => {
+    const v1 = video1Ref.current;
+    if (v1) {
+      v1.currentTime = 0;
+      v1.play();
+      const timer = setTimeout(() => playNextVideo(), 5000);
+      return () => clearTimeout(timer);
+    }
+  }, [playNextVideo]);
 
   const reviews = [
     { 
@@ -135,11 +166,27 @@ const Index = ({ suburbName = "Sydney" }: IndexProps = {}) => {
       <Header />
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-primary via-primary/90 to-accent">
-        <div className="absolute inset-0 opacity-20">
-          <div className="absolute inset-0 bg-foreground/5" style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
-          }}></div>
+      <section className="relative overflow-hidden bg-primary">
+        {/* Background Videos */}
+        <div className="absolute inset-0">
+          <video
+            ref={video1Ref}
+            src={heroVideo1}
+            muted
+            playsInline
+            className="absolute w-full h-full object-cover"
+            style={{ opacity: activeVideo === 0 ? 1 : 0, transition: 'opacity 0.8s ease-in-out' }}
+          />
+          <video
+            ref={video2Ref}
+            src={heroVideo2}
+            muted
+            playsInline
+            className="absolute w-full h-full object-cover object-bottom"
+            style={{ opacity: activeVideo === 1 ? 1 : 0, transition: 'opacity 0.8s ease-in-out' }}
+          />
+          {/* Dark overlay for text readability */}
+          <div className="absolute inset-0 bg-primary/60"></div>
         </div>
         
         <div className="container mx-auto px-4 py-12 sm:py-16 lg:py-32 relative overflow-x-hidden">
