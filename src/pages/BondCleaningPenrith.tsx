@@ -17,7 +17,7 @@ const BondCleaningPenrith = () => {
         canonicalUrl={canonicalUrl}
         keywords={keywords}
       />
-      <Index suburbName={suburbName} />
+      <Index suburbName={suburbName} bookingLink="#quote-form" bookingText="Get Instant Quote" />
     </>
   );
 };

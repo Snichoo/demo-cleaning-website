@@ -207,7 +207,7 @@ const Index = ({ suburbName = "Sydney", bookingLink = "/booking", bookingText = 
           <img
             src={heroBgImage}
             alt=""
-            className="absolute w-full h-full object-cover object-top sm:object-center"
+            className="absolute w-full h-full object-cover object-top sm:object-[center_15%]"
           />
           {/* Subtle dark gradient for text readability */}
           <div className="absolute inset-0 bg-black/50 sm:bg-transparent sm:bg-gradient-to-r sm:from-black/60 sm:via-black/40 sm:to-transparent"></div>
@@ -227,7 +227,7 @@ const Index = ({ suburbName = "Sydney", bookingLink = "/booking", bookingText = 
               </div>
 
               <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-none uppercase" style={{ fontFamily: "'Oswald', sans-serif" }}>
-                SYDNEY'S MOST RELIABLE CLEANING SPECIALISTS. ON TIME, EVERY TIME
+                SYDNEY'S MOST RELIABLE CLEANING SPECIALISTS. <br className="hidden lg:block" />ON TIME, EVERY TIME
               </h1>
 
               {/* Trust indicators with green checkmarks */}
