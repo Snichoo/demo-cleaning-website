@@ -380,80 +380,66 @@ const Index = ({ suburbName = "Sydney", bookingLink = "/booking", bookingText = 
         </div>
       </section>
 
-      {/* Fed Up / Why Choose Us Section */}
+      {/* What Makes Us Different - Comparison Table Section */}
       <section className="py-12 sm:py-16 bg-white">
-        <div className="container mx-auto px-4 max-w-3xl">
-          <p className="text-lg sm:text-xl text-foreground mb-6">Fed up with cleaning services who:</p>
+        <div className="container mx-auto px-4 max-w-xl sm:max-w-2xl">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-center text-foreground mb-10 uppercase tracking-wide" style={{ fontFamily: "'Oswald', sans-serif" }}>
+            What Makes Us <em className="text-accent">Different?</em>
+          </h2>
 
-          <div className="space-y-3 mb-8">
-            <div className="flex items-center gap-3">
-              <span className="text-lg flex-shrink-0">❌</span>
-              <p className="font-bold text-base sm:text-lg">Cancel last minute or don't show up?</p>
+          <div className="rounded-2xl overflow-hidden shadow-xl border border-gray-200">
+            {/* Table Header */}
+            <div className="grid grid-cols-[1fr_100px_100px] sm:grid-cols-[1fr_120px_120px] bg-gray-50">
+              <div className="p-4 sm:p-5 flex items-end border-b border-gray-200">
+                <p className="text-foreground font-bold text-base sm:text-lg">Benefits</p>
+              </div>
+              <div className="p-3 sm:p-4 text-center bg-accent -mt-1 rounded-t-2xl shadow-lg relative z-10">
+                <p className="text-white font-bold text-sm sm:text-base leading-tight">TidyStar<br />Cleaning</p>
+              </div>
+              <div className="p-3 sm:p-4 text-center flex items-end justify-center border-b border-gray-200">
+                <p className="text-muted-foreground font-semibold text-xs sm:text-sm leading-tight">Standard<br />Cleaning<br />Companies</p>
+              </div>
             </div>
-            <div className="flex items-center gap-3">
-              <span className="text-lg flex-shrink-0">❌</span>
-              <p className="font-bold text-base sm:text-lg">Rush through the job and miss the details?</p>
-            </div>
-            <div className="flex items-center gap-3">
-              <span className="text-lg flex-shrink-0">❌</span>
-              <p className="font-bold text-base sm:text-lg">Hit you with hidden fees after the clean?</p>
-            </div>
-            <div className="flex items-center gap-3">
-              <span className="text-lg flex-shrink-0">❌</span>
-              <p className="font-bold text-base sm:text-lg">Send a different cleaner every time?</p>
-            </div>
-            <div className="flex items-center gap-3">
-              <span className="text-lg flex-shrink-0">❌</span>
-              <p className="font-bold text-base sm:text-lg">Won't come back to fix missed spots?</p>
-            </div>
-            <div className="flex items-center gap-3">
-              <span className="text-lg flex-shrink-0">❌</span>
-              <p className="font-bold text-base sm:text-lg">Make you worry about theft or security?</p>
-            </div>
-            <div className="flex items-center gap-3">
-              <span className="text-lg flex-shrink-0">❌</span>
-              <p className="font-bold text-base sm:text-lg">Expect you to supply equipment and products?</p>
+
+            {/* Table Rows */}
+            {[
+              { benefit: "All Equipment & Products Supplied", competitor: true },
+              { benefit: "Trusted & Vetted Cleaners", competitor: false },
+              { benefit: "Zero Theft or Security Issues in 50,000+ Cleans", competitor: false },
+              { benefit: "Same Trusted Cleaner Every Time", competitor: false },
+              { benefit: "No Hidden Fees, Transparent Pricing", competitor: false },
+              { benefit: "Free Re-Clean Guarantee", competitor: false },
+            ].map((row, i) => (
+              <div key={i} className={`grid grid-cols-[1fr_100px_100px] sm:grid-cols-[1fr_120px_120px] ${i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}`}>
+                <div className="p-4 sm:p-5 border-t border-gray-200 flex items-center">
+                  <p className="text-foreground font-medium text-sm sm:text-base">{row.benefit}</p>
+                </div>
+                <div className="bg-accent/10 flex justify-center items-center p-3 sm:p-4 border-t border-accent/20">
+                  <span className="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-accent/20 border-2 border-accent flex items-center justify-center">
+                    <Check className="w-5 h-5 sm:w-6 sm:h-6 text-accent" strokeWidth={3} />
+                  </span>
+                </div>
+                <div className="flex justify-center items-center p-3 sm:p-4 border-t border-gray-200">
+                  {row.competitor ? (
+                    <span className="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-gray-100 border-2 border-gray-300 flex items-center justify-center">
+                      <Check className="w-5 h-5 sm:w-6 sm:h-6 text-gray-400" strokeWidth={3} />
+                    </span>
+                  ) : (
+                    <X className="w-8 h-8 sm:w-9 sm:h-9 text-gray-300" strokeWidth={2.5} />
+                  )}
+                </div>
+              </div>
+            ))}
+
+            {/* Bottom rounded cap for the accent column */}
+            <div className="grid grid-cols-[1fr_100px_100px] sm:grid-cols-[1fr_120px_120px]">
+              <div></div>
+              <div className="bg-accent h-3 rounded-b-2xl shadow-lg relative z-10"></div>
+              <div></div>
             </div>
           </div>
 
-          <p className="text-lg sm:text-xl text-foreground mb-6">When you choose TidyStar, you get:</p>
-
-          <div className="space-y-3 mb-10">
-            <div className="flex items-start gap-3">
-              <span className="text-lg flex-shrink-0">✅</span>
-              <p className="text-base sm:text-lg"><span className="font-bold">Not one theft or security issue</span> in 50,000+ cleans</p>
-            </div>
-            <div className="flex items-start gap-3">
-              <span className="text-lg flex-shrink-0">✅</span>
-              <p className="text-base sm:text-lg"><span className="font-bold">Every cleaner passes our 5-step vetting process</span> - police check, ID verification, reference checks, in-person interview, and a supervised trial clean before they ever step into your home</p>
-            </div>
-            <div className="flex items-start gap-3">
-              <span className="text-lg flex-shrink-0">✅</span>
-              <p className="text-base sm:text-lg"><span className="font-bold">Every cleaner personally interviewed</span> and reference-checked</p>
-            </div>
-            <div className="flex items-start gap-3">
-              <span className="text-lg flex-shrink-0">✅</span>
-              <p className="text-base sm:text-lg"><span className="font-bold">Same trusted cleaner every time</span> - They know your home and preferences</p>
-            </div>
-            <div className="flex items-start gap-3">
-              <span className="text-lg flex-shrink-0">✅</span>
-              <p className="text-base sm:text-lg"><span className="font-bold">Free re-clean guarantee</span> - Not happy? We come back and fix it, no charge</p>
-            </div>
-            <div className="flex items-start gap-3">
-              <span className="text-lg flex-shrink-0">✅</span>
-              <p className="text-base sm:text-lg"><span className="font-bold">Our cleaners are paid above industry standard</span> - because well-paid cleaners take real pride in their work and treat your home like their own</p>
-            </div>
-            <div className="flex items-start gap-3">
-              <span className="text-lg flex-shrink-0">✅</span>
-              <p className="text-base sm:text-lg"><span className="font-bold">Everything supplied</span> - We bring all equipment and products</p>
-            </div>
-          </div>
-
-          <p className="text-base sm:text-lg text-foreground mb-8">
-            Ready to see the difference a proper clean makes? It's just one phone call away. Over 40 years. Hundreds of homes. Thousands of happy customers. One promise: Your home will be spotless, on time, every time.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4">
+          <div className="flex flex-col sm:flex-row gap-4 mt-10 justify-center">
             <a
               href="tel:0410043321"
               className="w-full sm:w-auto inline-flex items-center justify-center bg-accent hover:bg-accent/90 text-black font-bold text-lg sm:text-xl uppercase tracking-wide px-8 py-4 rounded-lg shadow-lg transition-colors"
