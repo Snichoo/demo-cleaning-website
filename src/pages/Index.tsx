@@ -19,7 +19,7 @@ import Footer from "@/components/Footer";
 import HeroQuoteForm from "@/components/HeroQuoteForm";
 
 // Import images
-import heroBgImage from "@/assets/Generated Image March 31, 2026 - 1_05PM.jpg";
+import heroBgImage from "@/assets/Generated Image April 01, 2026 - 1_25AM.jpg";
 import heroImage from "/lovable-uploads/f95aaec9-9081-472d-8441-55ad3aa6ff51.png";
 import ba1b from "@/assets/before and after/1b.png";
 import ba1a from "@/assets/before and after/1a.png";
@@ -207,7 +207,7 @@ const Index = ({ suburbName = "Sydney", bookingLink = "/booking", bookingText = 
           <img
             src={heroBgImage}
             alt=""
-            className="absolute w-full h-full object-cover object-top sm:object-[center_15%]"
+            className="absolute w-full h-full object-cover object-[center_0%] sm:object-[center_0%]"
           />
           {/* Subtle dark gradient for text readability */}
           <div className="absolute inset-0 bg-black/50 sm:bg-transparent sm:bg-gradient-to-r sm:from-black/60 sm:via-black/40 sm:to-transparent"></div>
