@@ -15,6 +15,7 @@ import QuoteSubmitted from "./pages/QuoteSubmitted";
 import HouseCleaningSuburb from "./pages/HouseCleaningSuburb";
 import BondCleaningSuburb from "./pages/BondCleaningSuburb";
 import BondCleaningPenrith from "./pages/BondCleaningPenrith";
+import SocialLanding from "./pages/SocialLanding";
 
 const queryClient = new QueryClient();
 
@@ -43,6 +44,7 @@ const App = () => (
           <Route path="/payment-success" element={<PaymentSuccess />} />
           <Route path="/booking-success" element={<BookingSuccess />} />
           <Route path="/quote-submitted" element={<QuoteSubmitted />} />
+          <Route path="/social" element={<SocialLanding />} />
           {/* Dynamic suburb pages */}
           <Route path="/house-cleaning/:suburb" element={<HouseCleaningSuburb />} />
           <Route path="/bond-cleaning/:suburb" element={<BondCleaningSuburb />} />
