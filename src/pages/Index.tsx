@@ -227,7 +227,7 @@ const Index = ({ suburbName = "Sydney", bookingLink = "/booking", bookingText = 
               </div>
 
               <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-none uppercase" style={{ fontFamily: "'Oswald', sans-serif" }}>
-                SYDNEY'S MOST RELIABLE CLEANING SPECIALISTS. <br className="hidden lg:block" />ON TIME, EVERY TIME
+                THE MOST RELIABLE CLEANERS IN <span className="text-accent">{suburbName.toUpperCase()}</span>. <br />ON TIME, EVERY TIME
               </h1>
 
               {/* Trust indicators with green checkmarks */}
@@ -256,10 +256,10 @@ const Index = ({ suburbName = "Sydney", bookingLink = "/booking", bookingText = 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 justify-center lg:justify-start w-full sm:w-auto">
                 <a
                   href="tel:0410043321"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-gray-100 text-gray-800 font-bold text-xl sm:text-lg uppercase tracking-wide px-6 py-5 sm:pl-6 sm:pr-2 sm:py-2 rounded-full shadow-lg transition-colors"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-gray-100 text-gray-800 font-bold text-xl sm:text-xl uppercase tracking-wide px-6 py-5 sm:pl-8 sm:pr-3 sm:py-3 rounded-full shadow-lg transition-colors"
                   style={{ fontFamily: "'Oswald', sans-serif" }}
                 >
-                  CALL NOW: 0410 043 321
+                  CALL NOW 0410 043 321
                   <span className="flex items-center justify-center w-11 h-11 sm:w-10 sm:h-10 bg-accent rounded-full">
                     <Phone className="w-5 h-5 text-white" />
                   </span>
@@ -267,7 +267,7 @@ const Index = ({ suburbName = "Sydney", bookingLink = "/booking", bookingText = 
                 <a
                   href="#quote-form"
                   onClick={(e) => { e.preventDefault(); openQuote(); }}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent/90 text-black font-bold text-xl sm:text-lg uppercase tracking-wide px-6 py-5 sm:pl-6 sm:pr-2 sm:py-2 rounded-full shadow-lg transition-colors"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent/90 text-black font-bold text-xl sm:text-xl uppercase tracking-wide px-6 py-5 sm:pl-8 sm:pr-3 sm:py-3 rounded-full shadow-lg transition-colors"
                   style={{ fontFamily: "'Oswald', sans-serif" }}
                 >
                   GET FREE QUOTE
@@ -425,7 +425,7 @@ const Index = ({ suburbName = "Sydney", bookingLink = "/booking", bookingText = 
             </div>
             <div className="flex items-start gap-3">
               <span className="text-lg flex-shrink-0">✅</span>
-              <p className="text-base sm:text-lg"><span className="font-bold">5-step vetting:</span> police check, ID, references, interview, trial</p>
+              <p className="text-base sm:text-lg"><span className="font-bold">Every cleaner passes our 5-step vetting process</span> - police check, ID verification, reference checks, in-person interview, and a supervised trial clean before they ever step into your home</p>
             </div>
             <div className="flex items-start gap-3">
               <span className="text-lg flex-shrink-0">✅</span>
@@ -441,7 +441,7 @@ const Index = ({ suburbName = "Sydney", bookingLink = "/booking", bookingText = 
             </div>
             <div className="flex items-start gap-3">
               <span className="text-lg flex-shrink-0">✅</span>
-              <p className="text-base sm:text-lg"><span className="font-bold">Paid above industry standard</span> so they take pride in their work</p>
+              <p className="text-base sm:text-lg"><span className="font-bold">Our cleaners are paid above industry standard</span> - because well-paid cleaners take real pride in their work and treat your home like their own</p>
             </div>
             <div className="flex items-start gap-3">
               <span className="text-lg flex-shrink-0">✅</span>
@@ -690,6 +690,16 @@ const Index = ({ suburbName = "Sydney", bookingLink = "/booking", bookingText = 
                   </div>
                   <p className="text-muted-foreground ml-9">Unlike other services that send different cleaners each visit, we assign the same trusted team to your home so they know your preferences and deliver consistent results.</p>
                 </div>
+
+                <div>
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="w-6 h-6 rounded-full bg-accent flex items-center justify-center flex-shrink-0">
+                      <Check className="w-4 h-4 text-white" />
+                    </div>
+                    <h3 className="text-lg font-bold">Paid Above Industry Standard</h3>
+                  </div>
+                  <p className="text-muted-foreground ml-9">Our cleaners are paid above industry standard because well-paid cleaners take real pride in their work and treat your home like their own.</p>
+                </div>
               </div>
 
               <div className="text-center lg:text-left">
@@ -712,7 +722,7 @@ const Index = ({ suburbName = "Sydney", bookingLink = "/booking", bookingText = 
             Meet Our Cleaners
           </h2>
           <p className="text-center text-muted-foreground text-lg mb-12 max-w-2xl mx-auto">
-            The people behind every spotless home. Our cleaners are trained, vetted, and genuinely passionate about what they do.
+            The people behind every spotless home. Every cleaner passes our 5-step vetting process — police check, ID verification, reference checks, in-person interview, and a supervised trial clean. They're paid above industry standard because well-paid cleaners take real pride in their work.
           </p>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-5xl mx-auto">

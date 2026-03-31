@@ -13,6 +13,7 @@ interface FormData {
   email: string;
   phone: string;
   serviceType: string;
+  serviceDate: string;
   preferredCallTime: string;
 }
 
@@ -26,6 +27,7 @@ const HeroQuoteForm = () => {
     email: "",
     phone: "",
     serviceType: "",
+    serviceDate: "",
     preferredCallTime: "",
   });
 
@@ -60,6 +62,7 @@ const HeroQuoteForm = () => {
           email: formData.email,
           mobile: formData.phone,
           serviceType: formData.serviceType,
+          serviceDate: formData.serviceDate,
           preferredCallTime: formData.preferredCallTime,
         }),
       });
@@ -137,6 +140,17 @@ const HeroQuoteForm = () => {
                   <SelectItem value="endOfLease">End of Lease Cleaning</SelectItem>
                 </SelectContent>
               </Select>
+            </div>
+
+            <div>
+              <Label htmlFor="serviceDate">Date for Service</Label>
+              <Input
+                id="serviceDate"
+                type="date"
+                value={formData.serviceDate}
+                onChange={(e) => updateFormData("serviceDate", e.target.value)}
+                min={new Date().toISOString().split("T")[0]}
+              />
             </div>
 
             <div>
