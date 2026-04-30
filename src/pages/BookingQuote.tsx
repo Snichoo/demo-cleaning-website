@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect } from "react";
 import React from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -23,6 +23,7 @@ import Footer from "@/components/Footer";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { loadStripe } from "@stripe/stripe-js";
+import { reportClientError, reportStripeError } from "@/lib/error-reporter";
 import {
   Elements,
   PaymentElement,
@@ -46,66 +47,99 @@ const PaymentForm = ({ bookingData, onSuccess, onError, onBack, onCouponApply }:
   const [paymentRequest, setPaymentRequest] = useState<any>(null);
   const [localCouponCode, setLocalCouponCode] = useState("");
 
-  // Initialize Google Pay / Apple Pay
+  // Initialize Google Pay / Apple Pay (Setup-mode: $0.00 verification, no immediate charge).
   React.useEffect(() => {
     if (stripe) {
       const pr = stripe.paymentRequest({
         country: 'AU',
         currency: 'aud',
         total: {
-          label: 'Cleaning Service',
+          // Wallet APIs require a non-negative amount but we are only saving the
+          // card here. Show the quoted total so the user understands the
+          // booking value; the actual hold/capture happens later server-side.
+          label: 'Cleaning Service (card on file)',
           amount: bookingData.total_cents,
+          pending: true,
         },
         requestPayerName: true,
         requestPayerEmail: true,
       });
 
-      // Check if Google Pay is available
       pr.canMakePayment().then(result => {
-        if (result) {
-          setPaymentRequest(pr);
-        }
+        if (result) setPaymentRequest(pr);
+      });
+
+      pr.on('cancel', () => {
+        reportClientError({
+          stage: 'BookingQuote.wallet.cancel',
+          severity: 'info',
+          message: 'User cancelled wallet payment sheet',
+          email: bookingData?.email,
+        });
       });
 
       pr.on('paymentmethod', async (ev) => {
+        let booking_id: string | undefined;
         try {
-          // Process payment with Google Pay - always use create-payment for delayed charging
-          const functionName = 'create-payment';
-
-          const { data, error: invokeError } = await supabase.functions.invoke(functionName, {
-            body: { 
-              bookingData,
-              paymentMethodId: ev.paymentMethod.id
-            }
+          const setupResp = await supabase.functions.invoke('create-setup-intent', {
+            body: { bookingData },
           });
-
-          if (invokeError) {
+          if (setupResp.error || !setupResp.data?.clientSecret) {
             ev.complete('fail');
+            reportClientError({
+              stage: 'BookingQuote.wallet.create-setup-intent',
+              severity: 'error',
+              message: setupResp.error?.message || 'create-setup-intent returned no clientSecret',
+              email: bookingData?.email,
+              context: { invoke_error: setupResp.error ?? null, response_keys: Object.keys(setupResp.data ?? {}) },
+            });
+            onError('Could not start card setup. Please try again.');
+            return;
+          }
+          ({ booking_id } = setupResp.data);
+          const { clientSecret } = setupResp.data;
+
+          const { error: confirmError } = await stripe.confirmCardSetup(clientSecret, {
+            payment_method: ev.paymentMethod.id,
+          });
+          if (confirmError) {
+            ev.complete('fail');
+            reportStripeError('BookingQuote.wallet.confirmCardSetup', confirmError, {
+              severity: 'warning',
+              booking_id,
+              email: bookingData?.email,
+            });
+            onError(confirmError.message || 'Card setup failed');
+            return;
+          }
+          ev.complete('success');
+
+          const { data, error: invokeError } = await supabase.functions.invoke('create-payment', {
+            body: { booking_id },
+          });
+          if (invokeError) {
+            reportClientError({
+              stage: 'BookingQuote.wallet.create-payment',
+              severity: 'error',
+              message: invokeError.message || 'create-payment failed after wallet setup',
+              booking_id,
+              email: bookingData?.email,
+              context: { invoke_error: invokeError },
+            });
             throw invokeError;
           }
-
-          // For delayed payments, we don't need to confirm immediately
-          // The subscription will charge after the trial period
-          if (data?.status === "scheduled") {
-            ev.complete('success');
-            onSuccess(data);
-          } else if (data?.clientSecret) {
-            const { error: confirmError } = await stripe.confirmCardPayment(data.clientSecret);
-            
-            if (confirmError) {
-              ev.complete('fail');
-              onError(confirmError.message || "Payment failed");
-            } else {
-              ev.complete('success');
-              onSuccess(data);
-            }
-          } else {
-            ev.complete('fail');
-            throw new Error('Payment setup failed');
-          }
-        } catch (error) {
+          onSuccess({ ...data, booking_id });
+        } catch (error: any) {
           ev.complete('fail');
-          onError("Payment failed. Please try again.");
+          reportClientError({
+            stage: 'BookingQuote.wallet.unhandled',
+            severity: 'error',
+            message: error?.message ?? String(error),
+            booking_id,
+            email: bookingData?.email,
+            context: { error_name: error?.name, error_stack: String(error?.stack ?? '').slice(0, 800) },
+          });
+          onError('Payment setup failed. Please try again.');
         }
       });
     }
@@ -114,79 +148,115 @@ const PaymentForm = ({ bookingData, onSuccess, onError, onBack, onCouponApply }:
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
 
-    if (!stripe || !elements) {
-      return;
-    }
+    if (!stripe || !elements) return;
 
     setIsProcessing(true);
+    let booking_id: string | undefined;
 
     try {
-      // Submit the payment element to create payment method
+      // Validate the PaymentElement input.
       const { error: submitError } = await elements.submit();
       if (submitError) {
-        onError(submitError.message || "Payment failed");
+        reportStripeError('BookingQuote.elements.submit', submitError, {
+          severity: 'info',
+          email: bookingData?.email,
+        });
+        onError(submitError.message || 'Card details invalid');
         setIsProcessing(false);
         return;
       }
 
-      // Create payment method
-      const { error, paymentMethod } = await stripe.createPaymentMethod({
+      // 1) Server-side: create Stripe customer + SetupIntent + booking row in
+      //    `pending_card_save`. Persisting the booking BEFORE confirmSetup
+      //    means a 3DS redirect can never orphan us.
+      const setupResp = await supabase.functions.invoke('create-setup-intent', {
+        body: { bookingData },
+      });
+      if (setupResp.error || !setupResp.data?.clientSecret) {
+        reportClientError({
+          stage: 'BookingQuote.create-setup-intent',
+          severity: 'error',
+          message: setupResp.error?.message || 'create-setup-intent returned no clientSecret',
+          email: bookingData?.email,
+          context: { invoke_error: setupResp.error ?? null, response_keys: Object.keys(setupResp.data ?? {}) },
+        });
+        onError('Could not start card setup. Please try again.');
+        setIsProcessing(false);
+        return;
+      }
+      ({ booking_id } = setupResp.data);
+      const { clientSecret } = setupResp.data;
+
+      // 2) Confirm the SetupIntent client-side. No money moves; this just
+      //    validates and saves the card. If the bank requires 3DS, the user
+      //    is redirected to `return_url` — `/booking-success` reads
+      //    booking_id from the URL and calls create-payment to finalize.
+      const { error: confirmError } = await stripe.confirmSetup({
         elements,
-        params: {
-          billing_details: {
-            name: `${bookingData.first_name} ${bookingData.last_name}`,
-            email: bookingData.email,
-            address: {
-              line1: bookingData.street_address,
-              line2: bookingData.unit_number || '',
-              city: bookingData.suburb,
-              postal_code: bookingData.postcode,
-              state: bookingData.state,
-              country: 'AU', // Australia
+        clientSecret,
+        confirmParams: {
+          return_url: `${window.location.origin}/booking-success?booking_id=${booking_id}`,
+          payment_method_data: {
+            billing_details: {
+              name: `${bookingData.first_name} ${bookingData.last_name}`,
+              email: bookingData.email,
+              address: {
+                line1: bookingData.street_address,
+                line2: bookingData.unit_number || '',
+                city: bookingData.suburb,
+                postal_code: bookingData.postcode,
+                state: bookingData.state,
+                country: 'AU',
+              },
             },
           },
         },
+        redirect: 'if_required',
       });
 
-      if (error) {
-        onError(error.message || "Payment failed");
+      if (confirmError) {
+        reportStripeError('BookingQuote.confirmSetup', confirmError, {
+          // Card declines / 3DS-failures are user-visible "warnings"; pure
+          // validation issues are "info".
+          severity: confirmError.type === 'validation_error' ? 'info' : 'warning',
+          booking_id,
+          email: bookingData?.email,
+        });
+        onError(confirmError.message || 'Card setup failed');
         setIsProcessing(false);
         return;
       }
 
-      // Process payment - always use create-payment for delayed charging
-      const functionName = 'create-payment';
-
-      const { data, error: invokeError } = await supabase.functions.invoke(functionName, {
-        body: { 
-          bookingData,
-          paymentMethodId: paymentMethod.id
-        }
+      // 3) Synchronous (non-redirect) finalize. If we got here without being
+      //    redirected, finalize now. The 3DS-redirect path runs the same
+      //    finalize call from /booking-success — both paths are idempotent.
+      const { data, error: invokeError } = await supabase.functions.invoke('create-payment', {
+        body: { booking_id },
       });
-
       if (invokeError) {
+        reportClientError({
+          stage: 'BookingQuote.create-payment',
+          severity: 'error',
+          message: invokeError.message || 'create-payment finalize failed',
+          booking_id,
+          email: bookingData?.email,
+          context: { invoke_error: invokeError },
+        });
         throw invokeError;
       }
 
-      // For delayed payments, we don't need to confirm immediately
-      // The subscription will charge after the trial period
-      if (data?.status === "scheduled") {
-        onSuccess(data);
-      } else if (data?.clientSecret) {
-        const { error: confirmError } = await stripe.confirmCardPayment(data.clientSecret);
-        
-        if (confirmError) {
-          onError(confirmError.message || "Payment confirmation failed");
-        } else {
-          onSuccess(data);
-        }
-      } else {
-        throw new Error('Payment setup failed');
-      }
-
-    } catch (error) {
+      onSuccess({ ...data, booking_id });
+    } catch (error: any) {
       console.error('Payment error:', error);
-      onError("There was an error processing your payment. Please try again.");
+      reportClientError({
+        stage: 'BookingQuote.handleSubmit.unhandled',
+        severity: 'error',
+        message: error?.message ?? String(error),
+        booking_id,
+        email: bookingData?.email,
+        context: { error_name: error?.name, error_stack: String(error?.stack ?? '').slice(0, 800) },
+      });
+      onError('There was an error processing your booking. Please try again.');
     } finally {
       setIsProcessing(false);
     }
@@ -228,7 +298,7 @@ const PaymentForm = ({ bookingData, onSuccess, onError, onBack, onCouponApply }:
         <div className="mb-6">
           <h3 className="text-lg font-semibold mb-2">Your card information</h3>
           <p className="text-sm text-gray-600 mb-4">
-            Enter your card information below. You will only be charged the day after the service has been completed.
+            Enter your card information below. We'll place a <strong>hold on your card 2 days before</strong> the service (equal to the quoted amount), but <strong><u>you'll only be charged the day after the service has been completed</u></strong>. Cancel or change your booking for free anytime up to 24 hours in advance.
           </p>
         </div>
 
@@ -260,8 +330,8 @@ const PaymentForm = ({ bookingData, onSuccess, onError, onBack, onCouponApply }:
           {/* Terms and Privacy Policy */}
           <p className="text-sm text-gray-600 text-center">
             By clicking the Book Now button you are agreeing to our{" "}
-            <a href="#" className="text-blue-600 hover:underline">Terms of Service</a> and{" "}
-            <a href="#" className="text-blue-600 hover:underline">Privacy Policy</a>
+            <a href="#" className="text-primary hover:underline">Terms of Service</a> and{" "}
+            <a href="#" className="text-primary hover:underline">Privacy Policy</a>
           </p>
 
           <div className="flex gap-3 mt-6">
@@ -275,7 +345,7 @@ const PaymentForm = ({ bookingData, onSuccess, onError, onBack, onCouponApply }:
             <Button 
               type="submit" 
               disabled={!stripe || isProcessing}
-              className="flex-1 bg-accent text-accent-foreground hover:bg-accent/90 font-medium py-3 px-4 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex-1 bg-primary text-white hover:bg-primary/90 font-medium py-3 px-4 disabled:opacity-50 disabled:cursor-not-allowed"
               size="lg"
               id="book-now-button"
               aria-label="Book cleaning service now"
@@ -291,15 +361,27 @@ const PaymentForm = ({ bookingData, onSuccess, onError, onBack, onCouponApply }:
 
 const BookingQuote = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const prefill = (location.state as { prefill?: {
+    selectedService?: string;
+    selectedBedrooms?: number;
+    selectedBathrooms?: number;
+    selectedLaundries?: number;
+    selectedStoreys?: number;
+  } } | null)?.prefill;
   const { toast } = useToast();
-  const [selectedService, setSelectedService] = useState("");
-  const [selectedBedrooms, setSelectedBedrooms] = useState<number | null>(null);
-  const [selectedStoreys, setSelectedStoreys] = useState<number | null>(null);
-  const [selectedBathrooms, setSelectedBathrooms] = useState<number | null>(null);
-  const [selectedLaundries, setSelectedLaundries] = useState<number | null>(null);
+  const [selectedService, setSelectedService] = useState(prefill?.selectedService ?? "");
+  const [selectedBedrooms, setSelectedBedrooms] = useState<number | null>(prefill?.selectedBedrooms ?? null);
+  const [selectedStoreys, setSelectedStoreys] = useState<number | null>(prefill?.selectedStoreys ?? null);
+  const [selectedBathrooms, setSelectedBathrooms] = useState<number | null>(prefill?.selectedBathrooms ?? null);
+  const [selectedLaundries, setSelectedLaundries] = useState<number | null>(prefill?.selectedLaundries ?? null);
   const [showValidationErrors, setShowValidationErrors] = useState(false);
   const [showTestimonials, setShowTestimonials] = useState(false);
-  const [currentStep, setCurrentStep] = useState(1);
+  const [currentStep, setCurrentStep] = useState(() => {
+    if (!prefill?.selectedService) return 1;
+    if (prefill.selectedService === "Hourly Clean") return 3;
+    return 2;
+  });
   const [selectedExtras, setSelectedExtras] = useState<string[]>([]);
   const [extraQuantities, setExtraQuantities] = useState<Record<string, number>>({});
   const [selectedFrequency, setSelectedFrequency] = useState("");
@@ -339,7 +421,6 @@ const BookingQuote = () => {
     bondClean: "",
     notes: ""
   });
-  const [isProcessingPayment, setIsProcessingPayment] = useState(false);
   const [showMobileDetails, setShowMobileDetails] = useState(false);
   const [couponCode, setCouponCode] = useState("");
   const [couponDiscount, setCouponDiscount] = useState(0);
@@ -717,7 +798,14 @@ const BookingQuote = () => {
         setCurrentStep(2);
       }
     } else if (currentStep === 2) {
-      setCurrentStep(3);
+      // End of lease is always a one-off — skip the frequency step.
+      if (selectedService === "End of Lease/Bond Clean") {
+        setSelectedFrequency("One Time");
+        setSelectedFrequencyError(false);
+        setCurrentStep(4);
+      } else {
+        setCurrentStep(3);
+      }
     } else if (currentStep === 3) {
       if (!selectedFrequency) {
         setSelectedFrequencyError(true);
@@ -754,6 +842,34 @@ const BookingQuote = () => {
         });
         return;
       }
+
+      // Fire-and-forget lead notification email so we can follow up if they don't complete payment
+      try {
+        const extrasPayload = selectedExtras.map((name) => ({
+          name,
+          quantity: extraQuantities[name] ?? 1,
+        }));
+        void fetch("/api/send-lead", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            service: selectedService,
+            bedrooms: selectedBedrooms,
+            bathrooms: selectedBathrooms,
+            laundries: selectedLaundries,
+            storeys: selectedStoreys,
+            extras: extrasPayload,
+            frequency: selectedFrequency,
+            date: selectedDate ? selectedDate.toDateString() : "",
+            time: selectedTime,
+            isFlexible,
+            contact: contactInfo,
+            address,
+            additionalInfo,
+          }),
+        }).catch(() => { /* non-blocking */ });
+      } catch { /* non-blocking */ }
+
       setCurrentStep(5);
     }
   };
@@ -769,86 +885,14 @@ const BookingQuote = () => {
         setCurrentStep(2);
       }
     } else if (currentStep === 4) {
-      setCurrentStep(3);
+      // End of lease skipped step 3 going forward — skip it on the way back too.
+      if (selectedService === "End of Lease/Bond Clean") {
+        setCurrentStep(2);
+      } else {
+        setCurrentStep(3);
+      }
     } else if (currentStep === 5) {
       setCurrentStep(4);
-    }
-  };
-
-  const handlePayment = async () => {
-    if (isProcessingPayment) return;
-    
-    setIsProcessingPayment(true);
-
-    try {
-      const bookingData = {
-        service_type: selectedService,
-        bedrooms: selectedBedrooms,
-        bathrooms: selectedBathrooms,
-        laundries: selectedLaundries,
-        storeys: selectedStoreys,
-        extras: selectedExtras.map(extraId => {
-          const extra = extrasOptions.find(e => e.id === extraId);
-          const extraPrice = extrasPricing[extraId as keyof typeof extrasPricing] || 0;
-          return {
-            id: extraId,
-            name: extra?.name,
-            quantity: extraQuantities[extraId] || 1,
-            price: extraPrice
-          };
-        }),
-        frequency: selectedFrequency,
-        subtotal_cents: Math.round(pricing.subtotal * 100),
-        gst_cents: Math.round(pricing.gst * 100),
-        total_cents: pricing.totalCents,
-        discount_percentage: pricing.discountPercentage,
-        preferred_date: selectedDate?.toISOString().split('T')[0],
-        preferred_time: selectedTime,
-        is_flexible: isFlexible !== "no",
-        first_name: contactInfo.firstName,
-        last_name: contactInfo.lastName,
-        email: contactInfo.email,
-        mobile: contactInfo.mobile,
-        unit_number: address.unit,
-        street_address: address.street,
-        suburb: address.suburb,
-        postcode: address.postcode,
-        state: address.state,
-        entry_method: additionalInfo.entry,
-        parking_info: additionalInfo.parking,
-        pets_info: additionalInfo.pets,
-        bond_clean_info: additionalInfo.bondClean,
-        special_notes: additionalInfo.notes
-      };
-
-      // Decide between one-time payment or subscription
-      const isRecurring = selectedFrequency !== "One Time";
-      const functionName = isRecurring ? 'create-subscription' : 'create-payment';
-
-      const { data, error } = await supabase.functions.invoke(functionName, {
-        body: { bookingData }
-      });
-
-      if (error) {
-        throw error;
-      }
-
-      if (data?.url) {
-        // Open Stripe checkout in a new tab
-        window.open(data.url, '_blank');
-      } else {
-        throw new Error('No checkout URL received');
-      }
-
-    } catch (error) {
-      console.error('Payment error:', error);
-      toast({
-        title: "Payment Error",
-        description: "There was an error processing your payment. Please try again.",
-        variant: "destructive",
-      });
-    } finally {
-      setIsProcessingPayment(false);
     }
   };
 
@@ -1076,8 +1120,8 @@ const BookingQuote = () => {
                    </h1>
                    <p className="text-sm md:text-base text-gray-600 mb-2">
                      Complete steps 1 & 2 to create a quote. Then complete steps 3 & 4 to create your booking. Having trouble? Call us on{" "}
-                     <a href="tel:0410043321" className="text-primary hover:underline">
-                       0410 043 321
+                     <a href="tel:0414134081" className="text-blue-600 hover:underline">
+                       0414 134 081
                      </a>
                    </p>
                 </div>
@@ -1108,7 +1152,7 @@ const BookingQuote = () => {
                   {/* Step 1 Header */}
                   <div className="mb-8">
                     <div className="flex items-center mb-4">
-                      <Badge variant="default" className="mr-3 bg-primary text-primary-foreground whitespace-nowrap">Step 1</Badge>
+                      <Badge variant="default" className="mr-3 bg-primary text-white whitespace-nowrap">Step 1</Badge>
                       <h2 className="text-xl md:text-2xl lg:text-3xl font-semibold mb-2 sm:mb-0">General information</h2>
                     </div>
                   </div>
@@ -1127,7 +1171,7 @@ const BookingQuote = () => {
                       <p>Hourly Cleaning is best for partial cleaning services where the whole property does not need to be cleaned.</p>
                     </div>
                     <p className="text-sm sm:text-base text-gray-600 mb-3 sm:mb-4 leading-relaxed">
-                      Click to see our <Link to="/faq" className="text-primary hover:underline">Cleaning Checklists</Link>
+                      Click to see our <Link to="/faq" className="text-blue-600 hover:underline">Cleaning Checklists</Link>
                     </p>
                     
                     <div className="grid grid-cols-2 gap-4">
@@ -1147,12 +1191,12 @@ const BookingQuote = () => {
                           }`}
                         >
                            <div className="flex flex-col items-center text-center space-y-2">
-                             <img 
-                               src={service.icon} 
-                               alt={service.name} 
+                             <img
+                               src={service.icon}
+                               alt={service.name}
                                className={`w-16 h-16 transition-all ${
-                                 selectedService === service.name 
-                                   ? "brightness-0 invert" 
+                                 selectedService === service.name
+                                   ? "brightness-0 invert"
                                    : ""
                                }`}
                                loading="lazy"
@@ -1399,7 +1443,7 @@ const BookingQuote = () => {
                   {/* Next Button */}
                   <Button 
                     onClick={handleNext}
-                    className="w-full bg-accent text-accent-foreground hover:bg-accent/90 font-semibold text-lg py-3 mb-8"
+                    className="w-full bg-primary text-white hover:bg-primary/90 font-semibold text-lg py-3 mb-8"
                   >
                     Next
                   </Button>
@@ -1424,7 +1468,7 @@ const BookingQuote = () => {
                                       <h4 className="font-semibold text-gray-900">{testimonial.name}</h4>
                                       <p className="text-sm text-gray-600">{testimonial.suburb}</p>
                                     </div>
-                                    <div className="flex text-accent">
+                                    <div className="flex text-primary">
                                       {[...Array(testimonial.rating)].map((_, i) => (
                                         <Star key={i} className="w-4 h-4 fill-current" />
                                       ))}
@@ -1447,7 +1491,7 @@ const BookingQuote = () => {
                   {/* Step 2 Header */}
                   <div className="mb-8">
                     <div className="flex items-center mb-4">
-                      <Badge variant="default" className="mr-3 bg-primary text-primary-foreground whitespace-nowrap">Step 2</Badge>
+                      <Badge variant="default" className="mr-3 bg-primary text-white whitespace-nowrap">Step 2</Badge>
                       <h2 className="text-xl md:text-2xl lg:text-3xl font-semibold mb-2 sm:mb-0">Customise your service</h2>
                     </div>
                     {selectedService === "Deep Clean" ? (
@@ -1599,7 +1643,7 @@ const BookingQuote = () => {
                     </Button>
                     <Button 
                       onClick={handleNext}
-                      className="flex-1 bg-accent text-accent-foreground hover:bg-accent/90 font-semibold py-3"
+                      className="flex-1 bg-primary text-white hover:bg-primary/90 font-semibold py-3"
                     >
                       Next
                     </Button>
@@ -1612,7 +1656,7 @@ const BookingQuote = () => {
                   {/* Step 3 Header */}
                   <div className="mb-8">
                     <div className="flex items-center mb-4">
-                      <Badge variant="default" className="mr-3 bg-primary text-primary-foreground whitespace-nowrap">Step 3</Badge>
+                      <Badge variant="default" className="mr-3 bg-primary text-white whitespace-nowrap">Step 3</Badge>
                       <h2 className="text-xl md:text-2xl lg:text-3xl font-semibold">How often?</h2>
                     </div>
                      <p className="text-sm md:text-base text-gray-600 mb-2">
@@ -1627,7 +1671,7 @@ const BookingQuote = () => {
                   <div className="mb-8">
                     <div className="flex items-center mb-4">
                       <h3 className="text-2xl font-semibold">Recurring service</h3>
-                      <Badge className="ml-3 bg-accent text-accent-foreground flex items-center gap-1">
+                      <Badge className="ml-3 bg-primary text-white flex items-center gap-1">
                         <Crown className="w-4 h-4" />
                         Most popular
                       </Badge>
@@ -1654,7 +1698,7 @@ const BookingQuote = () => {
                           }`}
                         >
                           <span className="font-medium">{frequency.name}</span>
-                          <Badge className="bg-accent text-accent-foreground">{frequency.discount}</Badge>
+                          <Badge className="bg-primary text-white">{frequency.discount}</Badge>
                         </button>
                       ))}
                     </div>
@@ -1732,7 +1776,7 @@ const BookingQuote = () => {
                     </Button>
                     <Button 
                       onClick={handleNext}
-                      className="flex-1 bg-accent text-accent-foreground hover:bg-accent/90 font-semibold py-3"
+                      className="flex-1 bg-primary text-white hover:bg-primary/90 font-semibold py-3"
                     >
                       Next
                     </Button>
@@ -1745,7 +1789,7 @@ const BookingQuote = () => {
                   {/* Step 4 Header */}
                   <div className="mb-8">
                     <div className="flex items-center mb-4">
-                      <Badge variant="default" className="mr-3 bg-primary text-primary-foreground whitespace-nowrap">Step 4</Badge>
+                      <Badge variant="default" className="mr-3 bg-primary text-white whitespace-nowrap">Step 4</Badge>
                       <h2 className="text-xl md:text-2xl lg:text-3xl font-semibold">Order details</h2>
                     </div>
                      <p className="text-sm md:text-base text-gray-600">
@@ -2102,7 +2146,7 @@ const BookingQuote = () => {
                     </Button>
                     <Button 
                       onClick={handleNext}
-                      className="flex-1 bg-accent text-accent-foreground hover:bg-accent/90 font-semibold py-3"
+                      className="flex-1 bg-primary text-white hover:bg-primary/90 font-semibold py-3"
                     >
                       Next
                     </Button>
@@ -2115,16 +2159,15 @@ const BookingQuote = () => {
                   {/* Step 5 Header */}
                   <div className="mb-8">
                     <div className="flex items-center mb-4">
-                      <Badge variant="default" className="mr-3 bg-primary text-primary-foreground whitespace-nowrap">Step 5</Badge>
+                      <Badge variant="default" className="mr-3 bg-primary text-white whitespace-nowrap">Step 5</Badge>
                       <h2 className="text-3xl font-semibold">Payment Details</h2>
                     </div>
                   </div>
 
-                   <Elements 
+                   <Elements
                     stripe={stripePromise}
                     options={{
-                      mode: selectedFrequency !== "One Time" ? 'setup' : 'payment',
-                      ...(selectedFrequency === "One Time" && { amount: pricing.totalCents }),
+                      mode: 'setup',
                       currency: 'aud',
                       paymentMethodCreation: 'manual',
                       appearance: {

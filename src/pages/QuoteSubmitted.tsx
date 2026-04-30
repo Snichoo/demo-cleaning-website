@@ -30,9 +30,9 @@ const QuoteSubmitted = () => {
                   Want to talk sooner?
                 </p>
                 <Button asChild>
-                  <a href="tel:0410043321" className="inline-flex items-center gap-2">
+                  <a href="tel:0414134081" className="inline-flex items-center gap-2">
                     <Phone className="w-4 h-4" />
-                    Call Us Now - 0410 043 321
+                    Call Us Now - 0414 134 081
                   </a>
                 </Button>
               </div>

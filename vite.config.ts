@@ -51,6 +51,85 @@ export default defineConfig(({ mode }) => {
           }
         });
 
+        // Booking lead handler (fires at end of step 4)
+        server.middlewares.use("/api/send-lead", async (req, res) => {
+          res.setHeader("Access-Control-Allow-Origin", "*");
+          res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+          res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+          if (req.method === "OPTIONS") { res.statusCode = 200; res.end(); return; }
+          if (req.method !== "POST") { res.statusCode = 405; res.end(JSON.stringify({ message: "Method not allowed" })); return; }
+          try {
+            let body = "";
+            await new Promise<void>((resolve) => { req.on("data", (chunk) => (body += chunk)); req.on("end", () => resolve()); });
+            const data = JSON.parse(body || "{}");
+            const { Resend } = await import("resend");
+            const resendKey = env.RESEND_API_KEY || env.RESEND_KEY || process.env.RESEND_API_KEY || process.env.RESEND_KEY;
+            if (!resendKey) { res.statusCode = 500; res.end(JSON.stringify({ success: false, error: "Missing RESEND_API_KEY in .env" })); return; }
+            const resend = new Resend(resendKey);
+
+            const esc = (v: any) => v === null || v === undefined ? '' : String(v)
+              .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+              .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+            const row = (label: string, value: any) => {
+              const display = value === null || value === undefined || value === '' ? 'Not provided' : esc(value);
+              return `<p style="margin:4px 0;"><strong>${esc(label)}:</strong> ${display}</p>`;
+            };
+
+            const contact = data.contact || {};
+            const address = data.address || {};
+            const additionalInfo = data.additionalInfo || {};
+            const fullName = `${contact.firstName || ''} ${contact.lastName || ''}`.trim() || 'Unknown';
+            const fullAddress = [address.unit, address.street, address.suburb, address.state, address.postcode].filter(Boolean).join(', ');
+            const extrasList = Array.isArray(data.extras) && data.extras.length
+              ? data.extras.map((e: any) => typeof e === 'string' ? e : (e?.name ? `${e.name}${e.quantity && e.quantity > 1 ? ` x${e.quantity}` : ''}` : '')).filter(Boolean).join(', ')
+              : 'None';
+
+            const html = `
+              <h2>New Booking Lead (Step 4 completed)</h2>
+              <p>A customer filled out the booking form through step 4 but has not yet completed payment.</p>
+              <h3>Service Details</h3>
+              ${row('Service', data.service)}
+              ${row('Bedrooms / Hours', data.bedrooms)}
+              ${row('Bathrooms', data.bathrooms)}
+              ${row('Laundries', data.laundries)}
+              ${row('Storeys', data.storeys)}
+              ${row('Extras', extrasList)}
+              ${row('Frequency', data.frequency)}
+              <h3>Schedule</h3>
+              ${row('Date', data.date)}
+              ${row('Time', data.time)}
+              ${row('Flexible', data.isFlexible)}
+              <h3>Contact</h3>
+              ${row('Name', fullName)}
+              ${row('Email', contact.email)}
+              ${row('Mobile', contact.mobile)}
+              <h3>Address</h3>
+              ${row('Address', fullAddress)}
+              <h3>Additional Info</h3>
+              ${row('Entry', additionalInfo.entry)}
+              ${row('Parking', additionalInfo.parking)}
+              ${row('Pets', additionalInfo.pets)}
+              ${row('Bond clean info', additionalInfo.bondClean)}
+              ${row('Notes', additionalInfo.notes)}
+            `;
+
+            await resend.emails.send({
+              from: 'TidyStar Cleaning <contact@tidystarcleaning.com.au>',
+              to: 'sam@tidystarcleaning.com.au',
+              replyTo: contact.email || undefined,
+              subject: `New Booking Lead - ${fullName}${data.service ? ` (${data.service})` : ''}`,
+              html,
+            });
+
+            res.statusCode = 200;
+            res.setHeader("Content-Type", "application/json");
+            res.end(JSON.stringify({ success: true }));
+          } catch (err: any) {
+            res.statusCode = 500;
+            res.end(JSON.stringify({ success: false, error: err?.message || 'Failed' }));
+          }
+        });
+
         // Quote form handler
         server.middlewares.use("/api/send-quote", async (req, res) => {
           res.setHeader("Access-Control-Allow-Origin", "*");

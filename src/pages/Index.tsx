@@ -255,11 +255,11 @@ const Index = ({ suburbName = "Sydney", bookingLink = "/booking", bookingText = 
               {/* CTA row */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 justify-center lg:justify-start w-full sm:w-auto">
                 <a
-                  href="tel:0410043321"
+                  href="tel:0414134081"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-gray-100 text-gray-800 font-bold text-xl sm:text-xl uppercase tracking-wide px-6 py-5 sm:pl-8 sm:pr-3 sm:py-3 rounded-full shadow-lg transition-colors"
                   style={{ fontFamily: "'Oswald', sans-serif" }}
                 >
-                  CALL NOW 0410 043 321
+                  CALL NOW 0414 134 081
                   <span className="flex items-center justify-center w-11 h-11 sm:w-10 sm:h-10 bg-accent rounded-full">
                     <Phone className="w-5 h-5 text-white" />
                   </span>
@@ -441,11 +441,11 @@ const Index = ({ suburbName = "Sydney", bookingLink = "/booking", bookingText = 
 
           <div className="flex flex-col sm:flex-row gap-4 mt-10 justify-center">
             <a
-              href="tel:0410043321"
+              href="tel:0414134081"
               className="w-full sm:w-auto inline-flex items-center justify-center bg-accent hover:bg-accent/90 text-black font-bold text-lg sm:text-xl uppercase tracking-wide px-8 py-4 rounded-lg shadow-lg transition-colors"
               style={{ fontFamily: "'Oswald', sans-serif" }}
             >
-              Call Now: 0410 043 321
+              Call Now: 0414 134 081
             </a>
             <a
               href="#quote-form"

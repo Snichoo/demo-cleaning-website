@@ -10,7 +10,7 @@ max_rows = 1000
 [db]
 port = 54322
 shadow_port = 54320
-major_version = 15
+major_version = 17
 
 [studio]
 enabled = true
@@ -19,23 +19,35 @@ api_url = "http://127.0.0.1:54321"
 
 [auth]
 enabled = true
-port = 54324
 site_url = "http://127.0.0.1:3000"
 additional_redirect_urls = ["https://localhost:3000"]
 jwt_expiry = 3600
-refresh_token_rotation_enabled = true
 refresh_token_reuse_interval = 10
 enable_signup = true
 
 [edge_runtime]
 enabled = true
-port = 54325
 
 [functions.create-payment]
+verify_jwt = false
+
+[functions.create-setup-intent]
 verify_jwt = false
 
 [functions.stripe-webhook]
 verify_jwt = false
 
-[functions.create-subscription]
+[functions.place-holds]
+verify_jwt = false
+
+[functions.capture-payments]
+verify_jwt = false
+
+[functions.update-card-init]
+verify_jwt = false
+
+[functions.update-card-finalize]
+verify_jwt = false
+
+[functions.report-client-error]
 verify_jwt = false

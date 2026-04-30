@@ -1,184 +1,116 @@
+// Finalize a booking after the client has confirmed its SetupIntent.
+// The booking row is already in the DB (created by `create-setup-intent`) in
+// `pending_card_save` state. This endpoint:
+//   1. Loads the row by booking_id.
+//   2. Retrieves the SetupIntent and asserts it succeeded.
+//   3. Sets the saved card as the customer's default PM.
+//   4. Flips the row to `card_saved` and stores the payment_method_id.
+//   5. Sends the customer confirmation email.
+//
+// Idempotent — if called twice (e.g. once by the synchronous client path and
+// once by the 3DS-return handler on /booking-success), the second call is a
+// no-op that returns success.
+
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import { StripeService } from "./stripe-service.ts";
-import { BookingService, type BookingData } from "./booking-service.ts";
+import { corsHeaders, jsonResponse } from "../_shared/cors.ts";
+import { getStripe } from "../_shared/stripe.ts";
+import { getServiceClient } from "../_shared/supabase.ts";
 import { sendConfirmationEmail } from "./email-service.ts";
-import { formatExtrasForEmail, calculatePricingBreakdown } from "./email-utils.ts";
-import { generateEmailTemplate } from "./email-template.ts";
+import { sendDiagnosticEmail } from "../_shared/emails.ts";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-};
-
-const logStep = (step: string, details?: any) => {
-  const detailsStr = details ? ` - ${JSON.stringify(details)}` : '';
-  console.log(`[CREATE-PAYMENT] ${step}${detailsStr}`);
+const log = (step: string, details?: unknown) => {
+  const d = details ? ` - ${JSON.stringify(details)}` : "";
+  console.log(`[CREATE-PAYMENT] ${step}${d}`);
 };
 
 serve(async (req) => {
-  if (req.method === "OPTIONS") {
-    return new Response(null, { headers: corsHeaders });
-  }
-
-  let bookingData: any = null;
+  if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
-    logStep("Function started");
+    const { booking_id } = await req.json();
+    if (!booking_id) throw new Error("booking_id is required");
 
-    // Send notification email to sam.s.nichols2@gmail.com regardless of outcome
-    const sendNotificationEmail = async (bookingData: any, status: string, error?: string) => {
-      try {
-        const resendApiKey = Deno.env.get("RESEND_API_KEY");
-        if (!resendApiKey) {
-          console.log("RESEND_API_KEY not found, skipping notification email");
-          return;
-        }
+    const supabase = getServiceClient();
+    const { data: booking, error: lookupError } = await supabase
+      .from("bookings")
+      .select("*")
+      .eq("id", booking_id)
+      .maybeSingle();
+    if (lookupError) throw new Error(lookupError.message);
+    if (!booking) throw new Error(`Booking not found: ${booking_id}`);
 
-        // Format extras list with pricing and calculate total
-        const { html: extrasList, totalCents: extrasSubtotalCents } = formatExtrasForEmail(bookingData.extras || []);
+    log("Finalizing booking", { bookingId: booking.id, status: booking.payment_status });
 
-        // Calculate pricing breakdown
-        const pricing = calculatePricingBreakdown(bookingData, extrasSubtotalCents);
-
-        // Generate email template (same as customer email)
-        const emailTemplate = generateEmailTemplate(bookingData, extrasList, pricing);
-
-        await fetch('https://api.resend.com/emails', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${resendApiKey}`
-          },
-          body: JSON.stringify({
-            from: "TidyStar Booking Notifications <contact@tidystarcleaning.com.au>",
-            to: ["sam.s.nichols2@gmail.com"],
-            subject: `Booking Notification - ${status}`,
-            html: emailTemplate
-          })
-        });
-        
-        logStep("Notification email sent to sam.s.nichols2@gmail.com");
-      } catch (emailError) {
-        logStep("Failed to send notification email", { error: emailError.message });
-      }
-    };
-
-    const stripeKey = Deno.env.get("STRIPE_SECRET_KEY");
-    if (!stripeKey) {
-      logStep("ERROR: STRIPE_SECRET_KEY not found in environment");
-      throw new Error("STRIPE_SECRET_KEY is not set");
+    if (booking.payment_status === "card_saved" || booking.payment_status === "hold_placed" ||
+        booking.payment_status === "captured") {
+      return jsonResponse({ booking_id: booking.id, status: booking.payment_status, idempotent: true });
     }
-    logStep("Stripe key verified");
-
-    const requestBody = await req.json();
-    const { paymentMethodId } = requestBody;
-    bookingData = requestBody.bookingData; // Store for access in catch block
-    
-    if (!bookingData) {
-      logStep("ERROR: No booking data provided");
-      await sendNotificationEmail(bookingData || {}, "FAILED", "No booking data provided");
-      throw new Error("Booking data is required");
+    if (booking.payment_status !== "pending_card_save") {
+      throw new Error(`Booking in unexpected status: ${booking.payment_status}`);
+    }
+    if (!booking.stripe_setup_intent_id) {
+      throw new Error("Booking has no associated SetupIntent");
     }
 
-    if (!paymentMethodId) {
-      logStep("ERROR: No payment method ID provided");
-      await sendNotificationEmail(bookingData, "FAILED", "No payment method ID provided");
-      throw new Error("Payment method is required");
+    const stripe = getStripe();
+    const setupIntent = await stripe.setupIntents.retrieve(booking.stripe_setup_intent_id);
+    if (setupIntent.status !== "succeeded") {
+      throw new Error(`SetupIntent not confirmed (status: ${setupIntent.status})`);
     }
 
-    logStep("Received booking data", { 
-      totalCents: bookingData.total_cents, 
-      email: bookingData.email,
-      serviceType: bookingData.service_type,
-      extras: bookingData.extras
-    });
+    const paymentMethodId =
+      typeof setupIntent.payment_method === "string"
+        ? setupIntent.payment_method
+        : setupIntent.payment_method?.id;
+    if (!paymentMethodId) throw new Error("SetupIntent has no payment method");
 
-    // Send notification email at the start
-    await sendNotificationEmail(bookingData, "PROCESSING", "Booking attempt started");
+    if (booking.stripe_customer_id) {
+      await stripe.customers.update(booking.stripe_customer_id, {
+        invoice_settings: { default_payment_method: paymentMethodId },
+      });
+    }
 
-    // Initialize services
-    const stripeService = new StripeService(stripeKey);
-    const bookingService = new BookingService();
+    const { data: updated, error: updateError } = await supabase
+      .from("bookings")
+      .update({
+        stripe_payment_method_id: paymentMethodId,
+        payment_status: "card_saved",
+        updated_at: new Date().toISOString(),
+      })
+      .eq("id", booking.id)
+      .eq("payment_status", "pending_card_save") // guard against races
+      .select()
+      .maybeSingle();
+    if (updateError) throw new Error(updateError.message);
 
-    // Find or create Stripe customer
-    const customerId = await stripeService.findOrCreateCustomer(
-      bookingData.email,
-      bookingData.first_name,
-      bookingData.last_name
-    );
+    // If the row had already advanced (concurrent finalize), treat as success.
+    const finalRow = updated ?? booking;
+    log("Booking finalized", { bookingId: finalRow.id });
 
-    // Attach payment method to customer
-    await stripeService.attachPaymentMethod(paymentMethodId, customerId);
-
-    // Create delayed payment subscription
-    const subscription = await stripeService.createDelayedPaymentSubscription(
-      bookingData.total_cents,
-      customerId,
-      paymentMethodId,
-      bookingData.preferred_date || new Date().toISOString().split('T')[0],
-      bookingData.frequency,
-      {
-        payment_type: bookingData.frequency.toLowerCase() === 'one time' ? 'one_time' : 'subscription',
-        booking_service: bookingData.service_type,
-        booking_email: bookingData.email
-      }
-    );
-
-    // Create booking record
-    const paymentType = bookingData.frequency.toLowerCase() === 'one time' ? 'one_time' : 'subscription';
-    const booking = await bookingService.createBooking(
-      bookingData as BookingData,
-      customerId,
-      subscription.id,
-      "pending", // Always pending since it will charge later
-      paymentType
-    );
-
-    // Update booking with payment details
-    await bookingService.updateBookingWithPaymentId(booking.id, subscription.id, paymentType);
-
-    logStep("Booking created with delayed payment", {
-      bookingId: booking.id,
-      subscriptionId: subscription.id,
-      trialEnd: subscription.trial_end
-    });
-
-    // Send confirmation email
     try {
-      logStep("Sending confirmation email");
-      await sendConfirmationEmail(booking);
-      logStep("Confirmation email sent successfully");
-    } catch (emailError) {
-      logStep("Failed to send confirmation email", { error: emailError.message });
-      // Don't fail the whole request if email fails
+      await sendConfirmationEmail(finalRow);
+    } catch (e) {
+      const m = (e as Error).message;
+      log("Confirmation email failed (non-fatal)", { error: m });
+      sendDiagnosticEmail({
+        stage: "create-payment.confirmation-email",
+        severity: "warning",
+        message: `Confirmation email failed: ${m}`,
+        booking_id: finalRow.id,
+        email: finalRow.email ?? null,
+      }).catch(() => {});
     }
 
-    return new Response(JSON.stringify({
-      subscription_id: subscription.id,
-      booking_id: booking.id,
-      status: "scheduled",
-      trial_end: subscription.trial_end,
-      charge_date: new Date((subscription.trial_end || 0) * 1000).toISOString()
-    }), {
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-      status: 200,
-    });
-
-  } catch (error) {
-    const errorMessage = error instanceof Error ? error.message : String(error);
-    logStep("ERROR in create-payment", { 
-      message: errorMessage,
-      stack: error instanceof Error ? error.stack : undefined
-    });
-
-    // Send failure notification email
-    if (bookingData) {
-      await sendNotificationEmail(bookingData, "FAILED", errorMessage);
-    }
-
-    return new Response(JSON.stringify({ error: errorMessage }), {
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-      status: 500,
-    });
+    return jsonResponse({ booking_id: finalRow.id, status: "card_saved" });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    log("ERROR", { message });
+    sendDiagnosticEmail({
+      stage: "create-payment",
+      severity: "error",
+      message,
+      context: { stack: err instanceof Error ? err.stack : null },
+    }).catch(() => {});
+    return jsonResponse({ error: message }, 500);
   }
 });

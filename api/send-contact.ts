@@ -62,7 +62,7 @@ export default async function handler(req: any, res: any) {
       <p>We've received your message and will get back to you as soon as possible.</p>
       <p><strong>Your message:</strong></p>
       <blockquote style="border-left: 3px solid #ccc; padding-left: 12px; color: #555;">${message}</blockquote>
-      <p>If you need immediate assistance, give us a call at <strong>0410 043 321</strong>.</p>
+      <p>If you need immediate assistance, give us a call at <strong>0414 134 081</strong>.</p>
       <p>Best regards,<br>TidyStar Cleaning Team</p>
     `;
 

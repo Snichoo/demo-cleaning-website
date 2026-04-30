@@ -2,6 +2,16 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer utilities {
+  /* Tints a black/grayscale PNG to the accent orange (~hsl(43, 91%, 50%)). */
+  .icon-accent {
+    filter: brightness(0) saturate(100%) invert(67%) sepia(63%) saturate(2475%) hue-rotate(2deg) brightness(101%) contrast(96%);
+  }
+  .icon-black {
+    filter: brightness(0) saturate(100%);
+  }
+}
+
 /* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
 All colors MUST be HSL.
 */

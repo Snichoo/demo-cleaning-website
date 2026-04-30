@@ -67,10 +67,10 @@ const ContactUs = () => {
                 <div className="flex items-center gap-3 bg-primary/10 rounded-full px-6 py-3">
                   <Phone className="h-6 w-6 text-primary" />
                   <a
-                    href="tel:0410043321"
+                    href="tel:0414134081"
                     className="font-bold text-primary hover:text-primary/80 transition-colors"
                   >
-                    0410 043 321
+                    0414 134 081
                   </a>
                 </div>
               </div>
@@ -134,10 +134,10 @@ const ContactUs = () => {
                       <div className="flex items-center gap-3">
                         <Phone className="h-5 w-5 text-primary" />
                         <a
-                          href="tel:0410043321"
+                          href="tel:0414134081"
                           className="text-foreground font-medium hover:text-primary transition-colors"
                         >
-                          0410 043 321
+                          0414 134 081
                         </a>
                       </div>
                     </div>
@@ -188,7 +188,7 @@ const ContactUs = () => {
                             name="phone"
                             type="tel"
                             className="mt-1 bg-background/50 border-input focus:border-primary focus:ring-primary/20"
-                            placeholder="0410 043 321"
+                            placeholder="0414 134 081"
                           />
                         </div>
                       </div>

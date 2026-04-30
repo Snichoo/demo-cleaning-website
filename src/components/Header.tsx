@@ -1,17 +1,17 @@
 import { Button } from "@/components/ui/button";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Menu, X, Phone } from "lucide-react";
 import { useState } from "react";
-import HeroQuoteForm from "@/components/HeroQuoteForm";
 
 interface HeaderProps {
   bookingLink?: string;
   bookingText?: string;
 }
 
-const Header = ({ bookingText = "Book My Clean" }: HeaderProps) => {
+const Header = ({ bookingLink = "/booking", bookingText = "Book My Clean" }: HeaderProps) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isQuoteOpen, setIsQuoteOpen] = useState(false);
+  const navigate = useNavigate();
+  const goToBooking = () => navigate(bookingLink);
 
   return (
     <>
@@ -19,8 +19,8 @@ const Header = ({ bookingText = "Book My Clean" }: HeaderProps) => {
     <div className="fixed top-0 left-0 right-0 z-[51] bg-foreground text-background">
       <div className="container mx-auto px-4 py-1.5 flex items-center justify-center gap-2">
         <Phone className="h-3.5 w-3.5 text-accent" />
-        <a href="tel:0410043321" className="text-sm font-bold tracking-wide hover:text-accent transition-colors">
-          Call Us: <span className="text-accent">0410 043 321</span>
+        <a href="tel:0414134081" className="text-sm font-bold tracking-wide hover:text-accent transition-colors">
+          Call Us: <span className="text-accent">0414 134 081</span>
         </a>
       </div>
     </div>
@@ -40,21 +40,21 @@ const Header = ({ bookingText = "Book My Clean" }: HeaderProps) => {
             <Link to="/faq" className="text-base font-medium text-foreground hover:text-primary transition-colors">
               FAQ & Checklists
             </Link>
-            <Button className="text-base bg-accent hover:bg-accent/90 text-black font-bold" onClick={() => setIsQuoteOpen(true)}>
+            <Button className="text-base bg-accent hover:bg-accent/90 text-black font-bold" onClick={goToBooking}>
               {bookingText}
             </Button>
           </nav>
 
           {/* Medium screens - simplified nav */}
           <div className="hidden md:flex lg:hidden items-center space-x-4">
-            <Button size="sm" className="text-sm bg-accent hover:bg-accent/90 text-black font-bold" onClick={() => setIsQuoteOpen(true)}>
+            <Button size="sm" className="text-sm bg-accent hover:bg-accent/90 text-black font-bold" onClick={goToBooking}>
               {bookingText}
             </Button>
           </div>
 
           {/* Mobile Navigation */}
           <div className="flex md:hidden items-center space-x-2">
-            <Button size="sm" className="text-xs px-3 py-2 bg-accent hover:bg-accent/90 text-black font-bold" onClick={() => setIsQuoteOpen(true)}>
+            <Button size="sm" className="text-xs px-3 py-2 bg-accent hover:bg-accent/90 text-black font-bold" onClick={goToBooking}>
               {bookingText}
             </Button>
           </div>
@@ -88,22 +88,6 @@ const Header = ({ bookingText = "Book My Clean" }: HeaderProps) => {
       </div>
 
     </header>
-
-      {/* Quote Form Popup */}
-      {isQuoteOpen && (
-        <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4" onClick={() => setIsQuoteOpen(false)}>
-          <div className="relative w-full max-w-md max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-            <button
-              onClick={() => setIsQuoteOpen(false)}
-              className="absolute top-2 right-2 z-10 w-8 h-8 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition-colors"
-              aria-label="Close"
-            >
-              <X className="w-5 h-5" />
-            </button>
-            <HeroQuoteForm />
-          </div>
-        </div>
-      )}
     </>
   );
 };
